@@ -87,7 +87,7 @@ func TestPow32(t *testing.T) {
 		{"test Pow32 with y = 0", 5, 0, 1, "Expected result to be 1 when y = 0"},
 		{"test Pow32 with y = 3", 2, 3, 8, "Expected result to be 8"},
 		{"test Pow32 with y = 2", 3, 2, 9, "Expected result to be 9"},
-		{"test Pow32 with large exponent", 2, 31, int32(math.Exp2(31)), "Expected result to be 2^31"},
+		{"test Pow32 with large exponent", 2, 31, math.MinInt32, "Expected result to be 2^31 wrapped around to MinInt32"},
 	}
 	for _, c := range cases {
 		t.Run(c.Name, func(t *testing.T) {
