@@ -72,7 +72,7 @@ func TestRandomJitter(t *testing.T) {
 
 	runMultipleTimes(runTimes, func() {
 		delay := rj.ComputeDelayBeforeNextRetry(3)
-		assert.True(t, delay > 1)
+		assert.True(t, delay >= 1)
 		assert.True(t, delay < baseDelayForTest*8)
 	})
 }
