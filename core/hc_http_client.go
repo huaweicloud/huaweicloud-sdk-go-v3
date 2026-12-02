@@ -25,6 +25,12 @@ import (
 	"encoding/xml"
 	"errors"
 	"fmt"
+	"net"
+	"net/url"
+	"reflect"
+	"strings"
+	"sync/atomic"
+
 	"github.com/huaweicloud/huaweicloud-sdk-go-v3/core/auth"
 	"github.com/huaweicloud/huaweicloud-sdk-go-v3/core/converter"
 	"github.com/huaweicloud/huaweicloud-sdk-go-v3/core/def"
@@ -35,12 +41,7 @@ import (
 	"github.com/huaweicloud/huaweicloud-sdk-go-v3/core/response"
 	"github.com/huaweicloud/huaweicloud-sdk-go-v3/core/sdkerr"
 	"github.com/huaweicloud/huaweicloud-sdk-go-v3/core/utils"
-	"go.mongodb.org/mongo-driver/bson"
-	"net"
-	"net/url"
-	"reflect"
-	"strings"
-	"sync/atomic"
+	"go.mongodb.org/mongo-driver/v2/bson"
 )
 
 const (
