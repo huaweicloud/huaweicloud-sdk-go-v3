@@ -25,10 +25,10 @@ type CreateDesktopReq struct {
 	BuyType *string `json:"buy_type,omitempty"`
 
 	// 镜像类型。默认值为private。  - private：私有镜像。 - gold：公共镜像。
-	ImageType string `json:"image_type"`
+	ImageType *string `json:"image_type,omitempty"`
 
-	// 镜像ID，用于私有镜像创建桌面场景，配合product_id使用。
-	ImageId string `json:"image_id"`
+	// 镜像ID，用于私有镜像创建桌面场景，配合product_id使用。创建桌面时必传。
+	ImageId *string `json:"image_id,omitempty"`
 
 	RootVolume *Volume `json:"root_volume"`
 
@@ -56,8 +56,17 @@ type CreateDesktopReq struct {
 	// 创建成功后是否发送邮件通知桌面用户，默认为true。
 	EmailNotification *bool `json:"email_notification,omitempty"`
 
+	// 是否禁用20分钟自动关机定时任务。当创建不分配用户的桌面时，默认会创建20分钟后自动关机的定时任务。 设置为true时跳过该定时任务创建。默认为false。
+	DisableScheduledStopVm *bool `json:"disable_scheduled_stop_vm,omitempty"`
+
 	// 企业项目ID，默认\"0。\"
 	EnterpriseProjectId *string `json:"enterprise_project_id,omitempty"`
+
+	// CBR资源备份存储库ID，用于绑定备份云桌面。
+	BackupVaultId *string `json:"backup_vault_id,omitempty"`
+
+	// CBR资源备份ID，基于备份恢复云桌面。
+	BackupId *string `json:"backup_id,omitempty"`
 
 	// OU名称，在对接AD时使用，需提前在AD中创建OU。
 	OuName *string `json:"ou_name,omitempty"`

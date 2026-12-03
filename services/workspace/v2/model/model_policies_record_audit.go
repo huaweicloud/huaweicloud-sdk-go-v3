@@ -20,6 +20,9 @@ type PoliciesRecordAudit struct {
 	// OBS桶来源。取值为： AUTO_CREATE：自动创建。 CREATED：已创建的。
 	ObsBucketSource *string `json:"obs_bucket_source,omitempty"`
 
+	// obs 桶位置。
+	ObsLocation *string `json:"obs_location,omitempty"`
+
 	// obs 桶名。
 	ObsBucketName *string `json:"obs_bucket_name,omitempty"`
 

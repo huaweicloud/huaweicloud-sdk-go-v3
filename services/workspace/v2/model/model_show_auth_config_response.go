@@ -35,7 +35,12 @@ type ShowAuthConfigResponse struct {
 	LoginCaptcha *LoginCaptchaConfig `json:"login_captcha,omitempty"`
 
 	Saml2AuthConfig *Saml2AuthConfig `json:"saml2_auth_config,omitempty"`
-	HttpStatusCode  int              `json:"-"`
+
+	ThirdGatewayConfig *ThirdGatewayConfigInfo `json:"third_gateway_config,omitempty"`
+
+	// AD应急模式（0-非应急，1-强制应急，2-自适应）。
+	AdEmergencyMode *string `json:"ad_emergency_mode,omitempty"`
+	HttpStatusCode  int     `json:"-"`
 }
 
 func (o ShowAuthConfigResponse) String() string {

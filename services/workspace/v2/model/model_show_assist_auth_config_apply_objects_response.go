@@ -10,7 +10,7 @@ import (
 type ShowAssistAuthConfigApplyObjectsResponse struct {
 
 	// 应用对象。
-	Objects *[]ApplyObjects `json:"objects,omitempty"`
+	Objects *[]ApplyObjectsForStrategy `json:"objects,omitempty"`
 
 	// 满足条件的用户、用户组总数。
 	TotalCount     *int32 `json:"total_count,omitempty"`

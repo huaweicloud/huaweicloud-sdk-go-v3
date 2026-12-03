@@ -3109,29 +3109,6 @@ func (c *HssClient) ValidateAdminInvoker(request *model.ValidateAdminRequest) *V
 }
 
 // Deprecated: This function is deprecated and will be removed in the future versions.
-// ListServerlessAsset 查询Serverless资产列表--接口已废弃
-//
-// 查询Serverless资产列表--接口已废弃
-//
-// Please refer to HUAWEI cloud API Explorer for details.
-func (c *HssClient) ListServerlessAsset(request *model.ListServerlessAssetRequest) (*model.ListServerlessAssetResponse, error) {
-	requestDef := GenReqDefForListServerlessAsset()
-
-	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
-		return nil, err
-	} else {
-		return resp.(*model.ListServerlessAssetResponse), nil
-	}
-}
-
-// Deprecated: This function is deprecated and will be removed in the future versions.
-// ListServerlessAssetInvoker 查询Serverless资产列表--接口已废弃
-func (c *HssClient) ListServerlessAssetInvoker(request *model.ListServerlessAssetRequest) *ListServerlessAssetInvoker {
-	requestDef := GenReqDefForListServerlessAsset()
-	return &ListServerlessAssetInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
-}
-
-// Deprecated: This function is deprecated and will be removed in the future versions.
 // ListServerlessAssetDetail 查询Serverless资产详细信息--接口已废弃
 //
 // 查询Serverless资产详细信息--接口已废弃
@@ -11164,6 +11141,27 @@ func (c *HssClient) ListInstanceProtections(request *model.ListInstanceProtectio
 func (c *HssClient) ListInstanceProtectionsInvoker(request *model.ListInstanceProtectionsRequest) *ListInstanceProtectionsInvoker {
 	requestDef := GenReqDefForListInstanceProtections()
 	return &ListInstanceProtectionsInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// ListServerlessAsset 查询Serverless资产列表
+//
+// 查询Serverless资产列表
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *HssClient) ListServerlessAsset(request *model.ListServerlessAssetRequest) (*model.ListServerlessAssetResponse, error) {
+	requestDef := GenReqDefForListServerlessAsset()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.ListServerlessAssetResponse), nil
+	}
+}
+
+// ListServerlessAssetInvoker 查询Serverless资产列表
+func (c *HssClient) ListServerlessAssetInvoker(request *model.ListServerlessAssetRequest) *ListServerlessAssetInvoker {
+	requestDef := GenReqDefForListServerlessAsset()
+	return &ListServerlessAssetInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
 // ShowServerlessVulStatistics 查看serverless漏洞统计数据

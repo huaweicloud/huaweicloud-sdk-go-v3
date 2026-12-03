@@ -601,12 +601,10 @@ type ShowSessionTypesInvoker struct {
 	*invoker.BaseInvoker
 }
 
-// Deprecated: This function is deprecated and will be removed in the future versions.
 func (i *ShowSessionTypesInvoker) GetBaseInvoker() *invoker.BaseInvoker {
 	return i.BaseInvoker
 }
 
-// Deprecated: This function is deprecated and will be removed in the future versions.
 func (i *ShowSessionTypesInvoker) Invoke() (*model.ShowSessionTypesResponse, error) {
 	if result, err := i.BaseInvoker.Invoke(); err != nil {
 		return nil, err
@@ -1275,12 +1273,10 @@ type ShowJobInvoker struct {
 	*invoker.BaseInvoker
 }
 
-// Deprecated: This function is deprecated and will be removed in the future versions.
 func (i *ShowJobInvoker) GetBaseInvoker() *invoker.BaseInvoker {
 	return i.BaseInvoker
 }
 
-// Deprecated: This function is deprecated and will be removed in the future versions.
 func (i *ShowJobInvoker) Invoke() (*model.ShowJobResponse, error) {
 	if result, err := i.BaseInvoker.Invoke(); err != nil {
 		return nil, err
@@ -2137,6 +2133,22 @@ func (i *BatchStopServerInvoker) Invoke() (*model.BatchStopServerResponse, error
 	}
 }
 
+type BatchUpdateSidInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *BatchUpdateSidInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *BatchUpdateSidInvoker) Invoke() (*model.BatchUpdateSidResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.BatchUpdateSidResponse), nil
+	}
+}
+
 type BatchUpdateTsviInvoker struct {
 	*invoker.BaseInvoker
 }
@@ -2185,6 +2197,22 @@ func (i *ChangeServerImageInvoker) Invoke() (*model.ChangeServerImageResponse, e
 	}
 }
 
+type CountServerByHdaVersionInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *CountServerByHdaVersionInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *CountServerByHdaVersionInvoker) Invoke() (*model.CountServerByHdaVersionResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.CountServerByHdaVersionResponse), nil
+	}
+}
+
 type CreateAppServersInvoker struct {
 	*invoker.BaseInvoker
 }
@@ -2214,6 +2242,22 @@ func (i *DeleteServerInvoker) Invoke() (*model.DeleteServerResponse, error) {
 		return nil, err
 	} else {
 		return result.(*model.DeleteServerResponse), nil
+	}
+}
+
+type ExportServerHdaDetailsInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *ExportServerHdaDetailsInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *ExportServerHdaDetailsInvoker) Invoke() (*model.ExportServerHdaDetailsResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.ExportServerHdaDetailsResponse), nil
 	}
 }
 

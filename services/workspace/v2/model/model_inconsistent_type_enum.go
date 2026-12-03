@@ -9,7 +9,7 @@ import (
 	"strings"
 )
 
-// InconsistentTypeEnum 通过该类型过滤出与桌面池规格类型不一致的桌面 - product_id: 查找productID与桌面池套餐ID不一致的桌面 - image_id: 查找imageID与桌面池镜像ID不一致的桌面 - disk_num: 查找数据盘数量与桌面池配置不一致的桌面 - disk_size: 查找磁盘累加容量与桌面池配置不一致的桌面
+// InconsistentTypeEnum 通过该类型过滤出与桌面池规格类型不一致的桌面 - product_id: 查找productID与桌面池套餐ID不一致的桌面 - image_id: 查找imageID与桌面池镜像ID不一致的桌面 - disk_num: 查找数据盘数量与桌面池配置不一致的桌面 - disk_size: 查找磁盘累加容量与桌面池配置不一致的桌面 - disk_type: 查找磁盘类型与桌面池配置不一致的桌面
 type InconsistentTypeEnum struct {
 	value string
 }
@@ -19,6 +19,7 @@ type InconsistentTypeEnumEnum struct {
 	IMAGE_ID   InconsistentTypeEnum
 	DISK_NUM   InconsistentTypeEnum
 	DISK_SIZE  InconsistentTypeEnum
+	DISK_TYPE  InconsistentTypeEnum
 }
 
 func GetInconsistentTypeEnumEnum() InconsistentTypeEnumEnum {
@@ -34,6 +35,9 @@ func GetInconsistentTypeEnumEnum() InconsistentTypeEnumEnum {
 		},
 		DISK_SIZE: InconsistentTypeEnum{
 			value: "disk_size",
+		},
+		DISK_TYPE: InconsistentTypeEnum{
+			value: "disk_type",
 		},
 	}
 }

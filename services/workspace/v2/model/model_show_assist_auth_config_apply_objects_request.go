@@ -18,6 +18,12 @@ type ShowAssistAuthConfigApplyObjectsRequest struct {
 	// 对象名称。
 	ObjectName *string `json:"object_name,omitempty"`
 
+	// 策略 ID 列表，支持基于策略 ID 批量查询应用对象。
+	ConfigId *[]string `json:"config_id,omitempty"`
+
+	// 模糊查询关键词。
+	Keyword *string `json:"keyword,omitempty"`
+
 	// 用于分页查询，查询的起始记录序号，从0开始。
 	Offset *int32 `json:"offset,omitempty"`
 

@@ -1386,10 +1386,6 @@ func GenReqDefForShowRepoTagConfig() *def.HttpRequestDef {
 		WithJsonTag("Content-Type").
 		WithLocationType(def.Header))
 
-	reqDefBuilder.WithResponseField(def.NewFieldDef().
-		WithName("Body").
-		WithLocationType(def.Body))
-
 	requestDef := reqDefBuilder.Build()
 	return requestDef
 }
@@ -4086,10 +4082,6 @@ func GenReqDefForShowInstanceArtifactManifest() *def.HttpRequestDef {
 		WithName("Reference").
 		WithJsonTag("reference").
 		WithLocationType(def.Path))
-
-	reqDefBuilder.WithResponseField(def.NewFieldDef().
-		WithName("Body").
-		WithLocationType(def.Body))
 
 	requestDef := reqDefBuilder.Build()
 	return requestDef

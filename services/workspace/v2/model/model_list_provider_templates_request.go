@@ -8,6 +8,12 @@ import (
 
 // ListProviderTemplatesRequest Request Object
 type ListProviderTemplatesRequest struct {
+
+	// 偏移量，从0开始。
+	Offset *int32 `json:"offset,omitempty"`
+
+	// 每页数量，默认20，最大100。
+	Limit *int32 `json:"limit,omitempty"`
 }
 
 func (o ListProviderTemplatesRequest) String() string {

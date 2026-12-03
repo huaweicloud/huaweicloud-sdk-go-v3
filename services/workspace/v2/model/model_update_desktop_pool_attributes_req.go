@@ -56,6 +56,9 @@ type UpdateDesktopPoolAttributesReq struct {
 
 	// 企业项目ID
 	EnterpriseProjectId *string `json:"enterprise_project_id,omitempty"`
+
+	// CBR资源备份存储库ID，用于绑定备份云桌面。
+	BackupVaultId *string `json:"backup_vault_id,omitempty"`
 }
 
 func (o UpdateDesktopPoolAttributesReq) String() string {

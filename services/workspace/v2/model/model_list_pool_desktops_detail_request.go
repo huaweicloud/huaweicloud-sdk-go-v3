@@ -15,7 +15,7 @@ type ListPoolDesktopsDetailRequest struct {
 	// 桌面池ID。
 	PoolId string `json:"pool_id"`
 
-	// 通过该类型过滤出与桌面池规格类型不一致的桌面 - PRODUCT_ID: 查找productID与桌面池套餐ID不一致的桌面 - IMAGE_ID: 查找imageID与桌面池镜像ID不一致的桌面 - DISK_NUM: 查找数据盘数量与桌面池配置不一致的桌面 - DISK_SIZE: 查找磁盘累加容量与桌面池配置不一致的桌面
+	// 通过该类型过滤出与桌面池规格类型不一致的桌面 - PRODUCT_ID: 查找productID与桌面池套餐ID不一致的桌面 - IMAGE_ID: 查找imageID与桌面池镜像ID不一致的桌面 - DISK_NUM: 查找数据盘数量与桌面池配置不一致的桌面 - DISK_SIZE: 查找磁盘累加容量与桌面池配置不一致的桌面 - DISK_TYPE: 查找磁盘类型与桌面池配置不一致的桌面
 	InconsistentType *ListPoolDesktopsDetailRequestInconsistentType `json:"inconsistent_type,omitempty"`
 
 	// 用于分页查询，查询的起始记录序号，从0开始。
@@ -89,6 +89,9 @@ type ListPoolDesktopsDetailRequest struct {
 
 	// 动态池桌面隔离状态：false表示未隔离，true表示已隔离。
 	Isolated *bool `json:"isolated,omitempty"`
+
+	// agent版本。
+	AgentVersion *string `json:"agent_version,omitempty"`
 }
 
 func (o ListPoolDesktopsDetailRequest) String() string {
@@ -109,6 +112,7 @@ type ListPoolDesktopsDetailRequestInconsistentTypeEnum struct {
 	IMAGE_ID       ListPoolDesktopsDetailRequestInconsistentType
 	DISK_NUM       ListPoolDesktopsDetailRequestInconsistentType
 	DISK_SIZE      ListPoolDesktopsDetailRequestInconsistentType
+	DISK_TYPE      ListPoolDesktopsDetailRequestInconsistentType
 	AUTO_ISOLATION ListPoolDesktopsDetailRequestInconsistentType
 }
 
@@ -125,6 +129,9 @@ func GetListPoolDesktopsDetailRequestInconsistentTypeEnum() ListPoolDesktopsDeta
 		},
 		DISK_SIZE: ListPoolDesktopsDetailRequestInconsistentType{
 			value: "DISK_SIZE",
+		},
+		DISK_TYPE: ListPoolDesktopsDetailRequestInconsistentType{
+			value: "DISK_TYPE",
 		},
 		AUTO_ISOLATION: ListPoolDesktopsDetailRequestInconsistentType{
 			value: "AUTO_ISOLATION",

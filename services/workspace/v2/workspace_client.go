@@ -1069,6 +1069,69 @@ func (c *WorkspaceClient) UpdateAppRuleInvoker(request *model.UpdateAppRuleReque
 	return &UpdateAppRuleInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
+// BatchDeleteAssistAuthConfigs 批量删除辅助认证策略
+//
+// 根据策略ID列表批量删除辅助认证策略。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *WorkspaceClient) BatchDeleteAssistAuthConfigs(request *model.BatchDeleteAssistAuthConfigsRequest) (*model.BatchDeleteAssistAuthConfigsResponse, error) {
+	requestDef := GenReqDefForBatchDeleteAssistAuthConfigs()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.BatchDeleteAssistAuthConfigsResponse), nil
+	}
+}
+
+// BatchDeleteAssistAuthConfigsInvoker 批量删除辅助认证策略
+func (c *WorkspaceClient) BatchDeleteAssistAuthConfigsInvoker(request *model.BatchDeleteAssistAuthConfigsRequest) *BatchDeleteAssistAuthConfigsInvoker {
+	requestDef := GenReqDefForBatchDeleteAssistAuthConfigs()
+	return &BatchDeleteAssistAuthConfigsInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// CheckStatus 检测相关状态
+//
+// 检测相关状态。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *WorkspaceClient) CheckStatus(request *model.CheckStatusRequest) (*model.CheckStatusResponse, error) {
+	requestDef := GenReqDefForCheckStatus()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.CheckStatusResponse), nil
+	}
+}
+
+// CheckStatusInvoker 检测相关状态
+func (c *WorkspaceClient) CheckStatusInvoker(request *model.CheckStatusRequest) *CheckStatusInvoker {
+	requestDef := GenReqDefForCheckStatus()
+	return &CheckStatusInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// CreateAssistAuthMethodConfig 创建辅助认证策略配置
+//
+// 创建辅助认证策略配置。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *WorkspaceClient) CreateAssistAuthMethodConfig(request *model.CreateAssistAuthMethodConfigRequest) (*model.CreateAssistAuthMethodConfigResponse, error) {
+	requestDef := GenReqDefForCreateAssistAuthMethodConfig()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.CreateAssistAuthMethodConfigResponse), nil
+	}
+}
+
+// CreateAssistAuthMethodConfigInvoker 创建辅助认证策略配置
+func (c *WorkspaceClient) CreateAssistAuthMethodConfigInvoker(request *model.CreateAssistAuthMethodConfigRequest) *CreateAssistAuthMethodConfigInvoker {
+	requestDef := GenReqDefForCreateAssistAuthMethodConfig()
+	return &CreateAssistAuthMethodConfigInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
 // DownloadMetadata 下载SAML 2.0元数据信息
 //
 // 下载SAML 2.0元数据信息。
@@ -1109,6 +1172,27 @@ func (c *WorkspaceClient) DownloadSpMetadata(request *model.DownloadSpMetadataRe
 func (c *WorkspaceClient) DownloadSpMetadataInvoker(request *model.DownloadSpMetadataRequest) *DownloadSpMetadataInvoker {
 	requestDef := GenReqDefForDownloadSpMetadata()
 	return &DownloadSpMetadataInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// ListAssistAuthConfigs 查询辅助认证策略列表
+//
+// 查询辅助认证策略列表。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *WorkspaceClient) ListAssistAuthConfigs(request *model.ListAssistAuthConfigsRequest) (*model.ListAssistAuthConfigsResponse, error) {
+	requestDef := GenReqDefForListAssistAuthConfigs()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.ListAssistAuthConfigsResponse), nil
+	}
+}
+
+// ListAssistAuthConfigsInvoker 查询辅助认证策略列表
+func (c *WorkspaceClient) ListAssistAuthConfigsInvoker(request *model.ListAssistAuthConfigsRequest) *ListAssistAuthConfigsInvoker {
+	requestDef := GenReqDefForListAssistAuthConfigs()
+	return &ListAssistAuthConfigsInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
 // ShowAssistAuthConfig 查询辅助认证配置
@@ -1912,6 +1996,27 @@ func (c *WorkspaceClient) BatchLogoffDesktopsInvoker(request *model.BatchLogoffD
 	return &BatchLogoffDesktopsInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
+// BatchMoveDesktops 调整桌面归属
+//
+// 调整桌面归属。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *WorkspaceClient) BatchMoveDesktops(request *model.BatchMoveDesktopsRequest) (*model.BatchMoveDesktopsResponse, error) {
+	requestDef := GenReqDefForBatchMoveDesktops()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.BatchMoveDesktopsResponse), nil
+	}
+}
+
+// BatchMoveDesktopsInvoker 调整桌面归属
+func (c *WorkspaceClient) BatchMoveDesktopsInvoker(request *model.BatchMoveDesktopsRequest) *BatchMoveDesktopsInvoker {
+	requestDef := GenReqDefForBatchMoveDesktops()
+	return &BatchMoveDesktopsInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
 // BatchRebuildDesktopsSystemDisk 重建桌面
 //
 // 批量重建桌面系统盘。
@@ -1952,6 +2057,27 @@ func (c *WorkspaceClient) BatchRunDesktops(request *model.BatchRunDesktopsReques
 func (c *WorkspaceClient) BatchRunDesktopsInvoker(request *model.BatchRunDesktopsRequest) *BatchRunDesktopsInvoker {
 	requestDef := GenReqDefForBatchRunDesktops()
 	return &BatchRunDesktopsInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// BatchStopDesktopProcesses 批量终止桌面进程
+//
+// 批量终止指定桌面上的进程。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *WorkspaceClient) BatchStopDesktopProcesses(request *model.BatchStopDesktopProcessesRequest) (*model.BatchStopDesktopProcessesResponse, error) {
+	requestDef := GenReqDefForBatchStopDesktopProcesses()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.BatchStopDesktopProcessesResponse), nil
+	}
+}
+
+// BatchStopDesktopProcessesInvoker 批量终止桌面进程
+func (c *WorkspaceClient) BatchStopDesktopProcessesInvoker(request *model.BatchStopDesktopProcessesRequest) *BatchStopDesktopProcessesInvoker {
+	requestDef := GenReqDefForBatchStopDesktopProcesses()
+	return &BatchStopDesktopProcessesInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
 // BatchUpdateDesktopDomain 批量重新加入AD域
@@ -2225,6 +2351,27 @@ func (c *WorkspaceClient) ListDesktopDetachInfo(request *model.ListDesktopDetach
 func (c *WorkspaceClient) ListDesktopDetachInfoInvoker(request *model.ListDesktopDetachInfoRequest) *ListDesktopDetachInfoInvoker {
 	requestDef := GenReqDefForListDesktopDetachInfo()
 	return &ListDesktopDetachInfoInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// ListDesktopProcesses 获取桌面实时进程列表
+//
+// 获取指定桌面的实时进程详细信息列表。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *WorkspaceClient) ListDesktopProcesses(request *model.ListDesktopProcessesRequest) (*model.ListDesktopProcessesResponse, error) {
+	requestDef := GenReqDefForListDesktopProcesses()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.ListDesktopProcessesResponse), nil
+	}
+}
+
+// ListDesktopProcessesInvoker 获取桌面实时进程列表
+func (c *WorkspaceClient) ListDesktopProcessesInvoker(request *model.ListDesktopProcessesRequest) *ListDesktopProcessesInvoker {
+	requestDef := GenReqDefForListDesktopProcesses()
+	return &ListDesktopProcessesInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
 // ListDesktopStatisticsByVersion 查询桌面版本统计信息
@@ -3343,27 +3490,6 @@ func (c *WorkspaceClient) ShowTagByDesktopIdInvoker(request *model.ShowTagByDesk
 	return &ShowTagByDesktopIdInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
-// ExportDesktopListNew 导出桌面列表
-//
-// 导出桌面列表的excel文件。
-//
-// Please refer to HUAWEI cloud API Explorer for details.
-func (c *WorkspaceClient) ExportDesktopListNew(request *model.ExportDesktopListNewRequest) (*model.ExportDesktopListNewResponse, error) {
-	requestDef := GenReqDefForExportDesktopListNew()
-
-	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
-		return nil, err
-	} else {
-		return resp.(*model.ExportDesktopListNewResponse), nil
-	}
-}
-
-// ExportDesktopListNewInvoker 导出桌面列表
-func (c *WorkspaceClient) ExportDesktopListNewInvoker(request *model.ExportDesktopListNewRequest) *ExportDesktopListNewInvoker {
-	requestDef := GenReqDefForExportDesktopListNew()
-	return &ExportDesktopListNewInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
-}
-
 // ShowHibernateType 查询休眠类型
 //
 // 查询休眠类型
@@ -3803,6 +3929,48 @@ func (c *WorkspaceClient) ListImages(request *model.ListImagesRequest) (*model.L
 func (c *WorkspaceClient) ListImagesInvoker(request *model.ListImagesRequest) *ListImagesInvoker {
 	requestDef := GenReqDefForListImages()
 	return &ListImagesInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// CountImagesByAgentVersionAndOsType 根据Agent版本和操作系统类型统计镜像数量
+//
+// 根据(agent_version, os_type)列表批量统计镜像数量。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *WorkspaceClient) CountImagesByAgentVersionAndOsType(request *model.CountImagesByAgentVersionAndOsTypeRequest) (*model.CountImagesByAgentVersionAndOsTypeResponse, error) {
+	requestDef := GenReqDefForCountImagesByAgentVersionAndOsType()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.CountImagesByAgentVersionAndOsTypeResponse), nil
+	}
+}
+
+// CountImagesByAgentVersionAndOsTypeInvoker 根据Agent版本和操作系统类型统计镜像数量
+func (c *WorkspaceClient) CountImagesByAgentVersionAndOsTypeInvoker(request *model.CountImagesByAgentVersionAndOsTypeRequest) *CountImagesByAgentVersionAndOsTypeInvoker {
+	requestDef := GenReqDefForCountImagesByAgentVersionAndOsType()
+	return &CountImagesByAgentVersionAndOsTypeInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// ExportImages 导出镜像列表
+//
+// 根据筛选条件导出镜像列表Excel，返回导出任务ID。支持按agent_version筛选。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *WorkspaceClient) ExportImages(request *model.ExportImagesRequest) (*model.ExportImagesResponse, error) {
+	requestDef := GenReqDefForExportImages()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.ExportImagesResponse), nil
+	}
+}
+
+// ExportImagesInvoker 导出镜像列表
+func (c *WorkspaceClient) ExportImagesInvoker(request *model.ExportImagesRequest) *ExportImagesInvoker {
+	requestDef := GenReqDefForExportImages()
+	return &ExportImagesInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
 // ListMarketImages 获取云市场镜像列表
@@ -6084,6 +6252,27 @@ func (c *WorkspaceClient) ListUpgradeTasksInvoker(request *model.ListUpgradeTask
 	return &ListUpgradeTasksInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
+// RetryUpgradeRecordDetail 根据升级记录详情重试
+//
+// 根据升级记录详情重试
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *WorkspaceClient) RetryUpgradeRecordDetail(request *model.RetryUpgradeRecordDetailRequest) (*model.RetryUpgradeRecordDetailResponse, error) {
+	requestDef := GenReqDefForRetryUpgradeRecordDetail()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.RetryUpgradeRecordDetailResponse), nil
+	}
+}
+
+// RetryUpgradeRecordDetailInvoker 根据升级记录详情重试
+func (c *WorkspaceClient) RetryUpgradeRecordDetailInvoker(request *model.RetryUpgradeRecordDetailRequest) *RetryUpgradeRecordDetailInvoker {
+	requestDef := GenReqDefForRetryUpgradeRecordDetail()
+	return &RetryUpgradeRecordDetailInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
 // ShowUpgradeTaskDetail 查询升级任务详情
 //
 // 根据任务ID查询升级任务详情。
@@ -6968,6 +7157,53 @@ func (c *WorkspaceClient) UpdateSecurityPolicyControlInvoker(request *model.Upda
 	return &UpdateSecurityPolicyControlInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
+// ListSkillInstallationEvents 查询技能安装事件流水
+//
+// 查询技能安装事件流水列表（数据源：tbl_skill_installation_event 事件流水表）。
+// 一次安装/升级可能经历多次尝试（失败→重试→成功），流水表完整呈现每次操作的过程与终态。
+// 支持按实例、技能、技能包（匹配 from_package_id 或 to_package_id）、操作类型、操作结果、时间范围组合过滤；
+// 租户隔离通过 IAM Token 隐式实现，无需显式传 domainId。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *WorkspaceClient) ListSkillInstallationEvents(request *model.ListSkillInstallationEventsRequest) (*model.ListSkillInstallationEventsResponse, error) {
+	requestDef := GenReqDefForListSkillInstallationEvents()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.ListSkillInstallationEventsResponse), nil
+	}
+}
+
+// ListSkillInstallationEventsInvoker 查询技能安装事件流水
+func (c *WorkspaceClient) ListSkillInstallationEventsInvoker(request *model.ListSkillInstallationEventsRequest) *ListSkillInstallationEventsInvoker {
+	requestDef := GenReqDefForListSkillInstallationEvents()
+	return &ListSkillInstallationEventsInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// ListSkillInstallations 查询技能安装状态
+//
+// 查询技能安装状态列表（数据源：tbl_skill_installation 当前状态表）。
+// 支持按实例、技能、技能包、安装状态、时间范围组合过滤，所有过滤条件均可选；
+// 租户隔离通过 IAM Token 隐式实现，无需显式传 domainId。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *WorkspaceClient) ListSkillInstallations(request *model.ListSkillInstallationsRequest) (*model.ListSkillInstallationsResponse, error) {
+	requestDef := GenReqDefForListSkillInstallations()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.ListSkillInstallationsResponse), nil
+	}
+}
+
+// ListSkillInstallationsInvoker 查询技能安装状态
+func (c *WorkspaceClient) ListSkillInstallationsInvoker(request *model.ListSkillInstallationsRequest) *ListSkillInstallationsInvoker {
+	requestDef := GenReqDefForListSkillInstallations()
+	return &ListSkillInstallationsInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
 // BatchListSkillPackages 批量查询技能包
 //
 // 根据技能ID列表批量查询当前生效的技能包信息。
@@ -7407,6 +7643,48 @@ func (c *WorkspaceClient) ListDesktopSnapshot(request *model.ListDesktopSnapshot
 func (c *WorkspaceClient) ListDesktopSnapshotInvoker(request *model.ListDesktopSnapshotRequest) *ListDesktopSnapshotInvoker {
 	requestDef := GenReqDefForListDesktopSnapshot()
 	return &ListDesktopSnapshotInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// ShowSpeedLimitQuotas 查询限速配额
+//
+// 查询租户的限速配额信息，支持按站点过滤。未配置的站点返回默认值100MB/s。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *WorkspaceClient) ShowSpeedLimitQuotas(request *model.ShowSpeedLimitQuotasRequest) (*model.ShowSpeedLimitQuotasResponse, error) {
+	requestDef := GenReqDefForShowSpeedLimitQuotas()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.ShowSpeedLimitQuotasResponse), nil
+	}
+}
+
+// ShowSpeedLimitQuotasInvoker 查询限速配额
+func (c *WorkspaceClient) ShowSpeedLimitQuotasInvoker(request *model.ShowSpeedLimitQuotasRequest) *ShowSpeedLimitQuotasInvoker {
+	requestDef := GenReqDefForShowSpeedLimitQuotas()
+	return &ShowSpeedLimitQuotasInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// UpdateSpeedLimitQuotas 更新限速配额
+//
+// 更新租户的限速配额信息，支持批量upsert操作。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *WorkspaceClient) UpdateSpeedLimitQuotas(request *model.UpdateSpeedLimitQuotasRequest) (*model.UpdateSpeedLimitQuotasResponse, error) {
+	requestDef := GenReqDefForUpdateSpeedLimitQuotas()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.UpdateSpeedLimitQuotasResponse), nil
+	}
+}
+
+// UpdateSpeedLimitQuotasInvoker 更新限速配额
+func (c *WorkspaceClient) UpdateSpeedLimitQuotasInvoker(request *model.UpdateSpeedLimitQuotasRequest) *UpdateSpeedLimitQuotasInvoker {
+	requestDef := GenReqDefForUpdateSpeedLimitQuotas()
+	return &UpdateSpeedLimitQuotasInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
 // AddMetricNotifyRule 新增通知规则
@@ -7909,6 +8187,69 @@ func (c *WorkspaceClient) UpdateTenantConfigInvoker(request *model.UpdateTenantC
 	return &UpdateTenantConfigInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
+// ExportClientVersionUsers 导出客户端版本用户列表
+//
+// 创建客户端版本用户列表导出任务。创建后根据taskId调用ListExportTasks查询任务状态，调用DownloadExportFile下载导出文件。数据来源于离线统计表，每小时刷新一次。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *WorkspaceClient) ExportClientVersionUsers(request *model.ExportClientVersionUsersRequest) (*model.ExportClientVersionUsersResponse, error) {
+	requestDef := GenReqDefForExportClientVersionUsers()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.ExportClientVersionUsersResponse), nil
+	}
+}
+
+// ExportClientVersionUsersInvoker 导出客户端版本用户列表
+func (c *WorkspaceClient) ExportClientVersionUsersInvoker(request *model.ExportClientVersionUsersRequest) *ExportClientVersionUsersInvoker {
+	requestDef := GenReqDefForExportClientVersionUsers()
+	return &ExportClientVersionUsersInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// ListClientVersionStatistics 查询客户端版本用户统计
+//
+// 根据租户ID和客户端版本号列表，统计每个版本号下的用户数量。数据来源于离线统计表，每小时刷新一次。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *WorkspaceClient) ListClientVersionStatistics(request *model.ListClientVersionStatisticsRequest) (*model.ListClientVersionStatisticsResponse, error) {
+	requestDef := GenReqDefForListClientVersionStatistics()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.ListClientVersionStatisticsResponse), nil
+	}
+}
+
+// ListClientVersionStatisticsInvoker 查询客户端版本用户统计
+func (c *WorkspaceClient) ListClientVersionStatisticsInvoker(request *model.ListClientVersionStatisticsRequest) *ListClientVersionStatisticsInvoker {
+	requestDef := GenReqDefForListClientVersionStatistics()
+	return &ListClientVersionStatisticsInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// ListClientVersionUsers 查询客户端版本用户列表
+//
+// 根据租户ID、客户端版本号和操作系统类型，分页查询使用该版本的用户列表，支持用户名模糊筛选。数据来源于离线统计表，每小时刷新一次。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *WorkspaceClient) ListClientVersionUsers(request *model.ListClientVersionUsersRequest) (*model.ListClientVersionUsersResponse, error) {
+	requestDef := GenReqDefForListClientVersionUsers()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.ListClientVersionUsersResponse), nil
+	}
+}
+
+// ListClientVersionUsersInvoker 查询客户端版本用户列表
+func (c *WorkspaceClient) ListClientVersionUsersInvoker(request *model.ListClientVersionUsersRequest) *ListClientVersionUsersInvoker {
+	requestDef := GenReqDefForListClientVersionUsers()
+	return &ListClientVersionUsersInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
 // CreateTenantUpgradeStrategy 创建升级策略
 //
 // 创建升级策略，同时支持关联应用对象。
@@ -8111,6 +8452,27 @@ func (c *WorkspaceClient) ShowTenantVersionConfigInvoker(request *model.ShowTena
 	return &ShowTenantVersionConfigInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
+// UpdateCustomVersionConfig 自定义版本配置
+//
+// 自定义版本配置（租户自定义客户端版本的描述和下载地址）
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *WorkspaceClient) UpdateCustomVersionConfig(request *model.UpdateCustomVersionConfigRequest) (*model.UpdateCustomVersionConfigResponse, error) {
+	requestDef := GenReqDefForUpdateCustomVersionConfig()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.UpdateCustomVersionConfigResponse), nil
+	}
+}
+
+// UpdateCustomVersionConfigInvoker 自定义版本配置
+func (c *WorkspaceClient) UpdateCustomVersionConfigInvoker(request *model.UpdateCustomVersionConfigRequest) *UpdateCustomVersionConfigInvoker {
+	requestDef := GenReqDefForUpdateCustomVersionConfig()
+	return &UpdateCustomVersionConfigInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
 // CreateTerminalsBindingDesktops 增加终端与桌面绑定配置
 //
 // 增加终端与桌面绑定配置。
@@ -8277,6 +8639,27 @@ func (c *WorkspaceClient) ExportTerminalsBindingDesktopsInfoNew(request *model.E
 func (c *WorkspaceClient) ExportTerminalsBindingDesktopsInfoNewInvoker(request *model.ExportTerminalsBindingDesktopsInfoNewRequest) *ExportTerminalsBindingDesktopsInfoNewInvoker {
 	requestDef := GenReqDefForExportTerminalsBindingDesktopsInfoNew()
 	return &ExportTerminalsBindingDesktopsInfoNewInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// DeleteUpgradeRecordDetails 批量删除历史升级记录详情
+//
+// 批量删除历史升级记录详情
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *WorkspaceClient) DeleteUpgradeRecordDetails(request *model.DeleteUpgradeRecordDetailsRequest) (*model.DeleteUpgradeRecordDetailsResponse, error) {
+	requestDef := GenReqDefForDeleteUpgradeRecordDetails()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.DeleteUpgradeRecordDetailsResponse), nil
+	}
+}
+
+// DeleteUpgradeRecordDetailsInvoker 批量删除历史升级记录详情
+func (c *WorkspaceClient) DeleteUpgradeRecordDetailsInvoker(request *model.DeleteUpgradeRecordDetailsRequest) *DeleteUpgradeRecordDetailsInvoker {
+	requestDef := GenReqDefForDeleteUpgradeRecordDetails()
+	return &DeleteUpgradeRecordDetailsInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
 // BatchCreateUsers 批量创建用户

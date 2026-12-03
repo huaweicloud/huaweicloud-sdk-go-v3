@@ -30,6 +30,11 @@ type AuthMethodConfigRequest struct {
 	SmsLoginEnabled *bool `json:"sms_login_enabled,omitempty"`
 
 	LoginCaptcha *LoginCaptchaConfig `json:"login_captcha,omitempty"`
+
+	ThirdGatewayConfig *ThirdGatewayConfigInfo `json:"third_gateway_config,omitempty"`
+
+	// AD应急模式（0-非应急，1-强制应急，2-自适应）。
+	AdEmergencyMode *string `json:"ad_emergency_mode,omitempty"`
 }
 
 func (o AuthMethodConfigRequest) String() string {

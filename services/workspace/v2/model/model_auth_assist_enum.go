@@ -9,7 +9,7 @@ import (
 	"strings"
 )
 
-// AuthAssistEnum 认证类型。 OTP：OTP辅助认证 RADIUS: RADIUS认证
+// AuthAssistEnum 认证类型。 NONE：无辅助认证类型 OTP：OTP辅助认证 HMFA：硬件MFA辅助认证 RADIUS_GATEWAY：一步法RADIUS辅助认证 RADIUS：RADIUS辅助认证 SMS_MFA：短信MFA辅助认证
 type AuthAssistEnum struct {
 	value string
 }
@@ -18,6 +18,7 @@ type AuthAssistEnumEnum struct {
 	OTP            AuthAssistEnum
 	RADIUS_GATEWAY AuthAssistEnum
 	RADIUS         AuthAssistEnum
+	SMS_MFA        AuthAssistEnum
 }
 
 func GetAuthAssistEnumEnum() AuthAssistEnumEnum {
@@ -30,6 +31,9 @@ func GetAuthAssistEnumEnum() AuthAssistEnumEnum {
 		},
 		RADIUS: AuthAssistEnum{
 			value: "RADIUS",
+		},
+		SMS_MFA: AuthAssistEnum{
+			value: "SMS_MFA",
 		},
 	}
 }

@@ -31,6 +31,9 @@ type SiteInfo struct {
 	CreateTime *string `json:"create_time,omitempty"`
 
 	NetworkConfig *NetworkConfig `json:"network_config,omitempty"`
+
+	// 站点接入方式。 - 0： 互联网接入 - 1： 互联网&专线接入 - 2： 专线接入
+	NetFlag *int32 `json:"net_flag,omitempty"`
 }
 
 func (o SiteInfo) String() string {

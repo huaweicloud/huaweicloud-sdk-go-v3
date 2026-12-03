@@ -42,8 +42,11 @@ type LdapConfig struct {
 	// 用户ObjectClass。
 	ObjectClass *string `json:"object_class,omitempty"`
 
-	// 安全类型。
+	// 安全类型。 - USE_SSL - USE_TLS - CLOSE
 	SecurityType *LdapConfigSecurityType `json:"security_type,omitempty"`
+
+	// 是否启用平台认证。
+	PlatformAuthEnabled *bool `json:"platform_auth_enabled,omitempty"`
 }
 
 func (o LdapConfig) String() string {

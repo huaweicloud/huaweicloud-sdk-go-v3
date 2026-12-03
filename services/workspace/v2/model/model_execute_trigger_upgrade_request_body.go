@@ -26,6 +26,9 @@ type ExecuteTriggerUpgradeRequestBody struct {
 
 	// 桌面sids列表
 	DesktopSids *[]string `json:"desktop_sids,omitempty"`
+
+	// 镜像ids列表
+	ImageIds *[]string `json:"image_ids,omitempty"`
 }
 
 func (o ExecuteTriggerUpgradeRequestBody) String() string {

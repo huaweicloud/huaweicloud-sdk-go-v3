@@ -11,6 +11,12 @@ type ListImChannelsRequest struct {
 
 	// Agent 实例主键 ID
 	Id string `json:"id"`
+
+	// 偏移量，从0开始
+	Offset *int32 `json:"offset,omitempty"`
+
+	// 每页条数
+	Limit *int32 `json:"limit,omitempty"`
 }
 
 func (o ListImChannelsRequest) String() string {

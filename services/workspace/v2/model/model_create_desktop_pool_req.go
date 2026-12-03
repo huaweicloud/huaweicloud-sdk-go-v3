@@ -80,6 +80,9 @@ type CreateDesktopPoolReq struct {
 
 	// 桌面分配的域。
 	Domain *string `json:"domain,omitempty"`
+
+	// CBR资源备份存储库ID，用于绑定云桌面。
+	BackupVaultId *string `json:"backup_vault_id,omitempty"`
 }
 
 func (o CreateDesktopPoolReq) String() string {

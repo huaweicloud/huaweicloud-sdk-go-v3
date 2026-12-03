@@ -19,6 +19,9 @@ type Saml2AuthConfig struct {
 	UniqueUserIdentifier *string `json:"unique_user_identifier,omitempty"`
 
 	IdpMetadataInfo *IdpMetadataInfo `json:"idp_metadata_info,omitempty"`
+
+	// 是否启用平台认证。
+	PlatformAuthEnabled *bool `json:"platform_auth_enabled,omitempty"`
 }
 
 func (o Saml2AuthConfig) String() string {

@@ -63,6 +63,27 @@ func (c *GaussDBforNoSQLClient) ApplyConfigurationToInstancesInvoker(request *mo
 	return &ApplyConfigurationToInstancesInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
+// BatchDeleteEnlargeFailedNodes 删除扩容失败的节点
+//
+// 删除扩容失败的节点
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *GaussDBforNoSQLClient) BatchDeleteEnlargeFailedNodes(request *model.BatchDeleteEnlargeFailedNodesRequest) (*model.BatchDeleteEnlargeFailedNodesResponse, error) {
+	requestDef := GenReqDefForBatchDeleteEnlargeFailedNodes()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.BatchDeleteEnlargeFailedNodesResponse), nil
+	}
+}
+
+// BatchDeleteEnlargeFailedNodesInvoker 删除扩容失败的节点
+func (c *GaussDBforNoSQLClient) BatchDeleteEnlargeFailedNodesInvoker(request *model.BatchDeleteEnlargeFailedNodesRequest) *BatchDeleteEnlargeFailedNodesInvoker {
+	requestDef := GenReqDefForBatchDeleteEnlargeFailedNodes()
+	return &BatchDeleteEnlargeFailedNodesInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
 // BatchDeleteManualBackup 批量删除手动备份
 //
 // 批量删除数据库实例的手动备份。
@@ -2281,6 +2302,27 @@ func (c *GaussDBforNoSQLClient) ShowBackupPolicy(request *model.ShowBackupPolicy
 func (c *GaussDBforNoSQLClient) ShowBackupPolicyInvoker(request *model.ShowBackupPolicyRequest) *ShowBackupPolicyInvoker {
 	requestDef := GenReqDefForShowBackupPolicy()
 	return &ShowBackupPolicyInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// ShowColdVolume 查询实例冷数据存储信息
+//
+// 查询实例冷数据存储信息。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *GaussDBforNoSQLClient) ShowColdVolume(request *model.ShowColdVolumeRequest) (*model.ShowColdVolumeResponse, error) {
+	requestDef := GenReqDefForShowColdVolume()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.ShowColdVolumeResponse), nil
+	}
+}
+
+// ShowColdVolumeInvoker 查询实例冷数据存储信息
+func (c *GaussDBforNoSQLClient) ShowColdVolumeInvoker(request *model.ShowColdVolumeRequest) *ShowColdVolumeInvoker {
+	requestDef := GenReqDefForShowColdVolume()
+	return &ShowColdVolumeInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
 // ShowConfigurationDetail 获取指定参数模板的参数

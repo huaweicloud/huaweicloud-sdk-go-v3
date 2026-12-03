@@ -36,6 +36,9 @@ type ShowDesktopPoolDetailResponse struct {
 	// 可用区。
 	AvailabilityZone *string `json:"availability_zone,omitempty"`
 
+	// 站点类型。例如CENTER表示中心站点，IES表示边缘站点。
+	SiteType *string `json:"site_type,omitempty"`
+
 	// 子网ID（已废弃，多个仅取第一个）。
 	SubnetId *string `json:"subnet_id,omitempty"`
 
@@ -111,7 +114,10 @@ type ShowDesktopPoolDetailResponse struct {
 	IsolationNum *int32 `json:"isolation_num,omitempty"`
 
 	// 桌面池分配的域。
-	Domain         *string `json:"domain,omitempty"`
+	Domain *string `json:"domain,omitempty"`
+
+	// CBR资源备份存储库ID，用于绑定备份云桌面。(仅静态池支持绑定存储库)
+	BackupVaultId  *string `json:"backup_vault_id,omitempty"`
 	HttpStatusCode int     `json:"-"`
 }
 

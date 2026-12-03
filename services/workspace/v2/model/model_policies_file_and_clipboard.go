@@ -32,6 +32,9 @@ type PoliciesFileAndClipboard struct {
 	ClipboardRedirection *PoliciesFileAndClipboardClipboardRedirection `json:"clipboard_redirection,omitempty"`
 
 	ClipboardRedirectionOptions *PoliciesFileAndClipboardClipboardRedirectionOptions `json:"clipboard_redirection_options,omitempty"`
+
+	// 文件传输开关。取值为： 0：表示禁用。 1：表示单向（客户端到服务端）。 2：表示单向（服务端到客户端）。 3：表示双向。（默认）
+	FileTransferEnable *string `json:"file_transfer_enable,omitempty"`
 }
 
 func (o PoliciesFileAndClipboard) String() string {

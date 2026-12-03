@@ -15,7 +15,7 @@ type FlinkSqlGatewayParameter struct {
 	// **参数解释**：作业类型。 **约束限制**：固定值为 FLINK_SQL_GATEWAY。 **取值范围**：不涉及。 **默认取值**：FLINK_SQL_GATEWAY。
 	Type *FlinkSqlGatewayParameterType `json:"type,omitempty"`
 
-	// **参数解释**：用户自定义的SQL Gateway访问鉴权Token，调用方通过HTTP请求头 Authorization: Bearer {token} 携带。 **约束限制**：不涉及。 **取值范围**：长度为1~256个字符。 **默认取值**：不涉及。
+	// **参数解释**：用户自定义的SQL Gateway访问鉴权Token，调用方通过HTTP请求头 Authorization: Bearer {token} 携带。 **约束限制**：至少包含大写字母、小写字母、数字、特殊字符中的3类，不得包含3个连续相同字符，不得为常见弱口令。 **取值范围**：长度为8~128个字符。 **默认取值**：不涉及。
 	SqlGatewayToken *string `json:"sql_gateway_token,omitempty"`
 
 	// **参数解释**：是否开启空闲自动释放。 **约束限制**：不涉及。 **取值范围**：   - true：开启空闲自动释放。   - false：关闭空闲自动释放。 **默认取值**：false。

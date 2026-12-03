@@ -9,7 +9,7 @@ import (
 // ListAccessPoliciesRequest Request Object
 type ListAccessPoliciesRequest struct {
 
-	// 接入策略控制类型 * ACCESS_TYPE： 接入类型 * IP_WHITE_LIST： IP白名单
+	// 接入策略控制类型 * ACCESS_TYPE： 接入类型（含专线和互联网接入） * IP_WHITE_LIST： IP白名单
 	AccessControlType *string `json:"access_control_type,omitempty"`
 
 	// 每页数量,范围0-100,默认100。

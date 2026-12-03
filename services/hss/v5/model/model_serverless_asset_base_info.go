@@ -45,6 +45,9 @@ type ServerlessAssetBaseInfo struct {
 	// **参数解释**: 实例ip **取值范围**: 字符长度0-255位
 	PodIp *string `json:"pod_ip,omitempty"`
 
+	// **参数解释**: 防护状态 **取值范围**: - unprotect：未防护 - protecting：防护中 - abnormal_protection：防护异常 - degradation_protection：防护降级 - interruption_protection：防护中断
+	ProtectStatus *string `json:"protect_status,omitempty"`
+
 	// **参数解释**: 镜像id **取值范围**: 字符长度0-255位
 	ImageId *string `json:"image_id,omitempty"`
 

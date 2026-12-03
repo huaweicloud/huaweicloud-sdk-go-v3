@@ -19,8 +19,11 @@ type ListNatMappingConfigsResponse struct {
 	VagIps *[]string `json:"vag_ips,omitempty"`
 
 	// NAT映射配置表。
-	NatVagMaps     *[]NatMappingConfig `json:"nat_vag_maps,omitempty"`
-	HttpStatusCode int                 `json:"-"`
+	NatVagMaps *[]NatMappingConfig `json:"nat_vag_maps,omitempty"`
+
+	// 根据部署形态在对应网络组件上放通9445端口
+	InternetPortEnabled *bool `json:"internet_port_enabled,omitempty"`
+	HttpStatusCode      int   `json:"-"`
 }
 
 func (o ListNatMappingConfigsResponse) String() string {

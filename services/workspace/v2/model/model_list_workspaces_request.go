@@ -8,6 +8,9 @@ import (
 
 // ListWorkspacesRequest Request Object
 type ListWorkspacesRequest struct {
+
+	// 语种，如 zh_CN、en_US。
+	Language *string `json:"language,omitempty"`
 }
 
 func (o ListWorkspacesRequest) String() string {

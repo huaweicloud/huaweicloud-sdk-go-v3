@@ -42,6 +42,9 @@ type PoolDesktopsDetailInfo struct {
 	// 桌面类型。  - DEDICATED：专属桌面。 - SHARED: 多用户桌面 - POOLED: 池桌面
 	DesktopType *string `json:"desktop_type,omitempty"`
 
+	// 桌面池类型。  - DYNAMIC：动态池。 - STATIC：静态池。
+	DesktopPoolType *string `json:"desktop_pool_type,omitempty"`
+
 	// 桌面元数据。   - image_name 创建桌面的镜像名称。 - image_cloud_service_type 镜像云服务类型。 - image_resource_type 镜像资源类型。 - image_spec_code 镜像规格编码。 - image_bill_resource_id 镜像计费资源ID。 - metering.image_id 镜像ID。 - metering.resourcespeccode 桌面资源编码。 - metering.resourcetype 桌面资源类型。 - os_bit 操作系统位数：32或64。 - os_type 操作系统类型：Linux、Windows或Others。 - desktop_os_version 操作系统版本。
 	Metadata map[string]string `json:"metadata,omitempty"`
 
@@ -158,7 +161,7 @@ type PoolDesktopsDetailInfo struct {
 	// agent版本。
 	AgentVersion *string `json:"agent_version,omitempty"`
 
-	// 桌面与桌面池不一致的规格类型: - PRODUCT: 产品ID不一致 - IMAGE: 镜像ID不一致
+	// 桌面与桌面池不一致的规格类型: - PRODUCT_ID: 产品ID不一致 - IMAGE_ID: 镜像ID不一致 - DISK_NUM: 数据盘数量不一致 - DISK_SIZE: 磁盘容量不一致 - DISK_TYPE: 磁盘类型不一致
 	InconsistentTypes *[]string `json:"inconsistent_types,omitempty"`
 }
 

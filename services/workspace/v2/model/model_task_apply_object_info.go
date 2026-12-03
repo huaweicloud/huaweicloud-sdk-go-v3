@@ -12,7 +12,7 @@ import (
 // TaskApplyObjectInfo 任务应用对象信息
 type TaskApplyObjectInfo struct {
 
-	// 应用对象类型，包括DESKTOP（单桌面）、ALL_DESKTOPS（全部桌面）、DESKTOP_POOL（桌面池）、DESKTOP_TAG（桌面标签）、ALL_USERS（全部用户）、USER（单个用户）、USER_GROUP（用户组）、ALL_IMAGES（全部镜像）、APPLICATION_SERVER（应用服务器）、APPLICATION_SERVER_GROUP（应用服务器组）
+	// 应用对象类型，包括DESKTOP（单桌面）、ALL_DESKTOPS（全部桌面）、DESKTOP_POOL（桌面池）、DESKTOP_TAG（桌面标签）、ALL_USERS（全部用户）、USER（单个用户）、USER_GROUP（用户组）、IMAGE（镜像）、ALL_IMAGES（全部镜像）、APPLICATION_SERVER（应用服务器）、APPLICATION_SERVER_GROUP（应用服务器组）
 	ObjectType TaskApplyObjectInfoObjectType `json:"object_type"`
 
 	// 对象ID（object_type为ALL_DESKTOPS、ALL_USERS或ALL_IMAGES时可为null）
@@ -37,6 +37,7 @@ type TaskApplyObjectInfoObjectTypeEnum struct {
 	ALL_DESKTOPS             TaskApplyObjectInfoObjectType
 	DESKTOP_POOL             TaskApplyObjectInfoObjectType
 	DESKTOP_TAG              TaskApplyObjectInfoObjectType
+	IMAGE                    TaskApplyObjectInfoObjectType
 	ALL_IMAGES               TaskApplyObjectInfoObjectType
 	APPLICATION_SERVER       TaskApplyObjectInfoObjectType
 	APPLICATION_SERVER_GROUP TaskApplyObjectInfoObjectType
@@ -55,6 +56,9 @@ func GetTaskApplyObjectInfoObjectTypeEnum() TaskApplyObjectInfoObjectTypeEnum {
 		},
 		DESKTOP_TAG: TaskApplyObjectInfoObjectType{
 			value: "DESKTOP_TAG",
+		},
+		IMAGE: TaskApplyObjectInfoObjectType{
+			value: "IMAGE",
 		},
 		ALL_IMAGES: TaskApplyObjectInfoObjectType{
 			value: "ALL_IMAGES",

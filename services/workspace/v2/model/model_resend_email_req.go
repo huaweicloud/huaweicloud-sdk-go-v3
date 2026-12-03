@@ -13,6 +13,9 @@ type ResendEmailReq struct {
 
 	// 短信模板ID。
 	PhoneTemplateId *string `json:"phone_template_id,omitempty"`
+
+	// 站点ID列表，用于多站点场景指定接入地址。不传时默认取第一个站点。
+	SiteIds *[]string `json:"site_ids,omitempty"`
 }
 
 func (o ResendEmailReq) String() string {

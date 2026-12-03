@@ -10,10 +10,13 @@ import (
 type AssistAuthApplyObjectsRequest struct {
 
 	// 需要新增的应用对象。
-	Add *[]ApplyObjects `json:"add,omitempty"`
+	Add *[]ApplyObjectsForStrategy `json:"add,omitempty"`
 
 	// 要移除的应用对象。
-	Delete *[]ApplyObjects `json:"delete,omitempty"`
+	Delete *[]ApplyObjectsForStrategy `json:"delete,omitempty"`
+
+	// 策略ID
+	ConfigId *string `json:"config_id,omitempty"`
 }
 
 func (o AssistAuthApplyObjectsRequest) String() string {

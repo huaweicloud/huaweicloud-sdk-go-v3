@@ -8,8 +8,18 @@ import (
 
 // ShowInstanceArtifactManifestResponse Response Object
 type ShowInstanceArtifactManifestResponse struct {
-	Body           *string `json:"body,omitempty"`
-	HttpStatusCode int     `json:"-"`
+
+	// Manifest的schema版本号
+	SchemaVersion *int32 `json:"schemaVersion,omitempty"`
+
+	// Manifest的MIME类型
+	MediaType *string `json:"mediaType,omitempty"`
+
+	Config *ManifestDescriptor `json:"config,omitempty"`
+
+	// Manifest引用的镜像层描述信息列表
+	Layers         *[]ManifestDescriptor `json:"layers,omitempty"`
+	HttpStatusCode int                   `json:"-"`
 }
 
 func (o ShowInstanceArtifactManifestResponse) String() string {

@@ -16,12 +16,12 @@ type ListMetricsRequest struct {
 	Dim *string `json:"dim,omitempty"`
 
 	// 开始时间, UTC时间。
-	StartTime string `json:"start_time"`
+	StartTime *string `json:"start_time,omitempty"`
 
 	// 结束时间,UTC时间。
-	EndTime string `json:"end_time"`
+	EndTime *string `json:"end_time,omitempty"`
 
-	// 指标名称列表。
+	// 指标名称列表。说明：单次查询只能传同组内参数。 - 软件清单参数组：inventory_apps,inventory_services,inventory_drivers,inventory_devices。
 	MetricNames []string `json:"metric_names"`
 
 	// 数据周期 | DAY - 天级数据 HOUR - 小时级数据。

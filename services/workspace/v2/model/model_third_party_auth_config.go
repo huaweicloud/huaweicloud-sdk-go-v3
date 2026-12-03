@@ -34,7 +34,7 @@ type ThirdPartyAuthConfig struct {
 	// 自定义接口配置。
 	CustomDefinition *string `json:"custom_definition,omitempty"`
 
-	// oauth2配置。
+	// oauth2配置，JSON格式字符串，包含platform_auth_enabled字段（是否启用平台认证，默认false）。
 	OauthConfigs *string `json:"oauth_configs,omitempty"`
 
 	// 单点登录配置信息列表。
@@ -42,6 +42,9 @@ type ThirdPartyAuthConfig struct {
 
 	// 更新认证配置对象，认证类型为第三方密码时使用。
 	ThirdPasswordName *string `json:"third_password_name,omitempty"`
+
+	// 是否启用平台认证。
+	PlatformAuthEnabled *bool `json:"platform_auth_enabled,omitempty"`
 }
 
 func (o ThirdPartyAuthConfig) String() string {

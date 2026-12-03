@@ -9,6 +9,9 @@ import (
 // ListProviderTemplatesResponse Response Object
 type ListProviderTemplatesResponse struct {
 
+	// 供应商模板总数。
+	Total *int32 `json:"total,omitempty"`
+
 	// 供应商模板列表。
 	Templates      *[]ProviderTemplateInfo `json:"templates,omitempty"`
 	HttpStatusCode int                     `json:"-"`

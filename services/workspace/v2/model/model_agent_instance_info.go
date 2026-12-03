@@ -25,6 +25,9 @@ type AgentInstanceInfo struct {
 	// 区域 ID
 	RegionId *string `json:"region_id,omitempty"`
 
+	// 项目 ID
+	ProjectId *string `json:"project_id,omitempty"`
+
 	// Agent 类型
 	AiAgentType *string `json:"ai_agent_type,omitempty"`
 

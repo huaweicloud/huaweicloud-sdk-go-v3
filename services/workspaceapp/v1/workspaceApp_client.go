@@ -800,7 +800,6 @@ func (c *WorkspaceAppClient) ListSessionTypeInvoker(request *model.ListSessionTy
 	return &ListSessionTypeInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
-// Deprecated: This function is deprecated and will be removed in the future versions.
 // ShowSessionTypes 查询会话套餐列表（已废弃）
 //
 // 该接口用于查询会话套餐列表。
@@ -816,7 +815,6 @@ func (c *WorkspaceAppClient) ShowSessionTypes(request *model.ShowSessionTypesReq
 	}
 }
 
-// Deprecated: This function is deprecated and will be removed in the future versions.
 // ShowSessionTypesInvoker 查询会话套餐列表（已废弃）
 func (c *WorkspaceAppClient) ShowSessionTypesInvoker(request *model.ShowSessionTypesRequest) *ShowSessionTypesInvoker {
 	requestDef := GenReqDefForShowSessionTypes()
@@ -1695,7 +1693,6 @@ func (c *WorkspaceAppClient) ShowImageJobInvoker(request *model.ShowImageJobRequ
 	return &ShowImageJobInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
-// Deprecated: This function is deprecated and will be removed in the future versions.
 // ShowJob 查询任务的执行状态（已废弃）
 //
 // 查询Job的执行状态。
@@ -1713,7 +1710,6 @@ func (c *WorkspaceAppClient) ShowJob(request *model.ShowJobRequest) (*model.Show
 	}
 }
 
-// Deprecated: This function is deprecated and will be removed in the future versions.
 // ShowJobInvoker 查询任务的执行状态（已废弃）
 func (c *WorkspaceAppClient) ShowJobInvoker(request *model.ShowJobRequest) *ShowJobInvoker {
 	requestDef := GenReqDefForShowJob()
@@ -2839,6 +2835,28 @@ func (c *WorkspaceAppClient) BatchStopServerInvoker(request *model.BatchStopServ
 	return &BatchStopServerInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
+// BatchUpdateSid 批量更新服务器SID
+//
+// 批量更新服务器SID。
+// 该接口为异步接口，可通过返回的job_id查询任务执行状态。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *WorkspaceAppClient) BatchUpdateSid(request *model.BatchUpdateSidRequest) (*model.BatchUpdateSidResponse, error) {
+	requestDef := GenReqDefForBatchUpdateSid()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.BatchUpdateSidResponse), nil
+	}
+}
+
+// BatchUpdateSidInvoker 批量更新服务器SID
+func (c *WorkspaceAppClient) BatchUpdateSidInvoker(request *model.BatchUpdateSidRequest) *BatchUpdateSidInvoker {
+	requestDef := GenReqDefForBatchUpdateSid()
+	return &BatchUpdateSidInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
 // BatchUpdateTsvi 批量更新服务器虚拟会话IP配置
 //
 // 批量更新服务器虚拟会话IP配置，按需重启机器。
@@ -2903,6 +2921,27 @@ func (c *WorkspaceAppClient) ChangeServerImageInvoker(request *model.ChangeServe
 	return &ChangeServerImageInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
+// CountServerByHdaVersion 按HDA版本统计云应用服务器数量
+//
+// 根据传入的HDA版本号和操作系统类型列表，统计每个版本和操作系统类型组合下的云应用服务器数量。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *WorkspaceAppClient) CountServerByHdaVersion(request *model.CountServerByHdaVersionRequest) (*model.CountServerByHdaVersionResponse, error) {
+	requestDef := GenReqDefForCountServerByHdaVersion()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.CountServerByHdaVersionResponse), nil
+	}
+}
+
+// CountServerByHdaVersionInvoker 按HDA版本统计云应用服务器数量
+func (c *WorkspaceAppClient) CountServerByHdaVersionInvoker(request *model.CountServerByHdaVersionRequest) *CountServerByHdaVersionInvoker {
+	requestDef := GenReqDefForCountServerByHdaVersion()
+	return &CountServerByHdaVersionInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
 // CreateAppServers 创建云服务器
 //
 // 创建云服务器接口。
@@ -2945,6 +2984,27 @@ func (c *WorkspaceAppClient) DeleteServerInvoker(request *model.DeleteServerRequ
 	return &DeleteServerInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
+// ExportServerHdaDetails 导出服务器的HDA相关信息
+//
+// 导出服务器的HDA相关信息，支持按HDA版本号和操作系统类型过滤，通过language参数指定导出语言。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *WorkspaceAppClient) ExportServerHdaDetails(request *model.ExportServerHdaDetailsRequest) (*model.ExportServerHdaDetailsResponse, error) {
+	requestDef := GenReqDefForExportServerHdaDetails()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.ExportServerHdaDetailsResponse), nil
+	}
+}
+
+// ExportServerHdaDetailsInvoker 导出服务器的HDA相关信息
+func (c *WorkspaceAppClient) ExportServerHdaDetailsInvoker(request *model.ExportServerHdaDetailsRequest) *ExportServerHdaDetailsInvoker {
+	requestDef := GenReqDefForExportServerHdaDetails()
+	return &ExportServerHdaDetailsInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
 // ListAccessAgentLatestVersion 查询租户的所有HDA最新版本
 //
 // 查询租户的所有HDA最新版本。
@@ -2968,7 +3028,7 @@ func (c *WorkspaceAppClient) ListAccessAgentLatestVersionInvoker(request *model.
 
 // ListServerHdaDetails 查询服务器的HDA相关信息
 //
-// 查询服务器的HDA相关信息。
+// 查询服务器的HDA相关信息，支持按HDA版本号和操作系统类型过滤。
 //
 // Please refer to HUAWEI cloud API Explorer for details.
 func (c *WorkspaceAppClient) ListServerHdaDetails(request *model.ListServerHdaDetailsRequest) (*model.ListServerHdaDetailsResponse, error) {

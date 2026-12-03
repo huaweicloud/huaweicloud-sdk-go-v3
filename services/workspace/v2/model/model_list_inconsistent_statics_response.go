@@ -19,7 +19,10 @@ type ListInconsistentStaticsResponse struct {
 	DiskNum *int32 `json:"disk_num,omitempty"`
 
 	// 统计磁盘累加容量与桌面池配置不一致的桌面数量
-	DiskSize       *int32 `json:"disk_size,omitempty"`
+	DiskSize *int32 `json:"disk_size,omitempty"`
+
+	// 统计磁盘类型与桌面池配置不一致的桌面数量
+	DiskType       *int32 `json:"disk_type,omitempty"`
 	HttpStatusCode int    `json:"-"`
 }
 

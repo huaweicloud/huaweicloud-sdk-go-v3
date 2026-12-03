@@ -15,13 +15,14 @@ type AuthTypeEnum struct {
 }
 
 type AuthTypeEnumEnum struct {
-	RADIUS_GATEWAY AuthTypeEnum
-	OAUTH2         AuthTypeEnum
-	LDAP           AuthTypeEnum
-	CLIENT_TOKEN   AuthTypeEnum
-	USER_PASSWORD  AuthTypeEnum
-	FINGER         AuthTypeEnum
-	SAML2          AuthTypeEnum
+	RADIUS_GATEWAY     AuthTypeEnum
+	OAUTH2             AuthTypeEnum
+	LDAP               AuthTypeEnum
+	CLIENT_TOKEN       AuthTypeEnum
+	USER_PASSWORD      AuthTypeEnum
+	FINGER             AuthTypeEnum
+	SAML2              AuthTypeEnum
+	KERBEROS_THIRD_SSO AuthTypeEnum
 }
 
 func GetAuthTypeEnumEnum() AuthTypeEnumEnum {
@@ -46,6 +47,9 @@ func GetAuthTypeEnumEnum() AuthTypeEnumEnum {
 		},
 		SAML2: AuthTypeEnum{
 			value: "SAML2",
+		},
+		KERBEROS_THIRD_SSO: AuthTypeEnum{
+			value: "KERBEROS_THIRD_SSO",
 		},
 	}
 }

@@ -30,6 +30,9 @@ type TenantVersionInfo struct {
 	// 版本下载地址
 	VersionDownloadUrl *string `json:"version_download_url,omitempty"`
 
+	// 版本下载地址
+	OriginVersionDownloadUrl *string `json:"origin_version_download_url,omitempty"`
+
 	// 描述
 	Description *string `json:"description,omitempty"`
 

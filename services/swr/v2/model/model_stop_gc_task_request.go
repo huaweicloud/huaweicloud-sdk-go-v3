@@ -13,7 +13,7 @@ type StopGcTaskRequest struct {
 	InstanceId string `json:"instance_id"`
 
 	// 任务ID
-	GcId int32 `json:"gc_id"`
+	GcId string `json:"gc_id"`
 }
 
 func (o StopGcTaskRequest) String() string {

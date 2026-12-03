@@ -26,6 +26,9 @@ type DesktopVersionInfo struct {
 
 	// 桌面执行任务状态。
 	TaskStatus *string `json:"task_status,omitempty"`
+
+	// 桌面池id。
+	DesktopPoolId *string `json:"desktop_pool_id,omitempty"`
 }
 
 func (o DesktopVersionInfo) String() string {

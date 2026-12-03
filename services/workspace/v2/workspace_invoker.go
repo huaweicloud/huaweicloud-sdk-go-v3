@@ -805,6 +805,54 @@ func (i *UpdateAppRuleInvoker) Invoke() (*model.UpdateAppRuleResponse, error) {
 	}
 }
 
+type BatchDeleteAssistAuthConfigsInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *BatchDeleteAssistAuthConfigsInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *BatchDeleteAssistAuthConfigsInvoker) Invoke() (*model.BatchDeleteAssistAuthConfigsResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.BatchDeleteAssistAuthConfigsResponse), nil
+	}
+}
+
+type CheckStatusInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *CheckStatusInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *CheckStatusInvoker) Invoke() (*model.CheckStatusResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.CheckStatusResponse), nil
+	}
+}
+
+type CreateAssistAuthMethodConfigInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *CreateAssistAuthMethodConfigInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *CreateAssistAuthMethodConfigInvoker) Invoke() (*model.CreateAssistAuthMethodConfigResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.CreateAssistAuthMethodConfigResponse), nil
+	}
+}
+
 type DownloadMetadataInvoker struct {
 	*invoker.BaseInvoker
 }
@@ -834,6 +882,22 @@ func (i *DownloadSpMetadataInvoker) Invoke() (*model.DownloadSpMetadataResponse,
 		return nil, err
 	} else {
 		return result.(*model.DownloadSpMetadataResponse), nil
+	}
+}
+
+type ListAssistAuthConfigsInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *ListAssistAuthConfigsInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *ListAssistAuthConfigsInvoker) Invoke() (*model.ListAssistAuthConfigsResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.ListAssistAuthConfigsResponse), nil
 	}
 }
 
@@ -1447,6 +1511,22 @@ func (i *BatchLogoffDesktopsInvoker) Invoke() (*model.BatchLogoffDesktopsRespons
 	}
 }
 
+type BatchMoveDesktopsInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *BatchMoveDesktopsInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *BatchMoveDesktopsInvoker) Invoke() (*model.BatchMoveDesktopsResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.BatchMoveDesktopsResponse), nil
+	}
+}
+
 type BatchRebuildDesktopsSystemDiskInvoker struct {
 	*invoker.BaseInvoker
 }
@@ -1476,6 +1556,22 @@ func (i *BatchRunDesktopsInvoker) Invoke() (*model.BatchRunDesktopsResponse, err
 		return nil, err
 	} else {
 		return result.(*model.BatchRunDesktopsResponse), nil
+	}
+}
+
+type BatchStopDesktopProcessesInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *BatchStopDesktopProcessesInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *BatchStopDesktopProcessesInvoker) Invoke() (*model.BatchStopDesktopProcessesResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.BatchStopDesktopProcessesResponse), nil
 	}
 }
 
@@ -1684,6 +1780,22 @@ func (i *ListDesktopDetachInfoInvoker) Invoke() (*model.ListDesktopDetachInfoRes
 		return nil, err
 	} else {
 		return result.(*model.ListDesktopDetachInfoResponse), nil
+	}
+}
+
+type ListDesktopProcessesInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *ListDesktopProcessesInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *ListDesktopProcessesInvoker) Invoke() (*model.ListDesktopProcessesResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.ListDesktopProcessesResponse), nil
 	}
 }
 
@@ -2537,22 +2649,6 @@ func (i *ShowTagByDesktopIdInvoker) Invoke() (*model.ShowTagByDesktopIdResponse,
 	}
 }
 
-type ExportDesktopListNewInvoker struct {
-	*invoker.BaseInvoker
-}
-
-func (i *ExportDesktopListNewInvoker) GetBaseInvoker() *invoker.BaseInvoker {
-	return i.BaseInvoker
-}
-
-func (i *ExportDesktopListNewInvoker) Invoke() (*model.ExportDesktopListNewResponse, error) {
-	if result, err := i.BaseInvoker.Invoke(); err != nil {
-		return nil, err
-	} else {
-		return result.(*model.ExportDesktopListNewResponse), nil
-	}
-}
-
 type ShowHibernateTypeInvoker struct {
 	*invoker.BaseInvoker
 }
@@ -2886,6 +2982,38 @@ func (i *ListImagesInvoker) Invoke() (*model.ListImagesResponse, error) {
 		return nil, err
 	} else {
 		return result.(*model.ListImagesResponse), nil
+	}
+}
+
+type CountImagesByAgentVersionAndOsTypeInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *CountImagesByAgentVersionAndOsTypeInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *CountImagesByAgentVersionAndOsTypeInvoker) Invoke() (*model.CountImagesByAgentVersionAndOsTypeResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.CountImagesByAgentVersionAndOsTypeResponse), nil
+	}
+}
+
+type ExportImagesInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *ExportImagesInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *ExportImagesInvoker) Invoke() (*model.ExportImagesResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.ExportImagesResponse), nil
 	}
 }
 
@@ -4617,6 +4745,22 @@ func (i *ListUpgradeTasksInvoker) Invoke() (*model.ListUpgradeTasksResponse, err
 	}
 }
 
+type RetryUpgradeRecordDetailInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *RetryUpgradeRecordDetailInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *RetryUpgradeRecordDetailInvoker) Invoke() (*model.RetryUpgradeRecordDetailResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.RetryUpgradeRecordDetailResponse), nil
+	}
+}
+
 type ShowUpgradeTaskDetailInvoker struct {
 	*invoker.BaseInvoker
 }
@@ -5289,6 +5433,38 @@ func (i *UpdateSecurityPolicyControlInvoker) Invoke() (*model.UpdateSecurityPoli
 	}
 }
 
+type ListSkillInstallationEventsInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *ListSkillInstallationEventsInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *ListSkillInstallationEventsInvoker) Invoke() (*model.ListSkillInstallationEventsResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.ListSkillInstallationEventsResponse), nil
+	}
+}
+
+type ListSkillInstallationsInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *ListSkillInstallationsInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *ListSkillInstallationsInvoker) Invoke() (*model.ListSkillInstallationsResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.ListSkillInstallationsResponse), nil
+	}
+}
+
 type BatchListSkillPackagesInvoker struct {
 	*invoker.BaseInvoker
 }
@@ -5622,6 +5798,38 @@ func (i *ListDesktopSnapshotInvoker) Invoke() (*model.ListDesktopSnapshotRespons
 		return nil, err
 	} else {
 		return result.(*model.ListDesktopSnapshotResponse), nil
+	}
+}
+
+type ShowSpeedLimitQuotasInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *ShowSpeedLimitQuotasInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *ShowSpeedLimitQuotasInvoker) Invoke() (*model.ShowSpeedLimitQuotasResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.ShowSpeedLimitQuotasResponse), nil
+	}
+}
+
+type UpdateSpeedLimitQuotasInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *UpdateSpeedLimitQuotasInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *UpdateSpeedLimitQuotasInvoker) Invoke() (*model.UpdateSpeedLimitQuotasResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.UpdateSpeedLimitQuotasResponse), nil
 	}
 }
 
@@ -5993,6 +6201,54 @@ func (i *UpdateTenantConfigInvoker) Invoke() (*model.UpdateTenantConfigResponse,
 	}
 }
 
+type ExportClientVersionUsersInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *ExportClientVersionUsersInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *ExportClientVersionUsersInvoker) Invoke() (*model.ExportClientVersionUsersResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.ExportClientVersionUsersResponse), nil
+	}
+}
+
+type ListClientVersionStatisticsInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *ListClientVersionStatisticsInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *ListClientVersionStatisticsInvoker) Invoke() (*model.ListClientVersionStatisticsResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.ListClientVersionStatisticsResponse), nil
+	}
+}
+
+type ListClientVersionUsersInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *ListClientVersionUsersInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *ListClientVersionUsersInvoker) Invoke() (*model.ListClientVersionUsersResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.ListClientVersionUsersResponse), nil
+	}
+}
+
 type CreateTenantUpgradeStrategyInvoker struct {
 	*invoker.BaseInvoker
 }
@@ -6137,6 +6393,22 @@ func (i *ShowTenantVersionConfigInvoker) Invoke() (*model.ShowTenantVersionConfi
 	}
 }
 
+type UpdateCustomVersionConfigInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *UpdateCustomVersionConfigInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *UpdateCustomVersionConfigInvoker) Invoke() (*model.UpdateCustomVersionConfigResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.UpdateCustomVersionConfigResponse), nil
+	}
+}
+
 type CreateTerminalsBindingDesktopsInvoker struct {
 	*invoker.BaseInvoker
 }
@@ -6262,6 +6534,22 @@ func (i *ExportTerminalsBindingDesktopsInfoNewInvoker) Invoke() (*model.ExportTe
 		return nil, err
 	} else {
 		return result.(*model.ExportTerminalsBindingDesktopsInfoNewResponse), nil
+	}
+}
+
+type DeleteUpgradeRecordDetailsInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *DeleteUpgradeRecordDetailsInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *DeleteUpgradeRecordDetailsInvoker) Invoke() (*model.DeleteUpgradeRecordDetailsResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.DeleteUpgradeRecordDetailsResponse), nil
 	}
 }
 

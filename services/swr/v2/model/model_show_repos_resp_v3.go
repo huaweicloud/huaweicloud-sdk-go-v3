@@ -44,7 +44,7 @@ type ShowReposRespV3 struct {
 	// 租户的组织名称
 	NamespaceName string `json:"namespace_name"`
 
-	// 查询他人共享镜像：共享是否过期 查询我共享的镜像：默认为false,无意义
+	// 查询他人共享的镜像：true表示共享未过期（正常），false表示共享已过期；查询我共享的镜像：不返回该字段
 	Status *bool `json:"status,omitempty"`
 }
 

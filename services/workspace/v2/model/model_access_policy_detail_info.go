@@ -14,10 +14,10 @@ type AccessPolicyDetailInfo struct {
 	// 策略名。
 	PolicyName *string `json:"policy_name,omitempty"`
 
-	// 黑名单类型，当前黑名单只支持互联网。 * INTERNET： 互联网
+	// 黑名单类型，当前黑名单只支持互联网。 * INTERNET： 互联网 * DEDICATED： 专线
 	BlacklistType *AccessPolicyDetailInfoBlacklistType `json:"blacklist_type,omitempty"`
 
-	// 访问控制类型。默认为接入类型 * ACCESS_TYPE： 接入类型 * IP_WHITE_LIST： IP白名单
+	// 访问控制类型。默认为接入类型 * ACCESS_TYPE： 接入类型（含专线和互联网接入） * IP_WHITE_LIST： IP白名单
 	AccessControlType *AccessPolicyDetailInfoAccessControlType `json:"access_control_type,omitempty"`
 
 	// 策略的ip列表。
@@ -53,13 +53,17 @@ type AccessPolicyDetailInfoBlacklistType struct {
 }
 
 type AccessPolicyDetailInfoBlacklistTypeEnum struct {
-	INTERNET AccessPolicyDetailInfoBlacklistType
+	INTERNET  AccessPolicyDetailInfoBlacklistType
+	DEDICATED AccessPolicyDetailInfoBlacklistType
 }
 
 func GetAccessPolicyDetailInfoBlacklistTypeEnum() AccessPolicyDetailInfoBlacklistTypeEnum {
 	return AccessPolicyDetailInfoBlacklistTypeEnum{
 		INTERNET: AccessPolicyDetailInfoBlacklistType{
 			value: "INTERNET",
+		},
+		DEDICATED: AccessPolicyDetailInfoBlacklistType{
+			value: "DEDICATED",
 		},
 	}
 }

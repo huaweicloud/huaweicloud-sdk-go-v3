@@ -2359,24 +2359,6 @@ func (i *ValidateAdminInvoker) Invoke() (*model.ValidateAdminResponse, error) {
 	}
 }
 
-type ListServerlessAssetInvoker struct {
-	*invoker.BaseInvoker
-}
-
-// Deprecated: This function is deprecated and will be removed in the future versions.
-func (i *ListServerlessAssetInvoker) GetBaseInvoker() *invoker.BaseInvoker {
-	return i.BaseInvoker
-}
-
-// Deprecated: This function is deprecated and will be removed in the future versions.
-func (i *ListServerlessAssetInvoker) Invoke() (*model.ListServerlessAssetResponse, error) {
-	if result, err := i.BaseInvoker.Invoke(); err != nil {
-		return nil, err
-	} else {
-		return result.(*model.ListServerlessAssetResponse), nil
-	}
-}
-
 type ListServerlessAssetDetailInvoker struct {
 	*invoker.BaseInvoker
 }
@@ -8498,6 +8480,22 @@ func (i *ListInstanceProtectionsInvoker) Invoke() (*model.ListInstanceProtection
 		return nil, err
 	} else {
 		return result.(*model.ListInstanceProtectionsResponse), nil
+	}
+}
+
+type ListServerlessAssetInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *ListServerlessAssetInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *ListServerlessAssetInvoker) Invoke() (*model.ListServerlessAssetResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.ListServerlessAssetResponse), nil
 	}
 }
 

@@ -43,6 +43,9 @@ type ImageInfo struct {
 
 	// 镜像kmsId。
 	KmsId *string `json:"kms_id,omitempty"`
+
+	// 镜像标签列表。
+	Tags *[]string `json:"tags,omitempty"`
 }
 
 func (o ImageInfo) String() string {

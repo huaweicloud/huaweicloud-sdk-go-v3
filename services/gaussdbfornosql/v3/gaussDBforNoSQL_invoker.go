@@ -39,6 +39,22 @@ func (i *ApplyConfigurationToInstancesInvoker) Invoke() (*model.ApplyConfigurati
 	}
 }
 
+type BatchDeleteEnlargeFailedNodesInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *BatchDeleteEnlargeFailedNodesInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *BatchDeleteEnlargeFailedNodesInvoker) Invoke() (*model.BatchDeleteEnlargeFailedNodesResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.BatchDeleteEnlargeFailedNodesResponse), nil
+	}
+}
+
 type BatchDeleteManualBackupInvoker struct {
 	*invoker.BaseInvoker
 }
@@ -1726,6 +1742,22 @@ func (i *ShowBackupPolicyInvoker) Invoke() (*model.ShowBackupPolicyResponse, err
 		return nil, err
 	} else {
 		return result.(*model.ShowBackupPolicyResponse), nil
+	}
+}
+
+type ShowColdVolumeInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *ShowColdVolumeInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *ShowColdVolumeInvoker) Invoke() (*model.ShowColdVolumeResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.ShowColdVolumeResponse), nil
 	}
 }
 
