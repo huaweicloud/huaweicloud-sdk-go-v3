@@ -2,8 +2,7 @@ package model
 
 import (
 	"github.com/huaweicloud/huaweicloud-sdk-go-v3/core/utils"
-	"go.mongodb.org/mongo-driver/bson"
-	"go.mongodb.org/mongo-driver/bson/primitive"
+	"go.mongodb.org/mongo-driver/v2/bson"
 
 	"strings"
 )
@@ -14,10 +13,10 @@ type KvBlob struct {
 	PrimaryKey *bson.D `bson:"primary_key"`
 
 	// 属性信息，最大2kb。
-	Xblob *primitive.Binary `bson:"xblob,omitempty"`
+	Xblob *bson.Binary `bson:"xblob,omitempty"`
 
 	// 非结构化数据内容。
-	Xattr *primitive.Binary `bson:"xattr,omitempty"`
+	Xattr *bson.Binary `bson:"xattr,omitempty"`
 }
 
 func (o KvBlob) String() string {
