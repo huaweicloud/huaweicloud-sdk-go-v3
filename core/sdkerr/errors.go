@@ -21,11 +21,11 @@ package sdkerr
 
 import (
 	"fmt"
-	"go.mongodb.org/mongo-driver/bson"
 	"io/ioutil"
 	"net/http"
 
 	"github.com/huaweicloud/huaweicloud-sdk-go-v3/core/utils"
+	"go.mongodb.org/mongo-driver/v2/bson"
 )
 
 const (
