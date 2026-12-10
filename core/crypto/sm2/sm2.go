@@ -96,7 +96,8 @@ func (pub *PublicKey) Sm3Digest(msg, uid []byte) ([]byte, error) {
 		return nil, err
 	}
 
-	return e.Bytes(), nil
+	// big.Int.Bytes() drops leading zero bytes; keep the full 32-byte digest
+	return e.FillBytes(make([]byte, 32)), nil
 }
 
 func (pub *PublicKey) EncryptAsn1(data []byte, random io.Reader) ([]byte, error) {
