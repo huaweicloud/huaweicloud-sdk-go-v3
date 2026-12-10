@@ -967,6 +967,29 @@ func (c *AIDataLakeClient) CreateAuraDataframeJobInvoker(request *model.CreateAu
 	return &CreateAuraDataframeJobInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
+// ExecuteAuraDataframeJobMaintenanceQuery 下发python job作业的运维SQL
+//
+// 下发python job作业的运维SQL。
+// 用户通过此接口，带job_id和session_id下发运维查询，jobserver按(job_id, session_id)寻址到cn_instance_id，调用内核维护会话执行查询并同步返回结果。
+// 此接口为同步接口，无配套使用接口和特殊场景。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *AIDataLakeClient) ExecuteAuraDataframeJobMaintenanceQuery(request *model.ExecuteAuraDataframeJobMaintenanceQueryRequest) (*model.ExecuteAuraDataframeJobMaintenanceQueryResponse, error) {
+	requestDef := GenReqDefForExecuteAuraDataframeJobMaintenanceQuery()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.ExecuteAuraDataframeJobMaintenanceQueryResponse), nil
+	}
+}
+
+// ExecuteAuraDataframeJobMaintenanceQueryInvoker 下发python job作业的运维SQL
+func (c *AIDataLakeClient) ExecuteAuraDataframeJobMaintenanceQueryInvoker(request *model.ExecuteAuraDataframeJobMaintenanceQueryRequest) *ExecuteAuraDataframeJobMaintenanceQueryInvoker {
+	requestDef := GenReqDefForExecuteAuraDataframeJobMaintenanceQuery()
+	return &ExecuteAuraDataframeJobMaintenanceQueryInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
 // ListAuraDataframeJob 查看Aura Dataframe Job列表
 //
 // 查询Aura Dataframe Job列表。

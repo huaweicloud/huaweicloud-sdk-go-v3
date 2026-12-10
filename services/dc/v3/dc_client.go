@@ -19,9 +19,9 @@ func DcClientBuilder() *httpclient.HcHttpClientBuilder {
 	return builder
 }
 
-// BindGlobalEips 绑定GEIP操作
+// BindGlobalEips 绑定GEIP
 //
-// 绑定GEIP操作
+// 绑定GEIP
 //
 // Please refer to HUAWEI cloud API Explorer for details.
 func (c *DcClient) BindGlobalEips(request *model.BindGlobalEipsRequest) (*model.BindGlobalEipsResponse, error) {
@@ -34,7 +34,7 @@ func (c *DcClient) BindGlobalEips(request *model.BindGlobalEipsRequest) (*model.
 	}
 }
 
-// BindGlobalEipsInvoker 绑定GEIP操作
+// BindGlobalEipsInvoker 绑定GEIP
 func (c *DcClient) BindGlobalEipsInvoker(request *model.BindGlobalEipsRequest) *BindGlobalEipsInvoker {
 	requestDef := GenReqDefForBindGlobalEips()
 	return &BindGlobalEipsInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
@@ -189,8 +189,8 @@ func (c *DcClient) UpdateConnectGatewayInvoker(request *model.UpdateConnectGatew
 
 // CreateHostedDirectConnect 创建托管专线连接
 //
-// 用于合作伙伴用户最终租户创建托管专线
-// 创建者必须拥有合作伙伴资质，并且已经构建好运营(hosting)专线
+// 用于合作伙伴用户最终租户创建托管专线。
+// 创建者必须拥有合作伙伴资质，并且已经构建好运营(hosting)专线。
 //
 // Please refer to HUAWEI cloud API Explorer for details.
 func (c *DcClient) CreateHostedDirectConnect(request *model.CreateHostedDirectConnectRequest) (*model.CreateHostedDirectConnectResponse, error) {
@@ -274,7 +274,7 @@ func (c *DcClient) ListDirectConnectsInvoker(request *model.ListDirectConnectsRe
 
 // ListHostedDirectConnects 查询租户的托管专线列表
 //
-// 查询合作伙伴创建的托管专线连接列表.
+// 查询合作伙伴创建的托管专线连接列表。
 //
 // Please refer to HUAWEI cloud API Explorer for details.
 func (c *DcClient) ListHostedDirectConnects(request *model.ListHostedDirectConnectsRequest) (*model.ListHostedDirectConnectsResponse, error) {
@@ -316,7 +316,7 @@ func (c *DcClient) ShowDirectConnectInvoker(request *model.ShowDirectConnectRequ
 
 // ShowHostedDirectConnect 查询租户的托管专线详情
 //
-// 查询合法作伙伴的Hosted专线类型.
+// 查询合作伙伴的托管（Hosted）专线信息。
 //
 // Please refer to HUAWEI cloud API Explorer for details.
 func (c *DcClient) ShowHostedDirectConnect(request *model.ShowHostedDirectConnectRequest) (*model.ShowHostedDirectConnectResponse, error) {
@@ -547,7 +547,7 @@ func (c *DcClient) ShowGlobalDcGatewayInvoker(request *model.ShowGlobalDcGateway
 
 // UpdateGlobalDcGateway 更新专线全域接入网关
 //
-// 更新专线全域接入网关global-dc-gateway的名字，描述等信息
+// 更新专线全域接入网关的名称、描述等信息
 //
 // Please refer to HUAWEI cloud API Explorer for details.
 func (c *DcClient) UpdateGlobalDcGateway(request *model.UpdateGlobalDcGatewayRequest) (*model.UpdateGlobalDcGatewayResponse, error) {
@@ -631,7 +631,7 @@ func (c *DcClient) ListPeerLinksInvoker(request *model.ListPeerLinksRequest) *Li
 
 // ShowPeerLink 查询专线关联连接详情
 //
-// 查询指定接入网关的指定的关联连接(peer link)详情
+// 查询指定全域接入网关的指定的关联连接(peer link)详情
 //
 // Please refer to HUAWEI cloud API Explorer for details.
 func (c *DcClient) ShowPeerLink(request *model.ShowPeerLinkRequest) (*model.ShowPeerLinkResponse, error) {
@@ -652,7 +652,7 @@ func (c *DcClient) ShowPeerLinkInvoker(request *model.ShowPeerLinkRequest) *Show
 
 // UpdatePeerLink 更新专线关联连接
 //
-// 更新接入网关与ER对接的关联连接peer-link
+// 更新全域接入网关与ER对接的关联连接peer-link
 //
 // Please refer to HUAWEI cloud API Explorer for details.
 func (c *DcClient) UpdatePeerLink(request *model.UpdatePeerLinkRequest) (*model.UpdatePeerLinkResponse, error) {
@@ -673,7 +673,7 @@ func (c *DcClient) UpdatePeerLinkInvoker(request *model.UpdatePeerLinkRequest) *
 
 // ShowQuotas 查询配额
 //
-// 查询租户各类资源的使用情况，如Directconnect的使用量，虚拟接口的使用量等。
+// 查询租户各类资源的使用情况，如物理连接、虚拟接口等资源的使用量。
 //
 // Please refer to HUAWEI cloud API Explorer for details.
 func (c *DcClient) ShowQuotas(request *model.ShowQuotasRequest) (*model.ShowQuotasResponse, error) {
@@ -762,7 +762,7 @@ func (c *DcClient) DeleteResourceTagInvoker(request *model.DeleteResourceTagRequ
 // ListProjectTags 查询项目标签
 //
 // - 查询租户在指定Project中实例类型的所有资源标签集合。
-// - 标签管理服务需要能够列出当前租户全部已使用的资源标签集合，为各服务打资源标签和过滤实例时提供标签联想功能。
+// - 标签管理服务需要能够列出当前租户全部已使用的资源标签集合，为各服务配置资源标签和过滤实例时提供标签联想功能。
 //
 // Please refer to HUAWEI cloud API Explorer for details.
 func (c *DcClient) ListProjectTags(request *model.ListProjectTagsRequest) (*model.ListProjectTagsResponse, error) {
@@ -909,7 +909,7 @@ func (c *DcClient) ShowVifPeerDetectionInvoker(request *model.ShowVifPeerDetecti
 
 // CreateVirtualGateway 创建虚拟网关
 //
-// 创建虚拟网关
+// 创建虚拟网关。
 //
 // Please refer to HUAWEI cloud API Explorer for details.
 func (c *DcClient) CreateVirtualGateway(request *model.CreateVirtualGatewayRequest) (*model.CreateVirtualGatewayResponse, error) {
@@ -930,7 +930,7 @@ func (c *DcClient) CreateVirtualGatewayInvoker(request *model.CreateVirtualGatew
 
 // DeleteVirtualGateway 删除虚拟网关
 //
-// 删除指定的虚拟网关
+// 删除指定的虚拟网关。
 //
 // Please refer to HUAWEI cloud API Explorer for details.
 func (c *DcClient) DeleteVirtualGateway(request *model.DeleteVirtualGatewayRequest) (*model.DeleteVirtualGatewayResponse, error) {
@@ -951,7 +951,7 @@ func (c *DcClient) DeleteVirtualGatewayInvoker(request *model.DeleteVirtualGatew
 
 // ListVirtualGateways 查询虚拟网关列表
 //
-// 查询虚拟网关列表
+// 查询虚拟网关列表。
 //
 // Please refer to HUAWEI cloud API Explorer for details.
 func (c *DcClient) ListVirtualGateways(request *model.ListVirtualGatewaysRequest) (*model.ListVirtualGatewaysResponse, error) {
@@ -972,7 +972,7 @@ func (c *DcClient) ListVirtualGatewaysInvoker(request *model.ListVirtualGateways
 
 // ShowVirtualGateway 查询虚拟网关详情
 //
-// 查询指定虚拟网关的详细信息
+// 查询指定虚拟网关的详细信息。
 //
 // Please refer to HUAWEI cloud API Explorer for details.
 func (c *DcClient) ShowVirtualGateway(request *model.ShowVirtualGatewayRequest) (*model.ShowVirtualGatewayResponse, error) {
@@ -993,7 +993,7 @@ func (c *DcClient) ShowVirtualGatewayInvoker(request *model.ShowVirtualGatewayRe
 
 // UpdateVirtualGateway 更新虚拟网关信息
 //
-// 更新虚拟网关的信息
+// 更新虚拟网关的信息。
 //
 // Please refer to HUAWEI cloud API Explorer for details.
 func (c *DcClient) UpdateVirtualGateway(request *model.UpdateVirtualGatewayRequest) (*model.UpdateVirtualGatewayResponse, error) {
@@ -1014,7 +1014,7 @@ func (c *DcClient) UpdateVirtualGatewayInvoker(request *model.UpdateVirtualGatew
 
 // CreateVifPeer 创建虚拟接口对等体
 //
-// 每个虚拟接口可支持两个对等体，IPv4和IPv6对等体，在创建虚拟接口时默认创建IPv4对等体， 本接口一般用于增加ipv6对等体。创建虚拟接口对接体之后，可以通过虚拟接口查询配置结果 本接口只在支持Ipv6的区域开放，如需要使用请联系客服
+// 每个虚拟接口支持配置两个对等体：IPv4和IPv6对等体。 在创建虚拟接口时默认创建IPv4对等体，本接口一般用于增加IPv6对等体。创建虚拟接口对接体之后，可以通过虚拟接口查询配置结果 本接口只在支持IPv6的区域开放，如需使用请联系客服。
 //
 // Please refer to HUAWEI cloud API Explorer for details.
 func (c *DcClient) CreateVifPeer(request *model.CreateVifPeerRequest) (*model.CreateVifPeerResponse, error) {
@@ -1035,7 +1035,7 @@ func (c *DcClient) CreateVifPeerInvoker(request *model.CreateVifPeerRequest) *Cr
 
 // CreateVirtualInterface 创建虚拟接口
 //
-// 虚拟接口配置物理专线上与客户互联的IP和路由等相关信息
+// 虚拟接口配置物理专线上与客户互联的IP和路由等相关信息。
 //
 // Please refer to HUAWEI cloud API Explorer for details.
 func (c *DcClient) CreateVirtualInterface(request *model.CreateVirtualInterfaceRequest) (*model.CreateVirtualInterfaceResponse, error) {
@@ -1056,7 +1056,7 @@ func (c *DcClient) CreateVirtualInterfaceInvoker(request *model.CreateVirtualInt
 
 // DeleteVifPeer 删除虚拟接口对应的对等体
 //
-// 删除虚拟接口对等体信息,虚拟接口至少要含一个对等体，最后一个对等体不能删除 本接口只在支持Ipv6的区域开放，如需要使用请联系客服
+// 删除虚拟接口对等体信息，虚拟接口至少要含一个对等体，最后一个对等体不能删除。 本接口只在支持IPv6的区域开放，如需使用请联系客服。
 //
 // Please refer to HUAWEI cloud API Explorer for details.
 func (c *DcClient) DeleteVifPeer(request *model.DeleteVifPeerRequest) (*model.DeleteVifPeerResponse, error) {
@@ -1077,7 +1077,7 @@ func (c *DcClient) DeleteVifPeerInvoker(request *model.DeleteVifPeerRequest) *De
 
 // DeleteVirtualInterface 删除虚拟接口
 //
-// 删除虚拟接口
+// 删除虚拟接口。
 //
 // Please refer to HUAWEI cloud API Explorer for details.
 func (c *DcClient) DeleteVirtualInterface(request *model.DeleteVirtualInterfaceRequest) (*model.DeleteVirtualInterfaceResponse, error) {
@@ -1098,7 +1098,7 @@ func (c *DcClient) DeleteVirtualInterfaceInvoker(request *model.DeleteVirtualInt
 
 // ListSwitchoverTestRecords 查询虚拟接口倒换测试记录列表
 //
-// 查询倒换测试记录列表，只展示operate_status为COMPELTE的记录。
+// 查询倒换测试记录列表，只展示倒换测试操作状态（operate_status）为配置下发完成（COMPLETE）的记录。
 //
 // Please refer to HUAWEI cloud API Explorer for details.
 func (c *DcClient) ListSwitchoverTestRecords(request *model.ListSwitchoverTestRecordsRequest) (*model.ListSwitchoverTestRecordsResponse, error) {
@@ -1119,7 +1119,7 @@ func (c *DcClient) ListSwitchoverTestRecordsInvoker(request *model.ListSwitchove
 
 // ListVirtualInterfaces 查询虚拟接口列表
 //
-// 查询租户所有的虚拟接口列表
+// 查询租户所有的虚拟接口列表。
 //
 // Please refer to HUAWEI cloud API Explorer for details.
 func (c *DcClient) ListVirtualInterfaces(request *model.ListVirtualInterfacesRequest) (*model.ListVirtualInterfacesResponse, error) {
@@ -1140,7 +1140,7 @@ func (c *DcClient) ListVirtualInterfacesInvoker(request *model.ListVirtualInterf
 
 // ShowVirtualInterface 查询虚拟接口详情
 //
-// 查询虚拟接口详细信息
+// 查询虚拟接口详细信息。
 //
 // Please refer to HUAWEI cloud API Explorer for details.
 func (c *DcClient) ShowVirtualInterface(request *model.ShowVirtualInterfaceRequest) (*model.ShowVirtualInterfaceResponse, error) {
@@ -1203,7 +1203,7 @@ func (c *DcClient) UpdateExtendAttributeInvoker(request *model.UpdateExtendAttri
 
 // UpdateVifPeer 更新虚拟接口对等体
 //
-// 更新虚拟接口对等体信息,包括远端子网，名字和描述等。 本接口只在支持Ipv6的区域开放，如需要使用请联系客服
+// 更新虚拟接口对等体信息，包括远端子网、名称和描述等。 本接口只在支持IPv6的区域开放，如需使用请联系客服。
 //
 // Please refer to HUAWEI cloud API Explorer for details.
 func (c *DcClient) UpdateVifPeer(request *model.UpdateVifPeerRequest) (*model.UpdateVifPeerResponse, error) {
@@ -1224,7 +1224,7 @@ func (c *DcClient) UpdateVifPeerInvoker(request *model.UpdateVifPeerRequest) *Up
 
 // UpdateVirtualInterface 更新虚拟接口
 //
-// 更新虚拟接口的详细信息
+// 更新虚拟接口的详细信息。
 //
 // Please refer to HUAWEI cloud API Explorer for details.
 func (c *DcClient) UpdateVirtualInterface(request *model.UpdateVirtualInterfaceRequest) (*model.UpdateVirtualInterfaceResponse, error) {

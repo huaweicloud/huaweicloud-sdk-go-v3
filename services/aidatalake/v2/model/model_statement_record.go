@@ -52,6 +52,29 @@ type StatementRecord struct {
 
 	// **参数解释**：sql执行结束时间，时间戳，单位：毫秒。 **取值范围**：不涉及。
 	FinishTime *sdktime.SdkTime `json:"finish_time,omitempty"`
+
+	// **参数解释**：已处理行数，仅JOB类型返回，SQL类型返回null。 **取值范围**：不涉及。
+	TupleProcessed *int64 `json:"tuple_processed,omitempty"`
+
+	// **参数解释**：作业类型（SQL/JOB）。 **取值范围**：SQL、JOB。
+	StatementType *string `json:"statement_type,omitempty"`
+
+	// **参数解释**：作业名称。 **取值范围**：不涉及。
+	StatementName *string `json:"statement_name,omitempty"`
+
+	// **参数解释**：sql作业排队超时时间（秒）。 **取值范围**：不涉及。
+	WaitTimeout *int32 `json:"wait_timeout,omitempty"`
+
+	// **参数解释**：sql作业排队最大重试次数。 **取值范围**：不涉及。
+	MaxRetryTimes *int32 `json:"max_retry_times,omitempty"`
+
+	// **参数解释**：sql作业所属会话的优先级。 **取值范围**：不涉及。
+	Priority *int32 `json:"priority,omitempty"`
+
+	// **参数解释**：SQL语句来源。 **取值范围**：  - 0：API调用。  - 1：控制台。  - 2：运维通道。
+	Source *int32 `json:"source,omitempty"`
+
+	Error *ErrorMessage `json:"error,omitempty"`
 }
 
 func (o StatementRecord) String() string {

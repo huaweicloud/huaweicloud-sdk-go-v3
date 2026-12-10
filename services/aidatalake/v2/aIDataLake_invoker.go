@@ -725,6 +725,22 @@ func (i *CreateAuraDataframeJobInvoker) Invoke() (*model.CreateAuraDataframeJobR
 	}
 }
 
+type ExecuteAuraDataframeJobMaintenanceQueryInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *ExecuteAuraDataframeJobMaintenanceQueryInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *ExecuteAuraDataframeJobMaintenanceQueryInvoker) Invoke() (*model.ExecuteAuraDataframeJobMaintenanceQueryResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.ExecuteAuraDataframeJobMaintenanceQueryResponse), nil
+	}
+}
+
 type ListAuraDataframeJobInvoker struct {
 	*invoker.BaseInvoker
 }

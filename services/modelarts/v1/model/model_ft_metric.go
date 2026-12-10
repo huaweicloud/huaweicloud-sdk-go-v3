@@ -36,8 +36,14 @@ type FtMetric struct {
 	// 逻辑分组，如 表面loss，用于前端分组或过滤
 	Tags *[]string `json:"tags,omitempty"`
 
+	// **参数解释**：存在tab页签时使用，如四维度数据中的评价指标。 **取值范围**：不涉及。
+	Tabs *[]string `json:"tabs,omitempty"`
+
 	// 单位，如 %、samples/sec，仅用于展示
 	Unit *string `json:"unit,omitempty"`
+
+	// **参数解释**：指标扩展字段(extend)名称国际化配置对象。 **取值范围**：不涉及。
+	I18n *[]Extend `json:"i18n,omitempty"`
 
 	// 数据点数组，严格按时间/步序升序排列
 	Data *interface{} `json:"data"`

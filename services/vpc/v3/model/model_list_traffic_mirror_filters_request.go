@@ -18,12 +18,6 @@ type ListTrafficMirrorFiltersRequest struct {
 	// 使用description过滤查询
 	Description *string `json:"description,omitempty"`
 
-	// 使用创建时间戳排序
-	CreatedAt *string `json:"created_at,omitempty"`
-
-	// 使用更新时间戳排序
-	UpdatedAt *string `json:"updated_at,omitempty"`
-
 	// 功能说明：每页返回的个数 取值范围：0-2000
 	Limit *int32 `json:"limit,omitempty"`
 

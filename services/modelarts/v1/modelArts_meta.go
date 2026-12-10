@@ -5395,6 +5395,17 @@ func GenReqDefForShowWorkspaceQuotas() *def.HttpRequestDef {
 	return requestDef
 }
 
+func GenReqDefForShowWorkspaceUserRolesDetail() *def.HttpRequestDef {
+	reqDefBuilder := def.NewHttpRequestDefBuilder().
+		WithMethod(http.MethodGet).
+		WithPath("/v1/{project_id}/workspaces/users/roles").
+		WithResponse(new(model.ShowWorkspaceUserRolesDetailResponse)).
+		WithContentType("application/json")
+
+	requestDef := reqDefBuilder.Build()
+	return requestDef
+}
+
 func GenReqDefForStartDevServer() *def.HttpRequestDef {
 	reqDefBuilder := def.NewHttpRequestDefBuilder().
 		WithMethod(http.MethodPut).

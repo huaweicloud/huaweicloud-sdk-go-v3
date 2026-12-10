@@ -9,12 +9,12 @@ import (
 // ListDirectConnectLocationsResponse Response Object
 type ListDirectConnectLocationsResponse struct {
 
-	// 专线接入点列表
+	// **参数解释：** 专线接入点列表
 	DirectConnectLocations *[]DirectConnectLocationEntry `json:"direct_connect_locations,omitempty"`
 
 	PageInfo *PageInfo `json:"page_info,omitempty"`
 
-	// 请求ID。
+	// **参数解释：** 请求ID。 **取值范围：** 长度不超过36个字符
 	RequestId      *string `json:"request_id,omitempty"`
 	HttpStatusCode int     `json:"-"`
 }

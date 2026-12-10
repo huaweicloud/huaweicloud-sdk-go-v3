@@ -10,7 +10,7 @@ import (
 type ShowDirectConnectLocationResponse struct {
 	DirectConnectLocation *DirectConnectLocationEntry `json:"direct_connect_location,omitempty"`
 
-	// 请求ID。
+	// **参数解释：** 请求ID。 **取值范围：** 长度不超过36个字符
 	RequestId      *string `json:"request_id,omitempty"`
 	HttpStatusCode int     `json:"-"`
 }

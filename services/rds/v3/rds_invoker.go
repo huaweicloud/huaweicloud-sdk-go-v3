@@ -853,6 +853,22 @@ func (i *ListAutoScalingPolicyInvoker) Invoke() (*model.ListAutoScalingPolicyRes
 	}
 }
 
+type ListAvailableManagementIpCidrInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *ListAvailableManagementIpCidrInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *ListAvailableManagementIpCidrInvoker) Invoke() (*model.ListAvailableManagementIpCidrResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.ListAvailableManagementIpCidrResponse), nil
+	}
+}
+
 type ListBackupTransfersInvoker struct {
 	*invoker.BaseInvoker
 }

@@ -3717,6 +3717,22 @@ func (i *ShowWorkspaceQuotasInvoker) Invoke() (*model.ShowWorkspaceQuotasRespons
 	}
 }
 
+type ShowWorkspaceUserRolesDetailInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *ShowWorkspaceUserRolesDetailInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *ShowWorkspaceUserRolesDetailInvoker) Invoke() (*model.ShowWorkspaceUserRolesDetailResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.ShowWorkspaceUserRolesDetailResponse), nil
+	}
+}
+
 type StartDevServerInvoker struct {
 	*invoker.BaseInvoker
 }

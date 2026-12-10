@@ -4813,27 +4813,6 @@ func (c *WorkspaceClient) ListPortsInvoker(request *model.ListPortsRequest) *Lis
 	return &ListPortsInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
-// ListSecurityGroups 查询安全组列表
-//
-// 该接口查询安全组列表。
-//
-// Please refer to HUAWEI cloud API Explorer for details.
-func (c *WorkspaceClient) ListSecurityGroups(request *model.ListSecurityGroupsRequest) (*model.ListSecurityGroupsResponse, error) {
-	requestDef := GenReqDefForListSecurityGroups()
-
-	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
-		return nil, err
-	} else {
-		return resp.(*model.ListSecurityGroupsResponse), nil
-	}
-}
-
-// ListSecurityGroupsInvoker 查询安全组列表
-func (c *WorkspaceClient) ListSecurityGroupsInvoker(request *model.ListSecurityGroupsRequest) *ListSecurityGroupsInvoker {
-	requestDef := GenReqDefForListSecurityGroups()
-	return &ListSecurityGroupsInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
-}
-
 // ListSubnetBandwidths 查询云办公带宽列表
 //
 // 查询云办公带宽列表。
@@ -4853,48 +4832,6 @@ func (c *WorkspaceClient) ListSubnetBandwidths(request *model.ListSubnetBandwidt
 func (c *WorkspaceClient) ListSubnetBandwidthsInvoker(request *model.ListSubnetBandwidthsRequest) *ListSubnetBandwidthsInvoker {
 	requestDef := GenReqDefForListSubnetBandwidths()
 	return &ListSubnetBandwidthsInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
-}
-
-// ListSubnets 查询子网列表
-//
-// 查询子网列表。
-//
-// Please refer to HUAWEI cloud API Explorer for details.
-func (c *WorkspaceClient) ListSubnets(request *model.ListSubnetsRequest) (*model.ListSubnetsResponse, error) {
-	requestDef := GenReqDefForListSubnets()
-
-	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
-		return nil, err
-	} else {
-		return resp.(*model.ListSubnetsResponse), nil
-	}
-}
-
-// ListSubnetsInvoker 查询子网列表
-func (c *WorkspaceClient) ListSubnetsInvoker(request *model.ListSubnetsRequest) *ListSubnetsInvoker {
-	requestDef := GenReqDefForListSubnets()
-	return &ListSubnetsInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
-}
-
-// ListVpcInfo 查询vpc
-//
-// 查询vpc。
-//
-// Please refer to HUAWEI cloud API Explorer for details.
-func (c *WorkspaceClient) ListVpcInfo(request *model.ListVpcInfoRequest) (*model.ListVpcInfoResponse, error) {
-	requestDef := GenReqDefForListVpcInfo()
-
-	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
-		return nil, err
-	} else {
-		return resp.(*model.ListVpcInfoResponse), nil
-	}
-}
-
-// ListVpcInfoInvoker 查询vpc
-func (c *WorkspaceClient) ListVpcInfoInvoker(request *model.ListVpcInfoRequest) *ListVpcInfoInvoker {
-	requestDef := GenReqDefForListVpcInfo()
-	return &ListVpcInfoInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
 // ShowSubnetBandwidthControlList 查询云办公带宽的控制配置

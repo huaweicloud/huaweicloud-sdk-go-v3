@@ -5,6 +5,22 @@ import (
 	"github.com/huaweicloud/huaweicloud-sdk-go-v3/services/dcos/v1/model"
 )
 
+type ListAssetsRecordsInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *ListAssetsRecordsInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *ListAssetsRecordsInvoker) Invoke() (*model.ListAssetsRecordsResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.ListAssetsRecordsResponse), nil
+	}
+}
+
 type ListOrderInvoker struct {
 	*invoker.BaseInvoker
 }

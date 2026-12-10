@@ -19,6 +19,28 @@ func DcosClientBuilder() *httpclient.HcHttpClientBuilder {
 	return builder
 }
 
+// ListAssetsRecords 资产变更记录
+//
+// - 功能介绍：查询当前租户的资产变更（替换）记录，按工单完成时间倒序分页返回。
+// - 说明：仅支持查询近 6 个月的数据；start_completed_time 不传时默认取当前时间往前 6 个月，传入时不能早于当前时间往前 6 个月。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *DcosClient) ListAssetsRecords(request *model.ListAssetsRecordsRequest) (*model.ListAssetsRecordsResponse, error) {
+	requestDef := GenReqDefForListAssetsRecords()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.ListAssetsRecordsResponse), nil
+	}
+}
+
+// ListAssetsRecordsInvoker 资产变更记录
+func (c *DcosClient) ListAssetsRecordsInvoker(request *model.ListAssetsRecordsRequest) *ListAssetsRecordsInvoker {
+	requestDef := GenReqDefForListAssetsRecords()
+	return &ListAssetsRecordsInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
 // ListOrder 客户查询服务单列表
 //
 // 客户查询服务单列表

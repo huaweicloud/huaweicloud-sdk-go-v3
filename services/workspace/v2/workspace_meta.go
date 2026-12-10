@@ -5123,17 +5123,6 @@ func GenReqDefForListPorts() *def.HttpRequestDef {
 	return requestDef
 }
 
-func GenReqDefForListSecurityGroups() *def.HttpRequestDef {
-	reqDefBuilder := def.NewHttpRequestDefBuilder().
-		WithMethod(http.MethodGet).
-		WithPath("/v2/{project_id}/security-groups").
-		WithResponse(new(model.ListSecurityGroupsResponse)).
-		WithContentType("application/json")
-
-	requestDef := reqDefBuilder.Build()
-	return requestDef
-}
-
 func GenReqDefForListSubnetBandwidths() *def.HttpRequestDef {
 	reqDefBuilder := def.NewHttpRequestDefBuilder().
 		WithMethod(http.MethodGet).
@@ -5169,37 +5158,6 @@ func GenReqDefForListSubnetBandwidths() *def.HttpRequestDef {
 		WithName("BandwidthName").
 		WithJsonTag("bandwidth_name").
 		WithLocationType(def.Query))
-
-	requestDef := reqDefBuilder.Build()
-	return requestDef
-}
-
-func GenReqDefForListSubnets() *def.HttpRequestDef {
-	reqDefBuilder := def.NewHttpRequestDefBuilder().
-		WithMethod(http.MethodGet).
-		WithPath("/v2/{project_id}/subnets").
-		WithResponse(new(model.ListSubnetsResponse)).
-		WithContentType("application/json")
-
-	reqDefBuilder.WithRequestField(def.NewFieldDef().
-		WithName("VpcId").
-		WithJsonTag("vpc_id").
-		WithLocationType(def.Query))
-	reqDefBuilder.WithRequestField(def.NewFieldDef().
-		WithName("AvailabilityZoneId").
-		WithJsonTag("availability_zone_id").
-		WithLocationType(def.Query))
-
-	requestDef := reqDefBuilder.Build()
-	return requestDef
-}
-
-func GenReqDefForListVpcInfo() *def.HttpRequestDef {
-	reqDefBuilder := def.NewHttpRequestDefBuilder().
-		WithMethod(http.MethodGet).
-		WithPath("/v2/{project_id}/vpcs").
-		WithResponse(new(model.ListVpcInfoResponse)).
-		WithContentType("application/json")
 
 	requestDef := reqDefBuilder.Build()
 	return requestDef

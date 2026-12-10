@@ -3657,22 +3657,6 @@ func (i *ListPortsInvoker) Invoke() (*model.ListPortsResponse, error) {
 	}
 }
 
-type ListSecurityGroupsInvoker struct {
-	*invoker.BaseInvoker
-}
-
-func (i *ListSecurityGroupsInvoker) GetBaseInvoker() *invoker.BaseInvoker {
-	return i.BaseInvoker
-}
-
-func (i *ListSecurityGroupsInvoker) Invoke() (*model.ListSecurityGroupsResponse, error) {
-	if result, err := i.BaseInvoker.Invoke(); err != nil {
-		return nil, err
-	} else {
-		return result.(*model.ListSecurityGroupsResponse), nil
-	}
-}
-
 type ListSubnetBandwidthsInvoker struct {
 	*invoker.BaseInvoker
 }
@@ -3686,38 +3670,6 @@ func (i *ListSubnetBandwidthsInvoker) Invoke() (*model.ListSubnetBandwidthsRespo
 		return nil, err
 	} else {
 		return result.(*model.ListSubnetBandwidthsResponse), nil
-	}
-}
-
-type ListSubnetsInvoker struct {
-	*invoker.BaseInvoker
-}
-
-func (i *ListSubnetsInvoker) GetBaseInvoker() *invoker.BaseInvoker {
-	return i.BaseInvoker
-}
-
-func (i *ListSubnetsInvoker) Invoke() (*model.ListSubnetsResponse, error) {
-	if result, err := i.BaseInvoker.Invoke(); err != nil {
-		return nil, err
-	} else {
-		return result.(*model.ListSubnetsResponse), nil
-	}
-}
-
-type ListVpcInfoInvoker struct {
-	*invoker.BaseInvoker
-}
-
-func (i *ListVpcInfoInvoker) GetBaseInvoker() *invoker.BaseInvoker {
-	return i.BaseInvoker
-}
-
-func (i *ListVpcInfoInvoker) Invoke() (*model.ListVpcInfoResponse, error) {
-	if result, err := i.BaseInvoker.Invoke(); err != nil {
-		return nil, err
-	} else {
-		return result.(*model.ListVpcInfoResponse), nil
 	}
 }
 

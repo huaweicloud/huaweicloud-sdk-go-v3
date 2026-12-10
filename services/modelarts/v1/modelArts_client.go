@@ -4943,6 +4943,27 @@ func (c *ModelArtsClient) ShowWorkspaceQuotasInvoker(request *model.ShowWorkspac
 	return &ShowWorkspaceQuotasInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
+// ShowWorkspaceUserRolesDetail 查询用户角色信息
+//
+// 查询用户角色信息接口用于获取指定用户在系统中的角色信息。该接口适用于以下场景：当需要了解用户在系统中的权限和角色时，管理员或系统可以通过此接口查询用户的角色信息。使用该接口的前提条件是用户已存在且系统中已定义了角色信息。查询操作完成后，接口将返回用户的角色列表；若用户不存在或系统中未定义角色信息，接口将返回相应的错误信息。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *ModelArtsClient) ShowWorkspaceUserRolesDetail(request *model.ShowWorkspaceUserRolesDetailRequest) (*model.ShowWorkspaceUserRolesDetailResponse, error) {
+	requestDef := GenReqDefForShowWorkspaceUserRolesDetail()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.ShowWorkspaceUserRolesDetailResponse), nil
+	}
+}
+
+// ShowWorkspaceUserRolesDetailInvoker 查询用户角色信息
+func (c *ModelArtsClient) ShowWorkspaceUserRolesDetailInvoker(request *model.ShowWorkspaceUserRolesDetailRequest) *ShowWorkspaceUserRolesDetailInvoker {
+	requestDef := GenReqDefForShowWorkspaceUserRolesDetail()
+	return &ShowWorkspaceUserRolesDetailInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
 // StartDevServer 启动Lite Server实例
 //
 // 启动Lite Server实例接口用于启动已创建但未运行的Lite Server实例。该接口适用于以下场景：当用户需要开始使用Lite Server实例进行开发或测试时，可以通过此接口启动指定的Lite Server实例。使用该接口的前提条件是Lite Server实例已创建且处于停止状态，用户具有启动实例的权限。若Lite Server实例不存在、已处于运行状态或用户无权限操作，接口将返回相应的错误信息。

@@ -10,7 +10,7 @@ import (
 type TrafficMirrorSourcesOption struct {
 
 	// 功能说明：镜像源ID列表
-	TrafficMirrorSources []string `json:"traffic_mirror_sources"`
+	TrafficMirrorSources *[]string `json:"traffic_mirror_sources,omitempty"`
 }
 
 func (o TrafficMirrorSourcesOption) String() string {

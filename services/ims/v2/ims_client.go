@@ -19,6 +19,7 @@ func ImsClientBuilder() *httpclient.HcHttpClientBuilder {
 	return builder
 }
 
+// Deprecated: This function is deprecated and will be removed in the future versions.
 // AddImageTag 添加镜像标签
 //
 // 该接口用于为指定镜像添加或更新指定的单个标签
@@ -34,6 +35,7 @@ func (c *ImsClient) AddImageTag(request *model.AddImageTagRequest) (*model.AddIm
 	}
 }
 
+// Deprecated: This function is deprecated and will be removed in the future versions.
 // AddImageTagInvoker 添加镜像标签
 func (c *ImsClient) AddImageTagInvoker(request *model.AddImageTagRequest) *AddImageTagInvoker {
 	requestDef := GenReqDefForAddImageTag()
@@ -105,6 +107,7 @@ func (c *ImsClient) BatchDeleteMembersInvoker(request *model.BatchDeleteMembersR
 	return &BatchDeleteMembersInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
+// Deprecated: This function is deprecated and will be removed in the future versions.
 // BatchDeleteTags 批量删除镜像标签
 //
 // 该接口用于为指定镜像批量删除标签。
@@ -120,6 +123,7 @@ func (c *ImsClient) BatchDeleteTags(request *model.BatchDeleteTagsRequest) (*mod
 	}
 }
 
+// Deprecated: This function is deprecated and will be removed in the future versions.
 // BatchDeleteTagsInvoker 批量删除镜像标签
 func (c *ImsClient) BatchDeleteTagsInvoker(request *model.BatchDeleteTagsRequest) *BatchDeleteTagsInvoker {
 	requestDef := GenReqDefForBatchDeleteTags()
@@ -321,6 +325,7 @@ func (c *ImsClient) CreateImageInSafeModeInvoker(request *model.CreateImageInSaf
 	return &CreateImageInSafeModeInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
+// Deprecated: This function is deprecated and will be removed in the future versions.
 // CreateOrUpdateTags 增加或修改标签
 //
 // 该接口主要用于为某个镜像增加或修改一个自定义标签。通过自定义标签，用户可以将镜像进行分类。
@@ -336,6 +341,7 @@ func (c *ImsClient) CreateOrUpdateTags(request *model.CreateOrUpdateTagsRequest)
 	}
 }
 
+// Deprecated: This function is deprecated and will be removed in the future versions.
 // CreateOrUpdateTagsInvoker 增加或修改标签
 func (c *ImsClient) CreateOrUpdateTagsInvoker(request *model.CreateOrUpdateTagsRequest) *CreateOrUpdateTagsInvoker {
 	requestDef := GenReqDefForCreateOrUpdateTags()
@@ -363,6 +369,7 @@ func (c *ImsClient) CreateWholeImageInvoker(request *model.CreateWholeImageReque
 	return &CreateWholeImageInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
+// Deprecated: This function is deprecated and will be removed in the future versions.
 // DeleteImageTag 删除镜像标签
 //
 // 该接口用于为镜像删除指定的标签
@@ -378,6 +385,7 @@ func (c *ImsClient) DeleteImageTag(request *model.DeleteImageTagRequest) (*model
 	}
 }
 
+// Deprecated: This function is deprecated and will be removed in the future versions.
 // DeleteImageTagInvoker 删除镜像标签
 func (c *ImsClient) DeleteImageTagInvoker(request *model.DeleteImageTagRequest) *DeleteImageTagInvoker {
 	requestDef := GenReqDefForDeleteImageTag()
@@ -599,6 +607,7 @@ func (c *ImsClient) ListOsVersionsInvoker(request *model.ListOsVersionsRequest) 
 	return &ListOsVersionsInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
+// Deprecated: This function is deprecated and will be removed in the future versions.
 // ListTags 按条件查询租户镜像标签列表
 //
 // 根据不同条件查询镜像标签列表信息。
@@ -614,6 +623,7 @@ func (c *ImsClient) ListTags(request *model.ListTagsRequest) (*model.ListTagsRes
 	}
 }
 
+// Deprecated: This function is deprecated and will be removed in the future versions.
 // ListTagsInvoker 按条件查询租户镜像标签列表
 func (c *ImsClient) ListTagsInvoker(request *model.ListTagsRequest) *ListTagsInvoker {
 	requestDef := GenReqDefForListTags()

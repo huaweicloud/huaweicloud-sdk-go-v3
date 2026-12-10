@@ -1131,6 +1131,27 @@ func (c *RdsClient) ListAutoScalingPolicyInvoker(request *model.ListAutoScalingP
 	return &ListAutoScalingPolicyInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
+// ListAvailableManagementIpCidr 查询可用管理IP网段
+//
+// 查询可用管理IP网段
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *RdsClient) ListAvailableManagementIpCidr(request *model.ListAvailableManagementIpCidrRequest) (*model.ListAvailableManagementIpCidrResponse, error) {
+	requestDef := GenReqDefForListAvailableManagementIpCidr()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.ListAvailableManagementIpCidrResponse), nil
+	}
+}
+
+// ListAvailableManagementIpCidrInvoker 查询可用管理IP网段
+func (c *RdsClient) ListAvailableManagementIpCidrInvoker(request *model.ListAvailableManagementIpCidrRequest) *ListAvailableManagementIpCidrInvoker {
+	requestDef := GenReqDefForListAvailableManagementIpCidr()
+	return &ListAvailableManagementIpCidrInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
 // ListBackupTransfers 查询转储任务列表
 //
 // 查询转储任务列表

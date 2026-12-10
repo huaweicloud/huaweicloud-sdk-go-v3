@@ -1,3 +1,142 @@
+# 0.1.227 2026-12-10
+
+### HuaweiCloud SDK AIDataLake
+
+- _API Version_
+  - V2
+- _Features_
+  - Support the API `ExecuteAuraDataframeJobMaintenanceQuery`
+- _Bug Fix_
+  - None
+- _Change_
+  - **ListAuraStatementRecords**
+    - changes of request param
+      - `+ start_time_before`
+      - `+ start_time_after`
+      - `+ statement_type`
+    - changes of response param
+      - `+ records.tuple_processed`
+      - `+ records.statement_type`
+      - `+ records.statement_name`
+      - `+ records.wait_timeout`
+      - `+ records.max_retry_times`
+      - `+ records.priority`
+      - `+ records.source`
+      - `+ records.error`
+
+### HuaweiCloud SDK DC
+
+- _API Version_
+  - V3
+- _Features_
+  - None
+- _Bug Fix_
+  - None
+- _Change_
+  - **ShowQuotas**
+    - changes of response param
+      - `+ request_id`
+  - **BindGlobalEips**
+    - changes of response param
+      - `* global_eips: object<ListBindingGeip> -> list<ListBindingGeip>`
+  - **UnbindGlobalEips**
+    - changes of response param
+      - `* global_eips: object<ListBindingGeip> -> list<ListBindingGeip>`
+  - **ListDirectConnectLocations**
+    - changes of response param
+      - `+ direct_connect_locations.location_type`
+      - `+ direct_connect_locations.city`
+      - `+ direct_connect_locations.support_region_type`
+  - **ShowDirectConnectLocation**
+    - changes of response param
+      - `+ direct_connect_location.location_type`
+      - `+ direct_connect_location.city`
+      - `+ direct_connect_location.support_region_type`
+
+### HuaweiCloud SDK DCOS
+
+- _API Version_
+  - V1
+- _Features_
+  - Support the API `ListAssetsRecords`
+- _Bug Fix_
+  - None
+- _Change_
+  - None
+
+### HuaweiCloud SDK IMS
+
+- _API Version_
+  - V2
+- _Features_
+  - None
+- _Bug Fix_
+  - None
+- _Change_
+  - Deprecate the following APIs:
+    - `DeleteImageTag`
+    - `ListTags`
+    - `CreateOrUpdateTags`
+    - `AddImageTag`
+    - `BatchDeleteTags`
+
+### HuaweiCloud SDK ModelArts
+
+- _API Version_
+  - V1
+- _Features_
+  - Support the API `ShowWorkspaceUserRolesDetail`
+- _Bug Fix_
+  - None
+- _Change_
+  - **ShowFtMetrics**
+    - changes of response param
+      - `+ data.metrics.tabs`
+      - `+ data.metrics.i18n`
+
+### HuaweiCloud SDK RDS
+
+- _API Version_
+  - V3
+- _Features_
+  - Support the API `ListAvailableManagementIpCidr`
+- _Bug Fix_
+  - None
+- _Change_
+  - None
+
+### HuaweiCloud SDK VPC
+
+- _API Version_
+  - V3
+- _Features_
+  - None
+- _Bug Fix_
+  - None
+- _Change_
+  - **ListTrafficMirrorSessions**
+    - changes of request param
+      - `- created_at`
+      - `- updated_at`
+  - **BatchCreateSubNetworkInterface**
+    - changes of request param
+      - `+ sub_network_interface.tags`
+  - **ListTrafficMirrorFilters**
+    - changes of request param
+      - `- created_at`
+      - `- updated_at`
+
+### HuaweiCloud SDK Workspace
+
+- _API Version_
+  - V2
+- _Features_
+  - None
+- _Bug Fix_
+  - None
+- _Change_
+  - Remove the APIs `ListSecurityGroups`, `ListVpcInfo`, `ListSubnets`
+
 # 0.1.226 2026-12-03
 
 ### HuaweiCloud SDK AIDataLake

@@ -27,7 +27,7 @@ type StatementExecuteRequestBody struct {
 	// **参数解释**：同步执行或异步执行。 **约束限制**：不涉及。 **取值范围**：   - true：同步。   - false：异步。 **默认取值**：true（未传时默认同步执行）。
 	IsSync *bool `json:"is_sync,omitempty"`
 
-	// **参数解释**：是否来自运维通道。 **约束限制**：不涉及。 **取值范围**：  - true：运维通道语句。  - false：不是运维通道语句。 **默认取值**：false
+	// **参数解释**：是否通过运维通道执行该SQL语句。 **约束限制**：仅支持查询/诊断类SQL；true时只支持同步执行。 **取值范围**：  - true：通过运维通道执行。  - false：普通执行。 **默认取值**：false
 	IsMaintainStatement *bool `json:"is_maintain_statement,omitempty"`
 
 	// **参数解释**：获取结果集的方式。 **约束限制**：不涉及。 **取值范围**：   - DEFAULT：直接返回结果集。   - READ_OBS：返回结果集在桶上的路径，而不是直接返回结果集。 **默认取值**：DEFAULT。
