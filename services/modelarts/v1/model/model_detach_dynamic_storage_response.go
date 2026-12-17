@@ -12,7 +12,7 @@ import (
 // DetachDynamicStorageResponse Response Object
 type DetachDynamicStorageResponse struct {
 
-	// **参数解释**：存储类型。可选值为OBS/OBSFS/EFS。 **取值范围**：不涉及。
+	// **参数解释**：存储类型。 **取值范围**：OBS/OBSFS。
 	Category *DetachDynamicStorageResponseCategory `json:"category,omitempty"`
 
 	// **参数解释**：动态挂载实例ID。 **取值范围**：不涉及。
@@ -30,12 +30,18 @@ type DetachDynamicStorageResponse struct {
 	// **参数解释**：挂载失败原因，动态挂载状态为MOUNT_FAILED时返回。 **取值范围**：不涉及。
 	FailureReason *string `json:"failure_reason,omitempty"`
 
+	// **参数解释**：存储挂载类型。 **取值范围**：枚举类型，取值如下：  - STATIC:不支持在实例运行期间挂载以及卸载的存储 - DYNAMIC:支持在实例运行期间挂载以及卸载的存储
+	MountType *string `json:"mount_type,omitempty"`
+
 	// **参数解释**：EFS存储实例ID。 **取值范围**：不涉及。
 	EfsId *string `json:"efs_id,omitempty"`
 
-	// **参数解释**：存储挂载类型。 **取值范围**：枚举类型，取值如下：  - STATIC:不支持在实例运行期间挂载以及卸载的存储 - DYNAMIC:支持在实例运行期间挂载以及卸载的存储
-	MountType      *string `json:"mount_type,omitempty"`
-	HttpStatusCode int     `json:"-"`
+	// **参数解释**：挂载参数列表。 **取值范围**：不涉及。
+	MountOptions *[]string `json:"mount_options,omitempty"`
+
+	// **参数解释**：是否只读。 **取值范围**：不涉及。
+	ReadOnly       *bool `json:"read_only,omitempty"`
+	HttpStatusCode int   `json:"-"`
 }
 
 func (o DetachDynamicStorageResponse) String() string {
@@ -52,21 +58,13 @@ type DetachDynamicStorageResponseCategory struct {
 }
 
 type DetachDynamicStorageResponseCategoryEnum struct {
-	OBS   DetachDynamicStorageResponseCategory
 	OBSFS DetachDynamicStorageResponseCategory
-	EFS   DetachDynamicStorageResponseCategory
 }
 
 func GetDetachDynamicStorageResponseCategoryEnum() DetachDynamicStorageResponseCategoryEnum {
 	return DetachDynamicStorageResponseCategoryEnum{
-		OBS: DetachDynamicStorageResponseCategory{
-			value: "OBS",
-		},
 		OBSFS: DetachDynamicStorageResponseCategory{
 			value: "OBSFS",
-		},
-		EFS: DetachDynamicStorageResponseCategory{
-			value: "EFS",
 		},
 	}
 }

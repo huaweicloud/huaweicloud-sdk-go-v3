@@ -10,7 +10,7 @@ import (
 type ShowV2EndpointResourceLimitResponse struct {
 	Body *[]ResourceLimit `json:"body,omitempty"`
 
-	XRequestId     *string `json:"X-request-id,omitempty"`
+	XRequestId     *string `json:"X-Request-Id,omitempty"`
 	HttpStatusCode int     `json:"-"`
 }
 

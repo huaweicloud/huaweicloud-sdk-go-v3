@@ -197,6 +197,22 @@ func (i *BatchTagDelActionInvoker) Invoke() (*model.BatchTagDelActionResponse, e
 	}
 }
 
+type BatchUpgradeInstancesInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *BatchUpgradeInstancesInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *BatchUpgradeInstancesInvoker) Invoke() (*model.BatchUpgradeInstancesResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.BatchUpgradeInstancesResponse), nil
+	}
+}
+
 type ChangeBackupConfigInvoker struct {
 	*invoker.BaseInvoker
 }

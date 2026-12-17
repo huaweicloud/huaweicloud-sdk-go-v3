@@ -9,6 +9,8 @@ import (
 // NetworkMetadataUpdate 更新网络资源时的metadata信息。
 type NetworkMetadataUpdate struct {
 	Annotations *NetworkMetadataAnnotations `json:"annotations,omitempty"`
+
+	Labels *NetworkUpdateLabels `json:"labels,omitempty"`
 }
 
 func (o NetworkMetadataUpdate) String() string {

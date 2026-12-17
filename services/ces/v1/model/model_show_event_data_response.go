@@ -9,7 +9,7 @@ import (
 // ShowEventDataResponse Response Object
 type ShowEventDataResponse struct {
 
-	// **参数解释**： 配置信息列表 **取值范围**： 不涉及
+	// **参数解释**： 配置信息列表。 **取值范围**： 不涉及
 	Datapoints     *[]EventDataInfo `json:"datapoints,omitempty"`
 	HttpStatusCode int              `json:"-"`
 }

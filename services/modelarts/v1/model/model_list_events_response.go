@@ -18,8 +18,11 @@ type ListEventsResponse struct {
 	Metadata *EventListMeta `json:"metadata,omitempty"`
 
 	// **参数描述**：事件列表。
-	Items          *[]EventModel `json:"items,omitempty"`
-	HttpStatusCode int           `json:"-"`
+	Items *[]EventModel `json:"items,omitempty"`
+
+	// **参数解释**：总事件条数。 **取值范围**：不涉及。
+	Total          *int32 `json:"total,omitempty"`
+	HttpStatusCode int    `json:"-"`
 }
 
 func (o ListEventsResponse) String() string {

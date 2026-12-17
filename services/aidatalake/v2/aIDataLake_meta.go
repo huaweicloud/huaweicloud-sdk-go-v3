@@ -59,7 +59,7 @@ func GenReqDefForCreateV2Agency() *def.HttpRequestDef {
 
 	reqDefBuilder.WithResponseField(def.NewFieldDef().
 		WithName("XRequestId").
-		WithJsonTag("X-request-id").
+		WithJsonTag("X-Request-Id").
 		WithKindName("string").
 		WithLocationType(def.Header))
 
@@ -164,7 +164,7 @@ func GenReqDefForCreateV2Workspace() *def.HttpRequestDef {
 
 	reqDefBuilder.WithResponseField(def.NewFieldDef().
 		WithName("XRequestId").
-		WithJsonTag("X-request-id").
+		WithJsonTag("X-Request-Id").
 		WithKindName("string").
 		WithLocationType(def.Header))
 
@@ -217,7 +217,7 @@ func GenReqDefForDeleteV2Compute() *def.HttpRequestDef {
 
 	reqDefBuilder.WithResponseField(def.NewFieldDef().
 		WithName("XRequestId").
-		WithJsonTag("X-request-id").
+		WithJsonTag("X-Request-Id").
 		WithKindName("string").
 		WithLocationType(def.Header))
 
@@ -248,7 +248,7 @@ func GenReqDefForDeleteV2Endpoint() *def.HttpRequestDef {
 
 	reqDefBuilder.WithResponseField(def.NewFieldDef().
 		WithName("XRequestId").
-		WithJsonTag("X-request-id").
+		WithJsonTag("X-Request-Id").
 		WithKindName("string").
 		WithLocationType(def.Header))
 
@@ -314,7 +314,7 @@ func GenReqDefForDeleteV2TenantImageVersion() *def.HttpRequestDef {
 
 	reqDefBuilder.WithResponseField(def.NewFieldDef().
 		WithName("XRequestId").
-		WithJsonTag("X-request-id").
+		WithJsonTag("X-Request-Id").
 		WithKindName("string").
 		WithLocationType(def.Header))
 
@@ -336,7 +336,7 @@ func GenReqDefForDeleteV2Workspace() *def.HttpRequestDef {
 
 	reqDefBuilder.WithResponseField(def.NewFieldDef().
 		WithName("XRequestId").
-		WithJsonTag("X-request-id").
+		WithJsonTag("X-Request-Id").
 		WithKindName("string").
 		WithLocationType(def.Header))
 
@@ -674,7 +674,7 @@ func GenReqDefForListV2TenantImages() *def.HttpRequestDef {
 
 	reqDefBuilder.WithResponseField(def.NewFieldDef().
 		WithName("XRequestId").
-		WithJsonTag("X-request-id").
+		WithJsonTag("X-Request-Id").
 		WithKindName("string").
 		WithLocationType(def.Header))
 
@@ -716,7 +716,7 @@ func GenReqDefForListV2Workspaces() *def.HttpRequestDef {
 
 	reqDefBuilder.WithResponseField(def.NewFieldDef().
 		WithName("XRequestId").
-		WithJsonTag("X-request-id").
+		WithJsonTag("X-Request-Id").
 		WithKindName("string").
 		WithLocationType(def.Header))
 
@@ -737,7 +737,7 @@ func GenReqDefForRegisterV2TenantImage() *def.HttpRequestDef {
 
 	reqDefBuilder.WithResponseField(def.NewFieldDef().
 		WithName("XRequestId").
-		WithJsonTag("X-request-id").
+		WithJsonTag("X-Request-Id").
 		WithKindName("string").
 		WithLocationType(def.Header))
 
@@ -827,7 +827,7 @@ func GenReqDefForShowV2ComputesMetrics() *def.HttpRequestDef {
 
 	reqDefBuilder.WithResponseField(def.NewFieldDef().
 		WithName("XRequestId").
-		WithJsonTag("X-request-id").
+		WithJsonTag("X-Request-Id").
 		WithKindName("string").
 		WithLocationType(def.Header))
 
@@ -886,7 +886,7 @@ func GenReqDefForShowV2EndpointResourceLimit() *def.HttpRequestDef {
 
 	reqDefBuilder.WithResponseField(def.NewFieldDef().
 		WithName("XRequestId").
-		WithJsonTag("X-request-id").
+		WithJsonTag("X-Request-Id").
 		WithKindName("string").
 		WithLocationType(def.Header))
 
@@ -929,7 +929,7 @@ func GenReqDefForShowV2EndpointsMetrics() *def.HttpRequestDef {
 
 	reqDefBuilder.WithResponseField(def.NewFieldDef().
 		WithName("XRequestId").
-		WithJsonTag("X-request-id").
+		WithJsonTag("X-Request-Id").
 		WithKindName("string").
 		WithLocationType(def.Header))
 
@@ -987,7 +987,7 @@ func GenReqDefForShowV2Workspace() *def.HttpRequestDef {
 
 	reqDefBuilder.WithResponseField(def.NewFieldDef().
 		WithName("XRequestId").
-		WithJsonTag("X-request-id").
+		WithJsonTag("X-Request-Id").
 		WithKindName("string").
 		WithLocationType(def.Header))
 
@@ -1080,7 +1080,7 @@ func GenReqDefForUpdateV2TenantImageVersion() *def.HttpRequestDef {
 
 	reqDefBuilder.WithResponseField(def.NewFieldDef().
 		WithName("XRequestId").
-		WithJsonTag("X-request-id").
+		WithJsonTag("X-Request-Id").
 		WithKindName("string").
 		WithLocationType(def.Header))
 
@@ -1106,7 +1106,7 @@ func GenReqDefForUpdateV2Workspace() *def.HttpRequestDef {
 
 	reqDefBuilder.WithResponseField(def.NewFieldDef().
 		WithName("XRequestId").
-		WithJsonTag("X-request-id").
+		WithJsonTag("X-Request-Id").
 		WithKindName("string").
 		WithLocationType(def.Header))
 
@@ -1132,7 +1132,7 @@ func GenReqDefForCancelAuraDataframeJob() *def.HttpRequestDef {
 
 	reqDefBuilder.WithResponseField(def.NewFieldDef().
 		WithName("XRequestId").
-		WithJsonTag("X-request-id").
+		WithJsonTag("X-Request-Id").
 		WithKindName("string").
 		WithLocationType(def.Header))
 
@@ -1158,7 +1158,7 @@ func GenReqDefForCreateAuraDataframeJob() *def.HttpRequestDef {
 
 	reqDefBuilder.WithResponseField(def.NewFieldDef().
 		WithName("XRequestId").
-		WithJsonTag("X-request-id").
+		WithJsonTag("X-Request-Id").
 		WithKindName("string").
 		WithLocationType(def.Header))
 
@@ -1227,6 +1227,12 @@ func GenReqDefForListAuraDataframeJob() *def.HttpRequestDef {
 		WithJsonTag("status").
 		WithLocationType(def.Query))
 
+	reqDefBuilder.WithResponseField(def.NewFieldDef().
+		WithName("XRequestId").
+		WithJsonTag("X-Request-Id").
+		WithKindName("string").
+		WithLocationType(def.Header))
+
 	requestDef := reqDefBuilder.Build()
 	return requestDef
 }
@@ -1246,6 +1252,12 @@ func GenReqDefForShowAuraDataframeJob() *def.HttpRequestDef {
 		WithName("JobId").
 		WithJsonTag("job_id").
 		WithLocationType(def.Path))
+
+	reqDefBuilder.WithResponseField(def.NewFieldDef().
+		WithName("XRequestId").
+		WithJsonTag("X-Request-Id").
+		WithKindName("string").
+		WithLocationType(def.Header))
 
 	requestDef := reqDefBuilder.Build()
 	return requestDef
@@ -1271,6 +1283,12 @@ func GenReqDefForCancelAuraSqlStatement() *def.HttpRequestDef {
 		WithJsonTag("statement_id").
 		WithLocationType(def.Path))
 
+	reqDefBuilder.WithResponseField(def.NewFieldDef().
+		WithName("XRequestId").
+		WithJsonTag("X-Request-Id").
+		WithKindName("string").
+		WithLocationType(def.Header))
+
 	requestDef := reqDefBuilder.Build()
 	return requestDef
 }
@@ -1290,6 +1308,12 @@ func GenReqDefForCloseAuraSqlSession() *def.HttpRequestDef {
 		WithName("SessionId").
 		WithJsonTag("session_id").
 		WithLocationType(def.Path))
+
+	reqDefBuilder.WithResponseField(def.NewFieldDef().
+		WithName("XRequestId").
+		WithJsonTag("X-Request-Id").
+		WithKindName("string").
+		WithLocationType(def.Header))
 
 	requestDef := reqDefBuilder.Build()
 	return requestDef
@@ -1313,7 +1337,7 @@ func GenReqDefForCreateAuraSqlSession() *def.HttpRequestDef {
 
 	reqDefBuilder.WithResponseField(def.NewFieldDef().
 		WithName("XRequestId").
-		WithJsonTag("X-request-id").
+		WithJsonTag("X-Request-Id").
 		WithKindName("string").
 		WithLocationType(def.Header))
 
@@ -1340,6 +1364,12 @@ func GenReqDefForExecuteAuraSqlStatement() *def.HttpRequestDef {
 	reqDefBuilder.WithResponseField(def.NewFieldDef().
 		WithName("Body").
 		WithLocationType(def.Body))
+
+	reqDefBuilder.WithResponseField(def.NewFieldDef().
+		WithName("XRequestId").
+		WithJsonTag("X-Request-Id").
+		WithKindName("string").
+		WithLocationType(def.Header))
 
 	requestDef := reqDefBuilder.Build()
 	return requestDef
@@ -1377,6 +1407,12 @@ func GenReqDefForListAuraSessionStatementRecords() *def.HttpRequestDef {
 		WithName("Status").
 		WithJsonTag("status").
 		WithLocationType(def.Query))
+
+	reqDefBuilder.WithResponseField(def.NewFieldDef().
+		WithName("XRequestId").
+		WithJsonTag("X-Request-Id").
+		WithKindName("string").
+		WithLocationType(def.Header))
 
 	requestDef := reqDefBuilder.Build()
 	return requestDef
@@ -1426,6 +1462,12 @@ func GenReqDefForListAuraSqlSessions() *def.HttpRequestDef {
 		WithName("Limit").
 		WithJsonTag("limit").
 		WithLocationType(def.Query))
+
+	reqDefBuilder.WithResponseField(def.NewFieldDef().
+		WithName("XRequestId").
+		WithJsonTag("X-Request-Id").
+		WithKindName("string").
+		WithLocationType(def.Header))
 
 	requestDef := reqDefBuilder.Build()
 	return requestDef
@@ -1496,6 +1538,12 @@ func GenReqDefForListAuraStatementRecords() *def.HttpRequestDef {
 		WithJsonTag("statement_type").
 		WithLocationType(def.Query))
 
+	reqDefBuilder.WithResponseField(def.NewFieldDef().
+		WithName("XRequestId").
+		WithJsonTag("X-Request-Id").
+		WithKindName("string").
+		WithLocationType(def.Header))
+
 	requestDef := reqDefBuilder.Build()
 	return requestDef
 }
@@ -1518,7 +1566,7 @@ func GenReqDefForShowAuraSqlSession() *def.HttpRequestDef {
 
 	reqDefBuilder.WithResponseField(def.NewFieldDef().
 		WithName("XRequestId").
-		WithJsonTag("X-request-id").
+		WithJsonTag("X-Request-Id").
 		WithKindName("string").
 		WithLocationType(def.Header))
 
@@ -1559,6 +1607,12 @@ func GenReqDefForShowAuraSqlStatementResult() *def.HttpRequestDef {
 		WithName("Body").
 		WithLocationType(def.Body))
 
+	reqDefBuilder.WithResponseField(def.NewFieldDef().
+		WithName("XRequestId").
+		WithJsonTag("X-Request-Id").
+		WithKindName("string").
+		WithLocationType(def.Header))
+
 	requestDef := reqDefBuilder.Build()
 	return requestDef
 }
@@ -1587,6 +1641,12 @@ func GenReqDefForShowAuraStatementOperatorMetrics() *def.HttpRequestDef {
 		WithName("Body").
 		WithLocationType(def.Body))
 
+	reqDefBuilder.WithResponseField(def.NewFieldDef().
+		WithName("XRequestId").
+		WithJsonTag("X-Request-Id").
+		WithKindName("string").
+		WithLocationType(def.Header))
+
 	requestDef := reqDefBuilder.Build()
 	return requestDef
 }
@@ -1614,6 +1674,12 @@ func GenReqDefForShowAuraStatementQueryMetrics() *def.HttpRequestDef {
 	reqDefBuilder.WithResponseField(def.NewFieldDef().
 		WithName("Body").
 		WithLocationType(def.Body))
+
+	reqDefBuilder.WithResponseField(def.NewFieldDef().
+		WithName("XRequestId").
+		WithJsonTag("X-Request-Id").
+		WithKindName("string").
+		WithLocationType(def.Header))
 
 	requestDef := reqDefBuilder.Build()
 	return requestDef
@@ -2050,7 +2116,7 @@ func GenReqDefForDeleteV2RayFederation() *def.HttpRequestDef {
 
 	reqDefBuilder.WithResponseField(def.NewFieldDef().
 		WithName("XRequestId").
-		WithJsonTag("X-request-id").
+		WithJsonTag("X-Request-Id").
 		WithKindName("string").
 		WithLocationType(def.Header))
 
@@ -2267,7 +2333,7 @@ func GenReqDefForCloseRaySession() *def.HttpRequestDef {
 
 	reqDefBuilder.WithResponseField(def.NewFieldDef().
 		WithName("XRequestId").
-		WithJsonTag("X-request-id").
+		WithJsonTag("X-Request-Id").
 		WithKindName("string").
 		WithLocationType(def.Header))
 
@@ -2293,7 +2359,7 @@ func GenReqDefForCreateRaySession() *def.HttpRequestDef {
 
 	reqDefBuilder.WithResponseField(def.NewFieldDef().
 		WithName("XRequestId").
-		WithJsonTag("X-request-id").
+		WithJsonTag("X-Request-Id").
 		WithKindName("string").
 		WithLocationType(def.Header))
 
@@ -2752,7 +2818,7 @@ func GenReqDefForCountV2TagResources() *def.HttpRequestDef {
 
 	reqDefBuilder.WithResponseField(def.NewFieldDef().
 		WithName("XRequestId").
-		WithJsonTag("X-request-id").
+		WithJsonTag("X-Request-Id").
 		WithKindName("string").
 		WithLocationType(def.Header))
 
@@ -2791,7 +2857,7 @@ func GenReqDefForListV2ProjectTags() *def.HttpRequestDef {
 
 	reqDefBuilder.WithResponseField(def.NewFieldDef().
 		WithName("XRequestId").
-		WithJsonTag("X-request-id").
+		WithJsonTag("X-Request-Id").
 		WithKindName("string").
 		WithLocationType(def.Header))
 
@@ -2826,7 +2892,7 @@ func GenReqDefForListV2ResourceTags() *def.HttpRequestDef {
 
 	reqDefBuilder.WithResponseField(def.NewFieldDef().
 		WithName("XRequestId").
-		WithJsonTag("X-request-id").
+		WithJsonTag("X-Request-Id").
 		WithKindName("string").
 		WithLocationType(def.Header))
 
@@ -2865,7 +2931,7 @@ func GenReqDefForListV2TagResources() *def.HttpRequestDef {
 
 	reqDefBuilder.WithResponseField(def.NewFieldDef().
 		WithName("XRequestId").
-		WithJsonTag("X-request-id").
+		WithJsonTag("X-Request-Id").
 		WithKindName("string").
 		WithLocationType(def.Header))
 

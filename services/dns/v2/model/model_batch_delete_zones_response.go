@@ -9,7 +9,7 @@ import (
 // BatchDeleteZonesResponse Response Object
 type BatchDeleteZonesResponse struct {
 
-	// **参数解释：** 域名列表信息。 **取值范围：** 不涉及。
+	// **参数解释：** 域名列表信息。 该字段为数组，每个元素包含域名ID、名称、类型及状态等。
 	Zones *[]ZoneData `json:"zones,omitempty"`
 
 	Metadata       *Metadata `json:"metadata,omitempty"`

@@ -8,7 +8,8 @@ import (
 
 // CancelAuraSqlStatementResponse Response Object
 type CancelAuraSqlStatementResponse struct {
-	HttpStatusCode int `json:"-"`
+	XRequestId     *string `json:"X-Request-Id,omitempty"`
+	HttpStatusCode int     `json:"-"`
 }
 
 func (o CancelAuraSqlStatementResponse) String() string {

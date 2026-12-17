@@ -6,7 +6,7 @@ import (
 	"strings"
 )
 
-// GroupIdResp **参数解释** 资源分组ID。 **取值范围** 以\"rg\"开头，后面跟着22个字母或数字
+// GroupIdResp **参数解释**： 资源分组ID。 **取值范围**： 以\"rg\"开头，后面跟着22个字母或数字
 type GroupIdResp struct {
 }
 

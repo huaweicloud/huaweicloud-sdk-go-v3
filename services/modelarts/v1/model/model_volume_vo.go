@@ -17,6 +17,9 @@ type VolumeVo struct {
 
 	// **参数解释**：磁盘个数。不指定默认值为1。 **取值范围**：不涉及。
 	Count *int32 `json:"count,omitempty"`
+
+	// **参数解释**：已挂载磁盘实例id。
+	VolumeId *string `json:"volumeId,omitempty"`
 }
 
 func (o VolumeVo) String() string {

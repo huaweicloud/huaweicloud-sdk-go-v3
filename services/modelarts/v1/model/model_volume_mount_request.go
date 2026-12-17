@@ -12,7 +12,7 @@ import (
 // VolumeMountRequest **参数解释**：实例的扩展存储配置 **约束限制**：最大数量为30。
 type VolumeMountRequest struct {
 
-	// **参数解释**：notebook支持的扩展存储类型，详见[[开发环境中如何选择存储](https://support.huaweicloud.com/usermanual-standard-modelarts/devtool-modelarts_0004.html#section7)](tag:hc)[[开发环境中如何选择存储](https://support.huaweicloud.com/intl/zh-cn/usermanual-standard-modelarts/devtool-modelarts_0004.html#section6)](tag:hk)[《用户指南》的“开发环境中如何选择存储”章节](tag:fcs,fcs-super) **约束限制**：不涉及 **默认取值**：不涉及。 **取值范围**：枚举类型，取值如下： - EVS：云硬盘 - OBS：对象存储服务 - OBSFS：并行文件系统（PFS） - EFS：弹性文件服务（SFS Turbo）
+	// **参数解释**：支持的存储类型。不同存储类型的差异，详见[[开发环境中如何选择存储](https://support.huaweicloud.com/devtool-modelarts/devtool-modelarts_0005.html)](tag:hc)[[开发环境中如何选择存储](https://support.huaweicloud.com/intl/zh-cn/devtool-modelarts/devtool-modelarts_0005.html)](tag:hk)[《用户指南》的“开发环境中如何选择存储”章节](tag:fcs,hcso)。 **约束限制**：不涉及 **默认取值**：不涉及。 **取值范围**：枚举类型，取值如下： - EVS：云硬盘 - OBS：对象存储服务 - OBSFS：并行文件系统（PFS） - EFS：弹性文件服务（SFS Turbo）
 	Category VolumeMountRequestCategory `json:"category"`
 
 	// **参数解释**：资源所属 **参数约束**：不涉及。 **取值范围**：枚举类型，取值如下： - MANAGED：托管，即资源在服务上。 - DEDICATED：非托管，即资源在用户账号上，只有在category为EFS时支持。 **默认取值**：不涉及。
@@ -27,7 +27,7 @@ type VolumeMountRequest struct {
 	// **参数解释**：在Notebook实例中挂载的路径 **参数约束**：最大长度 256 字符
 	MountPath *string `json:"mount_path,omitempty"`
 
-	// **参数解释**：扩展存储挂载目录是否只读。默认值为false，可读写 **参数约束**：不涉及
+	// **参数解释**：扩展存储挂载目录是否只读。默认值为false，可读写 **参数约束**：工作目录不支持挂载为只读，设置只读时忽略
 	ReadOnly *bool `json:"read_only,omitempty"`
 
 	// **参数解释**：DEW存储的用户AKSK凭据名称 **参数约束**：当category为OBS时必填，仅支持大小写字母、数字、中划线、下划线，长度 1-64 字符
@@ -35,6 +35,9 @@ type VolumeMountRequest struct {
 
 	// **参数解释**：EVS云硬盘存储容量，单位GB。 **约束限制**：category为EVS时有效。 **取值范围**：不涉及。 **默认取值**：5。
 	Capacity *int32 `json:"capacity,omitempty"`
+
+	// **参数解释**：挂载参数列表。 **约束限制**：最多20项，相同文件系统（OBS桶/并行文件系统/SFS Turbo）的工作目录挂载和扩展存储挂载点，挂载参数必须一致 **取值范围**：不涉及。 **默认取值**：无。
+	MountOptions *[]string `json:"mount_options,omitempty"`
 }
 
 func (o VolumeMountRequest) String() string {
@@ -51,6 +54,7 @@ type VolumeMountRequestCategory struct {
 }
 
 type VolumeMountRequestCategoryEnum struct {
+	EVS   VolumeMountRequestCategory
 	OBS   VolumeMountRequestCategory
 	OBSFS VolumeMountRequestCategory
 	EFS   VolumeMountRequestCategory
@@ -58,6 +62,9 @@ type VolumeMountRequestCategoryEnum struct {
 
 func GetVolumeMountRequestCategoryEnum() VolumeMountRequestCategoryEnum {
 	return VolumeMountRequestCategoryEnum{
+		EVS: VolumeMountRequestCategory{
+			value: "EVS",
+		},
 		OBS: VolumeMountRequestCategory{
 			value: "OBS",
 		},

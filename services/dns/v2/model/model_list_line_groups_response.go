@@ -9,7 +9,7 @@ import (
 // ListLineGroupsResponse Response Object
 type ListLineGroupsResponse struct {
 
-	// 列表对象。
+	// **参数解释：** 线路分组列表。 该字段为数组，每个元素包含线路分组ID、名称及所含线路等信息。
 	Linegroups *[]CreateLineGroupsResp `json:"linegroups,omitempty"`
 
 	Metadata       *Metadata `json:"metadata,omitempty"`

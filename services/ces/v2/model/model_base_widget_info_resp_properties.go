@@ -9,37 +9,37 @@ import (
 	"strings"
 )
 
-// BaseWidgetInfoRespProperties **参数解释** 额外信息
+// BaseWidgetInfoRespProperties **参数解释**： 额外信息。
 type BaseWidgetInfoRespProperties struct {
 
-	// **参数解释** 聚合类型 **取值范围** 目前只有TopN这一种类型，折线图不支持该参数
+	// **参数解释**： 聚合类型。 **取值范围**： 目前只有TopN这一种类型，折线图不支持该参数。
 	Filter *BaseWidgetInfoRespPropertiesFilter `json:"filter,omitempty"`
 
-	// **参数解释** Top前N个；折线图时为随机展示的时序数据条数 **取值范围** 最小值为1，最大值为2147483647
+	// **参数解释**： Top前N个；折线图时为随机展示的时序数据条数。 **取值范围**： 最小值为1，最大值为2147483647。
 	TopN *int32 `json:"topN,omitempty"`
 
-	// **参数解释** 排序字段 **取值范围** - asc:正序 - desc:倒序
+	// **参数解释**： 排序字段。 **取值范围**： - asc：正序 - desc：倒序
 	Order *BaseWidgetInfoRespPropertiesOrder `json:"order,omitempty"`
 
-	// **参数解释** 监控视图的描述信息 **取值范围** 长度为[0,200]个字符
+	// **参数解释**： 监控视图的描述信息。 **取值范围**： 长度为0到200个字符。
 	Description *string `json:"description,omitempty"`
 
-	// **参数解释** 是否展示同比（上周同一时间）数据 **取值范围** - true:展示 - false:不展示
+	// **参数解释**： 是否展示同比（上周同一时间）数据。 **取值范围**： - true：展示 - false：不展示
 	LastWeekCompareEnable *bool `json:"last_week_compare_enable,omitempty"`
 
-	// **参数解释** 是否展示环比（昨天同一时间）数据 **取值范围** - true:展示 - false:不展示
+	// **参数解释**： 是否展示环比（昨天同一时间）数据。 **取值范围**： - true：展示 - false：不展示
 	YesterdayCompareEnable *bool `json:"yesterday_compare_enable,omitempty"`
 
-	// **参数解释** 图例位置标记 **取值范围** - hide:表示隐藏图例 - right:表示图例放在监控视图右侧 - bottom:表示图例放在监控视图底部
+	// **参数解释**： 图例位置标记。 **取值范围**： - hide：表示隐藏图例 - right：表示图例放在监控视图右侧 - bottom：表示图例放在监控视图底部
 	LegendLocation *BaseWidgetInfoRespPropertiesLegendLocation `json:"legend_location,omitempty"`
 
-	// **参数解释** 当前时序数据需要在图例中展示的统计值名称列表
+	// **参数解释**： 当前时序数据需要在图例中展示的统计值名称列表。
 	LegendValues *[]BaseWidgetInfoRespPropertiesLegendValues `json:"legend_values,omitempty"`
 
-	// **参数解释** 监控视图的阈值辅助线配置
+	// **参数解释**： 监控视图的阈值辅助线配置。
 	Thresholds *[]ThresholdInfoResp `json:"thresholds,omitempty"`
 
-	// **参数解释** 同比环比总开关是否生效 **取值范围** - true:生效 - false:不生效
+	// **参数解释**： 同比环比总开关是否生效。 **取值范围**： - true：生效 - false：不生效
 	IsAllCompareEnable *bool `json:"is_all_compare_enable,omitempty"`
 }
 

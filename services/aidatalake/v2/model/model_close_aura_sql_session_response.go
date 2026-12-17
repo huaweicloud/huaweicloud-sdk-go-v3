@@ -8,7 +8,8 @@ import (
 
 // CloseAuraSqlSessionResponse Response Object
 type CloseAuraSqlSessionResponse struct {
-	HttpStatusCode int `json:"-"`
+	XRequestId     *string `json:"X-Request-Id,omitempty"`
+	HttpStatusCode int     `json:"-"`
 }
 
 func (o CloseAuraSqlSessionResponse) String() string {

@@ -30,7 +30,7 @@ type InferDeploymentItemResponseData struct {
 	MirrorTrafficEnable *bool `json:"mirror_traffic_enable,omitempty"`
 
 	// **参数解释：** 镜像流量权重。 **取值范围：** 50。
-	MirrorTrafficWeight *string `json:"mirror_traffic_weight,omitempty"`
+	MirrorTrafficWeight *int32 `json:"mirror_traffic_weight,omitempty"`
 
 	// **参数解释：** 权重百分比，分配到此模型的流量权重，仅当模型部署为在线服务时需要配置。 **取值范围：** [0, 100]。
 	Weight *int32 `json:"weight,omitempty"`
@@ -55,6 +55,12 @@ type InferDeploymentItemResponseData struct {
 
 	// **参数解释：** 当服务或者部署被冻结时返回的冻结类型信息。
 	FrozenInfos *[]FrozenInfo `json:"frozen_infos,omitempty"`
+
+	// **参数解释：** 资源等待策略开关，true为排队等待，false为立即结束。 **取值范围：** 不涉及。
+	AsyncScheduling *bool `json:"async_scheduling,omitempty"`
+
+	// **参数解释：** 排队序号，有值的时候表示在队列中的排队序号。-1表示排队数量超过20 **取值范围：** 不涉及。
+	SchedulerOrder *string `json:"scheduler_order,omitempty"`
 }
 
 func (o InferDeploymentItemResponseData) String() string {

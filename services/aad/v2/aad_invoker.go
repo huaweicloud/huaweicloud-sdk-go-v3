@@ -5,6 +5,22 @@ import (
 	"github.com/huaweicloud/huaweicloud-sdk-go-v3/services/aad/v2/model"
 )
 
+type AddFrequencyControlRuleInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *AddFrequencyControlRuleInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *AddFrequencyControlRuleInvoker) Invoke() (*model.AddFrequencyControlRuleResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.AddFrequencyControlRuleResponse), nil
+	}
+}
+
 type AddWafWhiteIpRuleInvoker struct {
 	*invoker.BaseInvoker
 }
@@ -18,6 +34,70 @@ func (i *AddWafWhiteIpRuleInvoker) Invoke() (*model.AddWafWhiteIpRuleResponse, e
 		return nil, err
 	} else {
 		return result.(*model.AddWafWhiteIpRuleResponse), nil
+	}
+}
+
+type BatchDeleteAdvancedAlarmConfigInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *BatchDeleteAdvancedAlarmConfigInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *BatchDeleteAdvancedAlarmConfigInvoker) Invoke() (*model.BatchDeleteAdvancedAlarmConfigResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.BatchDeleteAdvancedAlarmConfigResponse), nil
+	}
+}
+
+type BatchDeleteCnadAdvancedAlarmConfigInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *BatchDeleteCnadAdvancedAlarmConfigInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *BatchDeleteCnadAdvancedAlarmConfigInvoker) Invoke() (*model.BatchDeleteCnadAdvancedAlarmConfigResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.BatchDeleteCnadAdvancedAlarmConfigResponse), nil
+	}
+}
+
+type CreateAdvancedAlarmConfigInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *CreateAdvancedAlarmConfigInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *CreateAdvancedAlarmConfigInvoker) Invoke() (*model.CreateAdvancedAlarmConfigResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.CreateAdvancedAlarmConfigResponse), nil
+	}
+}
+
+type CreateCnadAdvancedAlarmConfigInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *CreateCnadAdvancedAlarmConfigInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *CreateCnadAdvancedAlarmConfigInvoker) Invoke() (*model.CreateCnadAdvancedAlarmConfigResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.CreateCnadAdvancedAlarmConfigResponse), nil
 	}
 }
 
@@ -37,6 +117,22 @@ func (i *CreateDomainInvoker) Invoke() (*model.CreateDomainResponse, error) {
 	}
 }
 
+type CreateInstanceInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *CreateInstanceInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *CreateInstanceInvoker) Invoke() (*model.CreateInstanceResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.CreateInstanceResponse), nil
+	}
+}
+
 type DeleteDomainInvoker struct {
 	*invoker.BaseInvoker
 }
@@ -50,6 +146,22 @@ func (i *DeleteDomainInvoker) Invoke() (*model.DeleteDomainResponse, error) {
 		return nil, err
 	} else {
 		return result.(*model.DeleteDomainResponse), nil
+	}
+}
+
+type DeleteFrequencyControlRuleInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *DeleteFrequencyControlRuleInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *DeleteFrequencyControlRuleInvoker) Invoke() (*model.DeleteFrequencyControlRuleResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.DeleteFrequencyControlRuleResponse), nil
 	}
 }
 
@@ -309,6 +421,22 @@ func (i *ListWhiteBlackIpRuleInvoker) Invoke() (*model.ListWhiteBlackIpRuleRespo
 	}
 }
 
+type ShowAdvancedAlarmConfigInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *ShowAdvancedAlarmConfigInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *ShowAdvancedAlarmConfigInvoker) Invoke() (*model.ShowAdvancedAlarmConfigResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.ShowAdvancedAlarmConfigResponse), nil
+	}
+}
+
 type ShowAlarmConfigInvoker struct {
 	*invoker.BaseInvoker
 }
@@ -453,6 +581,38 @@ func (i *ShowWafQpsInvoker) Invoke() (*model.ShowWafQpsResponse, error) {
 	}
 }
 
+type UpdateAdvancedAlarmConfigInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *UpdateAdvancedAlarmConfigInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *UpdateAdvancedAlarmConfigInvoker) Invoke() (*model.UpdateAdvancedAlarmConfigResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.UpdateAdvancedAlarmConfigResponse), nil
+	}
+}
+
+type UpdateCnadAdvancedAlarmConfigInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *UpdateCnadAdvancedAlarmConfigInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *UpdateCnadAdvancedAlarmConfigInvoker) Invoke() (*model.UpdateCnadAdvancedAlarmConfigResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.UpdateCnadAdvancedAlarmConfigResponse), nil
+	}
+}
+
 type UpdateDomainConfigInvoker struct {
 	*invoker.BaseInvoker
 }
@@ -482,6 +642,38 @@ func (i *UpdateForwardRuleInvoker) Invoke() (*model.UpdateForwardRuleResponse, e
 		return nil, err
 	} else {
 		return result.(*model.UpdateForwardRuleResponse), nil
+	}
+}
+
+type UpdateFrequencyControlRuleInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *UpdateFrequencyControlRuleInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *UpdateFrequencyControlRuleInvoker) Invoke() (*model.UpdateFrequencyControlRuleResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.UpdateFrequencyControlRuleResponse), nil
+	}
+}
+
+type UpdateInstanceNameInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *UpdateInstanceNameInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *UpdateInstanceNameInvoker) Invoke() (*model.UpdateInstanceNameResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.UpdateInstanceNameResponse), nil
 	}
 }
 

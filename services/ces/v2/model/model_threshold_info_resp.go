@@ -9,13 +9,13 @@ import (
 	"strings"
 )
 
-// ThresholdInfoResp **参数解释** 监控视图的阈值辅助线配置
+// ThresholdInfoResp **参数解释**： 监控视图的阈值辅助线配置。
 type ThresholdInfoResp struct {
 
-	// **参数解释** 监控视图辅助线的阈值 **取值范围** 最小值为0，最大值为2147483647
+	// **参数解释**： 监控视图辅助线的阈值。 **取值范围**： 最小值为0，最大值为2147483647。
 	Threshold float32 `json:"threshold,omitempty"`
 
-	// **参数解释** 监控视图辅助线的颜色        **取值范围** - \"#B50E65\":紫色 - \"#F23030\":红色 - \"#FF8800\":橙色 - \"#F2E70C\":黄色
+	// **参数解释**： 监控视图辅助线的颜色。 **取值范围**： - #B50E65：紫色 - #F23030：红色 - #FF8800：橙色 - #F2E70C：黄色
 	ThresholdColor *ThresholdInfoRespThresholdColor `json:"threshold_color,omitempty"`
 }
 

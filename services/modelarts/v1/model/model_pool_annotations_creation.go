@@ -41,6 +41,9 @@ type PoolAnnotationsCreation struct {
 
 	// **参数解释**：资源池的调度策略配置。 **约束限制**：仅当调度策略为Step或Rank时生效。 **取值范围**：Json字符串，自行配置，示例如下： - Step: {\"step_config\":{\"timeout\":300}} - Rank: {\"rank_config\":[{\"max_priority\":3,\"min_priority\":3,\"rank_strategy\":\"Step\",\"step_config\":{\"timeout\":300}},{\"max_priority\":2,\"min_priority\":1,\"rank_strategy\":\"Range\"}]} **默认取值**：不涉及。
 	OsModelartsPoolSchedulerQueueStrategyConfig *string `json:"os.modelarts.pool/scheduler.queue.strategy.config,omitempty"`
+
+	// **参数解释**：包周期资源池购买策略。 **约束限制**：包周期包多年，当前只支持零预付。 **取值范围**：ZERO_PAY **默认取值**：不涉及。
+	OsModelartsFeeInstallMode *string `json:"os.modelarts/fee.install.mode,omitempty"`
 }
 
 func (o PoolAnnotationsCreation) String() string {

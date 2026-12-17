@@ -11,28 +11,28 @@ import (
 // AlarmHistoryItemV2 **参数解释**： 告警记录详细信息
 type AlarmHistoryItemV2 struct {
 
-	// **参数解释**： 告警流水号。优化告警流水号生成规则，由 ah1655717086704DEnBrJ999 更改为 ah251222T092004SAD2yARym **取值范围**： 以ah开头，后跟22位由字母或数字组成的字符串，字符串长度为24。
+	// **参数解释**： 告警流水号。优化告警流水号生成规则，由ah1655717086704DEnBrJ999更改为ah260110T172316SmCFRcx7X。 **取值范围**： 以ah开头，后跟22位由字母或数字组成的字符串，字符串长度为24。
 	RecordId *string `json:"record_id,omitempty"`
 
 	// **参数解释**： 告警规则ID。 **取值范围**： 以al开头，后跟22位的字母或数字。
 	AlarmId *string `json:"alarm_id,omitempty"`
 
-	// **参数解释**： 告警名称。 **取值范围**： 只能包含0-9/a-z/A-Z/_/-或汉字，长度为[1,128]个字符。
+	// **参数解释**： 告警规则名称。 **取值范围**： 只能包含0-9/a-z/A-Z/_/-或汉字，长度为1到128个字符。
 	Name *string `json:"name,omitempty"`
 
-	// **参数解释**： 告警规则状态 **取值范围**： 枚举值。 - ok：正常 - alarm：告警 - invalid：已失效 - insufficient_data: 数据不足 - ok_manual: 手动恢复
+	// **参数解释**： 告警规则状态 **取值范围**： - ok：已解决 - alarm：告警中 - invalid：已失效 - insufficient_data: 数据不足 - ok_manual: 已解决（手动）
 	Status *AlarmHistoryItemV2Status `json:"status,omitempty"`
 
-	// **参数解释**： 告警记录的告警级别。 **取值范围**： 值为1,2,3,4 - 1：紧急 - 2：重要 - 3：次要 - 4：提示
+	// **参数解释**： 告警记录的告警级别。 **取值范围**： - 1：紧急 - 2：重要 - 3：次要 - 4：提示
 	Level *AlarmHistoryItemV2Level `json:"level,omitempty"`
 
-	// **参数解释**： 告警规则类型。 **取值范围**： 枚举值 - ALL_INSTANCE：全部资源指标告警 - RESOURCE_GROUP：资源分组指标告警 - MULTI_INSTANCE：指定资源指标告警 - EVENT.SYS：系统事件告警 - EVENT.CUSTOM：自定义事件告警 - DNSHealthCheck：健康检查告警
+	// **参数解释**： 告警规则类型。 **取值范围**： - ALL_INSTANCE：全部资源指标告警 - RESOURCE_GROUP：资源分组指标告警 - MULTI_INSTANCE：指定资源指标告警 - EVENT.SYS：系统事件告警 - EVENT.CUSTOM：自定义事件告警 - DNSHealthCheck：健康检查告警
 	Type *AlarmHistoryItemV2Type `json:"type,omitempty"`
 
 	// **参数解释**： 是否发送通知 **取值范围**： - true：发送通知 - false：不发送通知
 	ActionEnabled *bool `json:"action_enabled,omitempty"`
 
-	// **参数解释**： 产生时间,UTC时间 **取值范围**： 不涉及。
+	// **参数解释**： 产生时间，UTC时间 **取值范围**： 不涉及。
 	BeginTime *sdktime.SdkTime `json:"begin_time,omitempty"`
 
 	// **参数解释**： 结束时间，UTC时间 **取值范围**： 不涉及。
@@ -53,11 +53,11 @@ type AlarmHistoryItemV2 struct {
 
 	AdditionalInfo *AdditionalInfo `json:"additional_info,omitempty"`
 
-	// **参数解释**： 告警触发时，通知组/主题订阅的信息。结构如下：  {  \"type\": \"notification\", \"notification_list\": [\"urn:smn:southchina:68438a86d98e427e907e0097b7e35d47:sd\"]  }
+	// **参数解释**： 告警触发时，联系组/主题订阅的信息。结构如下： {     \"type\": \"notification\",     \"notification_list\": [         \"urn:smn:southchina:68438a86d98e427e907e0097b7e35d47:sd\"     ] }
 	AlarmActions *[]AlarmHistoryItemV2AlarmActions `json:"alarm_actions,omitempty"`
 
-	// **参数解释**： 告警恢复时，通知组/主题订阅的信息。结构如下：  {  \"type\": \"notification\", \"notification_list\": [\"urn:smn:southchina:68438a86d98e427e907e0097b7e35d47:sd\"]  }
-	OkActions *[]AlarmHistoryItemV2AlarmActions `json:"ok_actions,omitempty"`
+	// **参数解释**： 告警恢复时，联系组/主题订阅的信息。结构如下： {     \"type\": \"notification\",     \"notification_list\": [         \"urn:smn:southchina:68438a86d98e427e907e0097b7e35d47:sd\"     ] }
+	OkActions *[]AlarmHistoryItemV2OkActions `json:"ok_actions,omitempty"`
 
 	// **参数解释**： 计算出该条告警记录的资源监控数据上报时间和监控数值。
 	DataPoints *[]DataPointInfo `json:"data_points,omitempty"`

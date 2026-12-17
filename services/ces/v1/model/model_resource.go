@@ -9,7 +9,7 @@ import (
 	"strings"
 )
 
-// Resource **参数解释**： 资源信息
+// Resource **参数解释**： 资源信息。
 type Resource struct {
 
 	// **参数解释**： 告警规则的ID或者资源分组ID。 **取值范围**： 不涉及
@@ -18,10 +18,10 @@ type Resource struct {
 	// **参数解释**： 服务指标命名空间。 **取值范围**： 不涉及
 	Namespace *string `json:"namespace,omitempty"`
 
-	// **参数解释** 指标维度信息
+	// **参数解释**： 指标维度信息
 	Dimensions *[]DimensionResp `json:"dimensions,omitempty"`
 
-	// **参数解释** 资源健康状态 **取值范围** - health: 表示无告警 - unhealth: 表示告警中 - no_alarm_rule: 表示未设置告警规则
+	// **参数解释**： 资源健康状态。 **取值范围**： - health: 表示无告警 - unhealth: 表示告警中 - no_alarm_rule: 表示未设置告警规则
 	Status *ResourceStatus `json:"status,omitempty"`
 }
 

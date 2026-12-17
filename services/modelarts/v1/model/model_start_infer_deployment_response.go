@@ -15,7 +15,7 @@ type StartInferDeploymentResponse struct {
 	// **参数解释：** 部署名称。 **取值范围：** 不涉及。
 	Name *string `json:"name,omitempty"`
 
-	// **参数解释：** 资源池ID，查询指定资源池下的服务，默认不过滤。可通过[查询资源池列表](ShowPool.xml)获取。 **取值范围：** 不涉及。
+	// **参数解释：** 资源池ID，查询指定资源池下的服务，默认不过滤。可通过[查询资源池列表](ShowPool.xml)获取。为空时表示使用公共池部署。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
 	PoolId *string `json:"pool_id,omitempty"`
 
 	// **参数解释：** 部署场景下，服务实例数量。 **约束限制：** 不涉及。 **取值范围：** [1, 128]。 **默认取值：** 不涉及。
@@ -48,7 +48,7 @@ type StartInferDeploymentResponse struct {
 	// **参数解释：** 算法框架。 **取值范围：** - COMMON： 普通在线服务。
 	Framework *string `json:"framework,omitempty"`
 
-	// **参数解释：** 服务版本号，以数字及点号组成，形如1.0.1。 **约束限制：** 不涉及。 **取值范围：** 1.0.0 ~ 99.99.99，长度不超过8位。 **默认取值：** 不涉及。
+	// **参数解释：** 服务版本号，以数字及点号组成，形如1.0.1。 **约束限制：** 不涉及。 **取值范围：** 0.0.0 ~ 99.99.99，长度不超过8位。 **默认取值：** 不涉及。
 	Version *string `json:"version,omitempty"`
 
 	// **参数解释：** 版本id，可通过查询version列表查询。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
@@ -67,7 +67,7 @@ type StartInferDeploymentResponse struct {
 	MirrorTrafficEnable *bool `json:"mirror_traffic_enable,omitempty"`
 
 	// **参数解释：** 镜像流量权重。 **取值范围：** 50。
-	MirrorTrafficWeight *string `json:"mirror_traffic_weight,omitempty"`
+	MirrorTrafficWeight *int32 `json:"mirror_traffic_weight,omitempty"`
 
 	// **参数解释：** 服务版本数量。 **取值范围：** 不涉及。
 	VersionCount *int32 `json:"version_count,omitempty"`
@@ -86,17 +86,20 @@ type StartInferDeploymentResponse struct {
 
 	Model *InferModelResponse `json:"model,omitempty"`
 
-	AdvancedConfig *AdvancedConfig `json:"advanced_config,omitempty"`
+	AdvancedConfig *AdvancedConfigResponse `json:"advanced_config,omitempty"`
 
 	// **参数解释：** 部署描述。
 	Description *string `json:"description,omitempty"`
 
 	// 参数解释： 创建时间，根据创建时的当前时间自动生成。 取值范围： 毫秒级时间戳，13位数字，如1609459200000。
-	CreateAt *string `json:"create_at,omitempty"`
+	CreateAt *int64 `json:"create_at,omitempty"`
 
 	// **参数解释：** 调度策略。 **取值范围：** - HIGH_AVAILABILITY：高可用调度 - HIGH_UTILIZATION：紧凑调度 - HIGH_PERFORMANCE：高性能调度
 	ScheduleStrategy *string `json:"schedule_strategy,omitempty"`
-	HttpStatusCode   int     `json:"-"`
+
+	// **参数解释：** 作业级委托名称。为空表示未配置作业级委托，运行时使用操作人个人委托。 **取值范围：** 不涉及。
+	AgencyName     *string `json:"agency_name,omitempty"`
+	HttpStatusCode int     `json:"-"`
 }
 
 func (o StartInferDeploymentResponse) String() string {

@@ -68,6 +68,12 @@ type GroupConfigUpdateRequest struct {
 
 	// **参数解释：** 调度策略。 **约束限制：** 不填保留原有值。 **取值范围：** - HIGH_AVAILABILITY：高可用调度 - HIGH_UTILIZATION：紧凑调度 - HIGH_PERFORMANCE：高性能调度 **默认取值：** HIGH_AVAILABILITY。
 	ScheduleStrategy *string `json:"schedule_strategy,omitempty"`
+
+	// **参数解释：** 资源等待策略开关，true为排队等待，false为立即结束。注意：如果当前部署的状态是（运行中、告警、异常），则不允许修改该参数。 **取值范围：** 不涉及。
+	AsyncScheduling *bool `json:"async_scheduling,omitempty"`
+
+	// **参数解释：** 作业级委托名称。填写后部署时使用该委托进行鉴权与资源访问；为空则回退至操作人个人委托。 **约束限制：** 不填保留原有值。字符长度限制[1, 64]。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+	AgencyName *string `json:"agency_name,omitempty"`
 }
 
 func (o GroupConfigUpdateRequest) String() string {

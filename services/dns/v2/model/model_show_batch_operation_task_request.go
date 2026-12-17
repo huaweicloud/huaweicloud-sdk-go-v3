@@ -9,7 +9,7 @@ import (
 // ShowBatchOperationTaskRequest Request Object
 type ShowBatchOperationTaskRequest struct {
 
-	// **参数解释：** 批量操作任务的ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+	// **参数解释：** 批量操作任务的ID。 获取方式：通过查询批量任务列表接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
 	TaskId string `json:"task_id"`
 
 	// **参数解释：** 分页查询时配置每页返回的失败条目个数。 **约束限制：** 不涉及。 **取值范围：** 0~500。 **默认取值：** 500

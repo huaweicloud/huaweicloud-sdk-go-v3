@@ -6,9 +6,10 @@ import (
 	"strings"
 )
 
+// BatchUpdatePublicRecordsetsTaskRequestBody **参数解释：** 批量修改公网记录集任务请求，包含域名列表、过滤条件及待修改信息。 **约束限制：** 不涉及。
 type BatchUpdatePublicRecordsetsTaskRequestBody struct {
 
-	// **参数解释：** 托管该记录的域名。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+	// **参数解释：** 托管该记录的域名。 该字段为字符串数组，每个元素为一个公网域名名称。 **约束限制：** 不涉及。
 	ZoneNames []string `json:"zone_names"`
 
 	Filter *BatchUpdatePublicRecordsetsFilter `json:"filter"`

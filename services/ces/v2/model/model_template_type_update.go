@@ -9,7 +9,7 @@ import (
 	"strings"
 )
 
-// TemplateTypeUpdate **参数解释**： 自定义告警模板类型 **约束限制**： 不涉及。 **取值范围**： 0：指标；2： 事件。 **默认取值**： 0
+// TemplateTypeUpdate **参数解释**： 自定义告警模板类型 **约束限制**： 不涉及。 **取值范围**： - 0：指标 - 2： 事件 **默认取值**： 0
 type TemplateTypeUpdate struct {
 	value int32
 }

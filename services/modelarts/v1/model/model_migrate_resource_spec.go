@@ -29,7 +29,7 @@ type MigrateResourceSpec struct {
 	Labels map[string]string `json:"labels,omitempty"`
 
 	// **参数解释**：支持给创建出来的节点加taints来设置反亲和性，非特权池不能指定。新建节点池时有效。 **约束限制**：不涉及。
-	Taints *[]Taints `json:"taints,omitempty"`
+	Taints *[]Taint `json:"taints,omitempty"`
 
 	// **参数解释**：资源标签。新建节点池时有效。 **约束限制**：不涉及。
 	Tags *[]UserTags `json:"tags,omitempty"`

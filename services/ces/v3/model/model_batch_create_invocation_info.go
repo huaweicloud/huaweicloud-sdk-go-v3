@@ -23,7 +23,7 @@ type BatchCreateInvocationInfo struct {
 	// **参数解释**: 错误码 **取值范围**: 以\"invocationmgr.\"开头且后跟4位数字的完整字符串
 	ErrorCode *string `json:"error_code,omitempty"`
 
-	// **参数解释**: 错误信息 **取值范围**: 数组长度范围为[1,128]
+	// **参数解释**: 错误信息，例如：\"Plugin is installed, no need to execute install operation.\" **取值范围**: 字符串长度范围为[1,128]
 	ErrorMsg *string `json:"error_msg,omitempty"`
 }
 

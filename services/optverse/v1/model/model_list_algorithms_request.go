@@ -13,7 +13,7 @@ import (
 type ListAlgorithmsRequest struct {
 
 	// **参数解释**： 排序规则，目前默认创建时间降序。 **约束限制**： 不涉及 **取值范围**： - DESC：降序 - ASC：升序 **默认取值**： DESC
-	Order *string `json:"order,omitempty"`
+	Order *ListAlgorithmsRequestOrder `json:"order,omitempty"`
 
 	// **参数解释**： 限制量，单次查询总量，必须由数字组成，默认为100，取值范围[1,1000]。 **约束限制**： 不涉及 **取值范围**： [1,1000] **默认取值**： 100
 	Limit *int32 `json:"limit,omitempty"`
@@ -50,6 +50,53 @@ func (o ListAlgorithmsRequest) String() string {
 	}
 
 	return strings.Join([]string{"ListAlgorithmsRequest", string(data)}, " ")
+}
+
+type ListAlgorithmsRequestOrder struct {
+	value string
+}
+
+type ListAlgorithmsRequestOrderEnum struct {
+	ASC  ListAlgorithmsRequestOrder
+	DESC ListAlgorithmsRequestOrder
+}
+
+func GetListAlgorithmsRequestOrderEnum() ListAlgorithmsRequestOrderEnum {
+	return ListAlgorithmsRequestOrderEnum{
+		ASC: ListAlgorithmsRequestOrder{
+			value: "asc",
+		},
+		DESC: ListAlgorithmsRequestOrder{
+			value: "desc",
+		},
+	}
+}
+
+func (c ListAlgorithmsRequestOrder) Value() string {
+	return c.value
+}
+
+func (c ListAlgorithmsRequestOrder) MarshalJSON() ([]byte, error) {
+	return utils.Marshal(c.value)
+}
+
+func (c *ListAlgorithmsRequestOrder) UnmarshalJSON(b []byte) error {
+	myConverter := converter.StringConverterFactory("string")
+	if myConverter == nil {
+		return errors.New("unsupported StringConverter type: string")
+	}
+
+	interf, err := myConverter.CovertStringToInterface(strings.Trim(string(b[:]), "\""))
+	if err != nil {
+		return err
+	}
+
+	if val, ok := interf.(string); ok {
+		c.value = val
+		return nil
+	} else {
+		return errors.New("convert enum data to string error")
+	}
 }
 
 type ListAlgorithmsRequestVisibility struct {

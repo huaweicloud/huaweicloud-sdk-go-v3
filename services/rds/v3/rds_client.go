@@ -271,6 +271,27 @@ func (c *RdsClient) BatchTagDelActionInvoker(request *model.BatchTagDelActionReq
 	return &BatchTagDelActionInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
+// BatchUpgradeInstances 批量小版本升级
+//
+// 批量升级实例的小版本。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *RdsClient) BatchUpgradeInstances(request *model.BatchUpgradeInstancesRequest) (*model.BatchUpgradeInstancesResponse, error) {
+	requestDef := GenReqDefForBatchUpgradeInstances()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.BatchUpgradeInstancesResponse), nil
+	}
+}
+
+// BatchUpgradeInstancesInvoker 批量小版本升级
+func (c *RdsClient) BatchUpgradeInstancesInvoker(request *model.BatchUpgradeInstancesRequest) *BatchUpgradeInstancesInvoker {
+	requestDef := GenReqDefForBatchUpgradeInstances()
+	return &BatchUpgradeInstancesInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
 // ChangeBackupConfig 切换实例备份方式（PostgreSQL）
 //
 // 备份管理通用配置接口，目前支持切换备份方式
@@ -3976,9 +3997,9 @@ func (c *RdsClient) ShowTaskDetailInvoker(request *model.ShowTaskDetailRequest) 
 	return &ShowTaskDetailInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
-// ShowTdeStatus 根据实例id查询sqlserver TDE状态
+// ShowTdeStatus 根据实例id查询TDE状态
 //
-// 根据实例id查询sqlserver TDE状态
+// 根据实例id查询TDE状态
 //
 // Please refer to HUAWEI cloud API Explorer for details.
 func (c *RdsClient) ShowTdeStatus(request *model.ShowTdeStatusRequest) (*model.ShowTdeStatusResponse, error) {
@@ -3991,7 +4012,7 @@ func (c *RdsClient) ShowTdeStatus(request *model.ShowTdeStatusRequest) (*model.S
 	}
 }
 
-// ShowTdeStatusInvoker 根据实例id查询sqlserver TDE状态
+// ShowTdeStatusInvoker 根据实例id查询TDE状态
 func (c *RdsClient) ShowTdeStatusInvoker(request *model.ShowTdeStatusRequest) *ShowTdeStatusInvoker {
 	requestDef := GenReqDefForShowTdeStatus()
 	return &ShowTdeStatusInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
@@ -4648,9 +4669,9 @@ func (c *RdsClient) UpdateSqlLimitInvoker(request *model.UpdateSqlLimitRequest) 
 	return &UpdateSqlLimitInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
-// UpdateTdeStatus sqlserverTDE开关
+// UpdateTdeStatus TDE开关
 //
-// sqlserverTDE开关。
+// TDE开关。
 //
 // Please refer to HUAWEI cloud API Explorer for details.
 func (c *RdsClient) UpdateTdeStatus(request *model.UpdateTdeStatusRequest) (*model.UpdateTdeStatusResponse, error) {
@@ -4663,7 +4684,7 @@ func (c *RdsClient) UpdateTdeStatus(request *model.UpdateTdeStatusRequest) (*mod
 	}
 }
 
-// UpdateTdeStatusInvoker sqlserverTDE开关
+// UpdateTdeStatusInvoker TDE开关
 func (c *RdsClient) UpdateTdeStatusInvoker(request *model.UpdateTdeStatusRequest) *UpdateTdeStatusInvoker {
 	requestDef := GenReqDefForUpdateTdeStatus()
 	return &UpdateTdeStatusInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}

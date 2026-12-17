@@ -6,7 +6,7 @@ import (
 	"strings"
 )
 
-// UnitResp **参数解释**： 数据的单位。    **取值范围**： 长度为[0,32]个字符。
+// UnitResp **参数解释**： 数据的单位。    **取值范围**： 长度为0到32个字符。
 type UnitResp struct {
 }
 

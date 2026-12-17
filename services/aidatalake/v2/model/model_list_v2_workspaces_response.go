@@ -15,7 +15,7 @@ type ListV2WorkspacesResponse struct {
 	// **参数解释**：工作空间列表，每个元素为一个Workspace对象，包含工作空间ID、名称、描述、创建时间等信息。
 	Workspaces *[]Workspace `json:"workspaces,omitempty"`
 
-	XRequestId     *string `json:"X-request-id,omitempty"`
+	XRequestId     *string `json:"X-Request-Id,omitempty"`
 	HttpStatusCode int     `json:"-"`
 }
 

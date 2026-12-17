@@ -17,8 +17,10 @@ type SupabaseInstanceCreateRequest struct {
 
 	Volume *SupabaseVolumeConfig `json:"volume"`
 
-	// 可用区，Single模式下为1个，需与顶层主AZ一致。
+	// 可用区。Single模式下为1个；Ha模式下为2个，以英文逗号分隔，第一个需与顶层主AZ一致。
 	AvailabilityZone string `json:"availability_zone"`
+
+	Ha *SupabaseHaConfig `json:"ha,omitempty"`
 
 	// 参数模板ID（可选）。
 	ConfigurationId *string `json:"configuration_id,omitempty"`

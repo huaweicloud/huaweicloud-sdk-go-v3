@@ -39,6 +39,8 @@ type NotebookUpdateRequest struct {
 	DataVolumes *[]VolumeMountRequest `json:"data_volumes,omitempty"`
 
 	PublicNetworkConfig *PublicNetworkConfig `json:"public_network_config,omitempty"`
+
+	Volume *VolumeUpdateRequest `json:"volume,omitempty"`
 }
 
 func (o NotebookUpdateRequest) String() string {

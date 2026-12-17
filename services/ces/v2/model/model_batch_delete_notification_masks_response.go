@@ -9,7 +9,7 @@ import (
 // BatchDeleteNotificationMasksResponse Response Object
 type BatchDeleteNotificationMasksResponse struct {
 
-	// 删除成功的屏蔽规则ID
+	// **参数解释**： 删除成功的屏蔽规则ID
 	NotificationMaskIds *[]string `json:"notification_mask_ids,omitempty"`
 	HttpStatusCode      int       `json:"-"`
 }

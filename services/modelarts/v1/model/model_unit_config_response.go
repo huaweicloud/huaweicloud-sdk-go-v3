@@ -40,7 +40,7 @@ type UnitConfigResponse struct {
 	// **参数解释：** 配置实例个数。 **取值范围：** 不涉及。
 	Count *int32 `json:"count,omitempty"`
 
-	// **参数解释：** 表示是否启用绑核加速。 **取值范围：** - true：启用绑核加速。 - false：不启用绑核加速。
+	// **参数解释：** 表示是否启用绑核加速。 **约束限制：** 启用绑核加速仅支持A2/A3系列专属池，且卡数为8的倍数。 **取值范围：** - true：启用绑核加速。 - false：不启用绑核加速。 **默认取值：** false。
 	CpuAffinity *bool `json:"cpu_affinity,omitempty"`
 
 	// **参数解释：** 单元副本数，当部署类型deploy_type为SINGLE或工作负载类型workload_type为DEPLOYMENT时，该参数无效。 **取值范围：** [1, 100] 或者为空。 **默认取值：** 默认值为1。

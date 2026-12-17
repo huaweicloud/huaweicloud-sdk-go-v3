@@ -18,7 +18,7 @@ type GroupConfig struct {
 	// **参数解释：** 部署名称。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
 	Name string `json:"name"`
 
-	// **参数解释：** 资源池ID，查询指定资源池下的服务，默认不过滤。可通过[查询资源池列表](ShowPool.xml)获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+	// **参数解释：** 资源池ID，查询指定资源池下的服务，默认不过滤。可通过[查询资源池列表](ShowPool.xml)获取。为空时表示使用公共池部署 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
 	PoolId *string `json:"pool_id,omitempty"`
 
 	// **参数解释：** 部署场景下，服务实例数量。 **约束限制：** 不涉及。 **取值范围：** [1, 128]。 **默认取值：** 不涉及。
@@ -48,7 +48,7 @@ type GroupConfig struct {
 	// **参数解释：** 调度策略。 **约束限制：** 不涉及。 **取值范围：** - HIGH_AVAILABILITY：高可用调度 - HIGH_UTILIZATION：紧凑调度 - HIGH_PERFORMANCE：高性能调度 **默认取值：** HIGH_AVAILABILITY。
 	ScheduleStrategy *string `json:"schedule_strategy,omitempty"`
 
-	// **参数解释：** 服务版本号，以数字及点号组成，形如1.0.1。 **约束限制：** 不涉及。 **取值范围：** 1.0.0 ~ 99.99.99，长度不超过8位。 **默认取值：** 不涉及。
+	// **参数解释：** 服务版本号，以数字及点号组成，形如1.0.1。 **约束限制：** 不涉及。 **取值范围：** 0.0.0 ~ 99.99.99，长度不超过8位。 **默认取值：** 不涉及。
 	Version *string `json:"version,omitempty"`
 
 	// **参数解释：** 版本id，可通过查询version列表查询。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
@@ -70,7 +70,7 @@ type GroupConfig struct {
 	MirrorTrafficEnable *bool `json:"mirror_traffic_enable,omitempty"`
 
 	// **参数解释：** 镜像流量权重。 **取值范围：** 50。
-	MirrorTrafficWeight *string `json:"mirror_traffic_weight,omitempty"`
+	MirrorTrafficWeight *int32 `json:"mirror_traffic_weight,omitempty"`
 
 	// **参数解释：** 服务版本数量。 **取值范围：** 不涉及。
 	VersionCount *int32 `json:"version_count,omitempty"`
@@ -84,6 +84,12 @@ type GroupConfig struct {
 	Model *ModelResource `json:"model,omitempty"`
 
 	AdvancedConfig *AdvancedConfig `json:"advanced_config,omitempty"`
+
+	// **参数解释：** 资源等待策略开关，true为排队等待，false为立即结束。参数不传默认为false。 **取值范围：** 不涉及。
+	AsyncScheduling *bool `json:"async_scheduling,omitempty"`
+
+	// **参数解释：** 作业级委托名称。填写后部署时使用该委托进行鉴权与资源访问（OBS/SWR 临时凭据、STS5 委托等）； 为空则回退至操作人个人委托。 **约束限制：** 字符长度限制[1, 64]。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+	AgencyName *string `json:"agency_name,omitempty"`
 }
 
 func (o GroupConfig) String() string {

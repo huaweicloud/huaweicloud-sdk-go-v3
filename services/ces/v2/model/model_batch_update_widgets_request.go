@@ -9,7 +9,7 @@ import (
 // BatchUpdateWidgetsRequest Request Object
 type BatchUpdateWidgetsRequest struct {
 
-	// **参数解释** 待修改的监控视图列表 **约束限制** 包含的监控视图对象个数为[1,50]
+	// **参数解释**： 待修改的监控视图列表。 **约束限制**： 包含的监控视图对象个数为1到100。
 	Body *[]UpdateWidgetInfo `json:"body,omitempty"`
 }
 

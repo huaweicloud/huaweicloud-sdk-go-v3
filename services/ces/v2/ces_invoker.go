@@ -549,6 +549,22 @@ func (i *ListDashboardWidgetsInvoker) Invoke() (*model.ListDashboardWidgetsRespo
 	}
 }
 
+type ListI18nsInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *ListI18nsInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *ListI18nsInvoker) Invoke() (*model.ListI18nsResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.ListI18nsResponse), nil
+	}
+}
+
 type ListNotificationMaskResourcesInvoker struct {
 	*invoker.BaseInvoker
 }
@@ -578,6 +594,22 @@ func (i *ListNotificationMasksInvoker) Invoke() (*model.ListNotificationMasksRes
 		return nil, err
 	} else {
 		return result.(*model.ListNotificationMasksResponse), nil
+	}
+}
+
+type ListNotificationPolicyConfigInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *ListNotificationPolicyConfigInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *ListNotificationPolicyConfigInvoker) Invoke() (*model.ListNotificationPolicyConfigResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.ListNotificationPolicyConfigResponse), nil
 	}
 }
 
@@ -645,6 +677,70 @@ func (i *ListResourceGroupsServicesResourcesInvoker) Invoke() (*model.ListResour
 	}
 }
 
+type ListServiceEventMetaInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *ListServiceEventMetaInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *ListServiceEventMetaInvoker) Invoke() (*model.ListServiceEventMetaResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.ListServiceEventMetaResponse), nil
+	}
+}
+
+type ListSimpleTopNDimsInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *ListSimpleTopNDimsInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *ListSimpleTopNDimsInvoker) Invoke() (*model.ListSimpleTopNDimsResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.ListSimpleTopNDimsResponse), nil
+	}
+}
+
+type ListSystemMetricMetaInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *ListSystemMetricMetaInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *ListSystemMetricMetaInvoker) Invoke() (*model.ListSystemMetricMetaResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.ListSystemMetricMetaResponse), nil
+	}
+}
+
+type ListTemplateResourceGroupRelationsInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *ListTemplateResourceGroupRelationsInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *ListTemplateResourceGroupRelationsInvoker) Invoke() (*model.ListTemplateResourceGroupRelationsResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.ListTemplateResourceGroupRelationsResponse), nil
+	}
+}
+
 type ShowAlarmTemplateInvoker struct {
 	*invoker.BaseInvoker
 }
@@ -658,6 +754,22 @@ func (i *ShowAlarmTemplateInvoker) Invoke() (*model.ShowAlarmTemplateResponse, e
 		return nil, err
 	} else {
 		return result.(*model.ShowAlarmTemplateResponse), nil
+	}
+}
+
+type ShowMetricDisplayConfigInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *ShowMetricDisplayConfigInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *ShowMetricDisplayConfigInvoker) Invoke() (*model.ShowMetricDisplayConfigResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.ShowMetricDisplayConfigResponse), nil
 	}
 }
 
@@ -773,6 +885,22 @@ func (i *UpdateNotificationMaskInvoker) Invoke() (*model.UpdateNotificationMaskR
 	}
 }
 
+type UpdateNotificationPolicyConfigInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *UpdateNotificationPolicyConfigInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *UpdateNotificationPolicyConfigInvoker) Invoke() (*model.UpdateNotificationPolicyConfigResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.UpdateNotificationPolicyConfigResponse), nil
+	}
+}
+
 type UpdateOneClickAlarmNotificationsInvoker struct {
 	*invoker.BaseInvoker
 }
@@ -818,5 +946,37 @@ func (i *UpdateResourceGroupAssociationAlarmTemplateInvoker) Invoke() (*model.Up
 		return nil, err
 	} else {
 		return result.(*model.UpdateResourceGroupAssociationAlarmTemplateResponse), nil
+	}
+}
+
+type UpdateResourceGroupTemplateRelationsInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *UpdateResourceGroupTemplateRelationsInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *UpdateResourceGroupTemplateRelationsInvoker) Invoke() (*model.UpdateResourceGroupTemplateRelationsResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.UpdateResourceGroupTemplateRelationsResponse), nil
+	}
+}
+
+type UpdateTemplateResourceGroupRelationsInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *UpdateTemplateResourceGroupRelationsInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *UpdateTemplateResourceGroupRelationsInvoker) Invoke() (*model.UpdateTemplateResourceGroupRelationsResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.UpdateTemplateResourceGroupRelationsResponse), nil
 	}
 }

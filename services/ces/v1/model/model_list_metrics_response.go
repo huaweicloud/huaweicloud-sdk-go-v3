@@ -9,7 +9,7 @@ import (
 // ListMetricsResponse Response Object
 type ListMetricsResponse struct {
 
-	// **参数解释** 指标信息列表
+	// **参数解释**： 指标信息列表
 	Metrics *[]MetricInfoList `json:"metrics,omitempty"`
 
 	MetaData       *MetricListMetaDataResp `json:"meta_data,omitempty"`

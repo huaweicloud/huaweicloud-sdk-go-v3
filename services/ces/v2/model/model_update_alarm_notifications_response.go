@@ -15,22 +15,22 @@ type UpdateAlarmNotificationsResponse struct {
 	// **参数解释**： 是否开启告警通知。     **取值范围**： 布尔值。 - true:开启。 - false:关闭。
 	NotificationEnabled *bool `json:"notification_enabled,omitempty"`
 
-	// **参数解释**： 触发告警时，通知组/主题订阅的信息。
+	// **参数解释**： 触发告警时，联系组/主题订阅的信息。
 	AlarmNotifications *[]NotificationResp `json:"alarm_notifications,omitempty"`
 
-	// **参数解释**： 告警恢复时，通知组/主题订阅的信息。
+	// **参数解释**： 告警恢复时，联系组/主题订阅的信息。
 	OkNotifications *[]NotificationResp `json:"ok_notifications,omitempty"`
 
-	// **参数解释**： 告警通知开启时间。如 00:00    **取值范围**： 只能包含数字、“:”，长度为[1,64]个字符。
+	// **参数解释**： 告警通知开启时间，如：00:00。 **取值范围**： 只能包含数字、“:”，长度为1到64个字符。
 	NotificationBeginTime *string `json:"notification_begin_time,omitempty"`
 
-	// **参数解释**： 告警通知关闭时间。如 08:00   **取值范围**： 只能包含数字、“:”，长度为[1,64]个字符。
+	// **参数解释**： 告警通知关闭时间。如 08:00   **取值范围**： 只能包含数字、“:”，长度为1到64个字符。
 	NotificationEndTime *string `json:"notification_end_time,omitempty"`
 
-	// **参数解释**： 时区，形如：\"GMT-08:00\"、\"GMT+08:00\"、\"GMT+0:00\"。    **取值范围**： 长度为[1,16]个字符。
+	// **参数解释**： 时区，形如：\"GMT-08:00\"、\"GMT+08:00\"、\"GMT+0:00\"。    **取值范围**： 长度为1到16个字符。
 	EffectiveTimezone *string `json:"effective_timezone,omitempty"`
 
-	// **参数解释**： 告警的通知方式 **取值范围**： - NOTIFICATION_GROUP: 通知组 - TOPIC_SUBSCRIPTION: 主题订阅 - NOTIFICATION_POLICY：通知策略
+	// **参数解释**： 告警的通知方式，若返回值为空则表示为联系组或主题订阅 **取值范围**： - NOTIFICATION_GROUP: 联系组 - TOPIC_SUBSCRIPTION: 主题订阅 - NOTIFICATION_POLICY：通知策略
 	NotificationManner *UpdateAlarmNotificationsResponseNotificationManner `json:"notification_manner,omitempty"`
 
 	// **参数解释**： 关联的通知策略ID列表

@@ -21,7 +21,7 @@ func CesClientBuilder() *httpclient.HcHttpClientBuilder {
 
 // AddAlarmRuleResources 批量增加告警规则资源
 //
-// 批量增加告警规则资源(资源分组类型的告警规则不支持)，资源分组类型的修改请使用资源分组管理相关接口
+// 批量增加告警规则资源（资源分组类型的告警规则不支持），资源分组类型的修改请使用资源分组管理相关接口。
 //
 // Please refer to HUAWEI cloud API Explorer for details.
 func (c *CesClient) AddAlarmRuleResources(request *model.AddAlarmRuleResourcesRequest) (*model.AddAlarmRuleResourcesResponse, error) {
@@ -42,7 +42,7 @@ func (c *CesClient) AddAlarmRuleResourcesInvoker(request *model.AddAlarmRuleReso
 
 // BatchCreateResources 自定义资源分组批量增加关联资源
 //
-// 给自定义资源分组,即类型为手动添加的资源分组,批量增加关联资源
+// 给自定义资源分组，即类型为手动添加的资源分组，批量增加关联资源。
 //
 // Please refer to HUAWEI cloud API Explorer for details.
 func (c *CesClient) BatchCreateResources(request *model.BatchCreateResourcesRequest) (*model.BatchCreateResourcesResponse, error) {
@@ -168,7 +168,7 @@ func (c *CesClient) BatchDeleteResourceGroupsInvoker(request *model.BatchDeleteR
 
 // BatchDeleteResources 自定义资源分组批量删除关联资源
 //
-// 给自定义资源分组,即类型为手动添加的资源分组,批量删除关联资源
+// 给自定义资源分组，即类型为手动添加的资源分组，批量删除关联资源。
 //
 // Please refer to HUAWEI cloud API Explorer for details.
 func (c *CesClient) BatchDeleteResources(request *model.BatchDeleteResourcesRequest) (*model.BatchDeleteResourcesResponse, error) {
@@ -231,7 +231,7 @@ func (c *CesClient) BatchListSpecifiedMetricDataInvoker(request *model.BatchList
 
 // BatchUpdateNotificationMaskTime 批量修改告警通知屏蔽规则的屏蔽时间
 //
-// 批量修改告警通知屏蔽规则的屏蔽时间
+// 批量修改告警通知屏蔽规则的屏蔽时间。
 //
 // Please refer to HUAWEI cloud API Explorer for details.
 func (c *CesClient) BatchUpdateNotificationMaskTime(request *model.BatchUpdateNotificationMaskTimeRequest) (*model.BatchUpdateNotificationMaskTimeResponse, error) {
@@ -316,6 +316,7 @@ func (c *CesClient) BatchUpdateOneClickAlarmsEnabledStateInvoker(request *model.
 // BatchUpdateWidgets 批量更新监控视图
 //
 // 批量更新监控视图
+// [目前华东-青岛、拉美-墨西哥城一、土耳其-伊斯坦布尔、亚太-雅加达、中东-利雅得、亚太-马尼拉6个局点不支持该接口](tag:hws,hws_hk)
 //
 // Please refer to HUAWEI cloud API Explorer for details.
 func (c *CesClient) BatchUpdateWidgets(request *model.BatchUpdateWidgetsRequest) (*model.BatchUpdateWidgetsResponse, error) {
@@ -379,6 +380,7 @@ func (c *CesClient) CreateAlarmTemplateInvoker(request *model.CreateAlarmTemplat
 // CreateDashboardWidgets 创建/复制/批量创建监控视图到指定的监控看板
 //
 // 创建/复制/批量创建监控视图到指定的监控看板
+// [目前华东-青岛、拉美-墨西哥城一、土耳其-伊斯坦布尔、亚太-雅加达、中东-利雅得、亚太-马尼拉6个局点不支持该接口](tag:hws,hws_hk)
 //
 // Please refer to HUAWEI cloud API Explorer for details.
 func (c *CesClient) CreateDashboardWidgets(request *model.CreateDashboardWidgetsRequest) (*model.CreateDashboardWidgetsResponse, error) {
@@ -421,6 +423,7 @@ func (c *CesClient) CreateOneClickAlarmInvoker(request *model.CreateOneClickAlar
 // CreateOneDashboard 创建/复制监控看板
 //
 // 创建/复制监控看板
+// [目前华东-青岛、拉美-墨西哥城一、土耳其-伊斯坦布尔、亚太-雅加达、中东-利雅得、亚太-马尼拉6个局点不支持该接口](tag:hws,hws_hk)
 //
 // Please refer to HUAWEI cloud API Explorer for details.
 func (c *CesClient) CreateOneDashboard(request *model.CreateOneDashboardRequest) (*model.CreateOneDashboardResponse, error) {
@@ -462,7 +465,7 @@ func (c *CesClient) CreateResourceGroupInvoker(request *model.CreateResourceGrou
 
 // DeleteAlarmRuleResources 批量删除告警规则资源
 //
-// 批量删除告警规则资源（资源分组类型的告警规则不支持），资源分组类型的修改请使用资源分组管理相关接口
+// 批量删除告警规则资源（资源分组类型的告警规则不支持），资源分组类型的修改请使用资源分组管理相关接口。
 //
 // Please refer to HUAWEI cloud API Explorer for details.
 func (c *CesClient) DeleteAlarmRuleResources(request *model.DeleteAlarmRuleResourcesRequest) (*model.DeleteAlarmRuleResourcesResponse, error) {
@@ -484,6 +487,7 @@ func (c *CesClient) DeleteAlarmRuleResourcesInvoker(request *model.DeleteAlarmRu
 // DeleteDashboards 批量删除监控看板
 //
 // 批量删除监控看板
+// [目前华东-青岛、拉美-墨西哥城一、土耳其-伊斯坦布尔、亚太-雅加达、中东-利雅得、亚太-马尼拉6个局点不支持该接口](tag:hws,hws_hk)
 //
 // Please refer to HUAWEI cloud API Explorer for details.
 func (c *CesClient) DeleteDashboards(request *model.DeleteDashboardsRequest) (*model.DeleteDashboardsResponse, error) {
@@ -505,6 +509,7 @@ func (c *CesClient) DeleteDashboardsInvoker(request *model.DeleteDashboardsReque
 // DeleteOneWidget 删除指定监控视图
 //
 // 删除指定监控视图
+// [目前华东-青岛、拉美-墨西哥城一、土耳其-伊斯坦布尔、亚太-雅加达、中东-利雅得、亚太-马尼拉6个局点不支持该接口](tag:hws,hws_hk)
 //
 // Please refer to HUAWEI cloud API Explorer for details.
 func (c *CesClient) DeleteOneWidget(request *model.DeleteOneWidgetRequest) (*model.DeleteOneWidgetResponse, error) {
@@ -546,7 +551,7 @@ func (c *CesClient) ListAgentDimensionInfoInvoker(request *model.ListAgentDimens
 
 // ListAlarmHistories 查询告警记录列表
 //
-// 查询告警记录列表
+// 查询告警记录列表。
 //
 // Please refer to HUAWEI cloud API Explorer for details.
 func (c *CesClient) ListAlarmHistories(request *model.ListAlarmHistoriesRequest) (*model.ListAlarmHistoriesResponse, error) {
@@ -567,7 +572,7 @@ func (c *CesClient) ListAlarmHistoriesInvoker(request *model.ListAlarmHistoriesR
 
 // ListAlarmRulePolicies 查询告警规则策略列表
 //
-// 根据告警规则ID查询策略列表
+// 根据告警规则ID查询策略列表。
 //
 // Please refer to HUAWEI cloud API Explorer for details.
 func (c *CesClient) ListAlarmRulePolicies(request *model.ListAlarmRulePoliciesRequest) (*model.ListAlarmRulePoliciesResponse, error) {
@@ -588,7 +593,7 @@ func (c *CesClient) ListAlarmRulePoliciesInvoker(request *model.ListAlarmRulePol
 
 // ListAlarmRuleResources 查询告警规则资源列表
 //
-// 根据告警规则ID查询告警规则资源列表
+// 根据告警规则ID查询告警规则资源列表。
 //
 // Please refer to HUAWEI cloud API Explorer for details.
 func (c *CesClient) ListAlarmRuleResources(request *model.ListAlarmRuleResourcesRequest) (*model.ListAlarmRuleResourcesResponse, error) {
@@ -694,6 +699,7 @@ func (c *CesClient) ListCesTargetProjectTagsInvoker(request *model.ListCesTarget
 // ListDashboardInfos 查询监控看板列表
 //
 // 查询监控看板列表
+// [目前华东-青岛、拉美-墨西哥城一、土耳其-伊斯坦布尔、亚太-雅加达、中东-利雅得、亚太-马尼拉6个局点不支持该接口](tag:hws,hws_hk)
 //
 // Please refer to HUAWEI cloud API Explorer for details.
 func (c *CesClient) ListDashboardInfos(request *model.ListDashboardInfosRequest) (*model.ListDashboardInfosResponse, error) {
@@ -715,6 +721,7 @@ func (c *CesClient) ListDashboardInfosInvoker(request *model.ListDashboardInfosR
 // ListDashboardWidgets 查询指定监控看板下的监控视图列表
 //
 // 查询指定监控看板下的监控视图列表
+// [目前华东-青岛、拉美-墨西哥城一、土耳其-伊斯坦布尔、亚太-雅加达、中东-利雅得、亚太-马尼拉6个局点不支持该接口](tag:hws,hws_hk)
 //
 // Please refer to HUAWEI cloud API Explorer for details.
 func (c *CesClient) ListDashboardWidgets(request *model.ListDashboardWidgetsRequest) (*model.ListDashboardWidgetsResponse, error) {
@@ -731,6 +738,27 @@ func (c *CesClient) ListDashboardWidgets(request *model.ListDashboardWidgetsRequ
 func (c *CesClient) ListDashboardWidgetsInvoker(request *model.ListDashboardWidgetsRequest) *ListDashboardWidgetsInvoker {
 	requestDef := GenReqDefForListDashboardWidgets()
 	return &ListDashboardWidgetsInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// ListI18ns 查询国际化信息列表
+//
+// 分页查询国际化信息
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *CesClient) ListI18ns(request *model.ListI18nsRequest) (*model.ListI18nsResponse, error) {
+	requestDef := GenReqDefForListI18ns()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.ListI18nsResponse), nil
+	}
+}
+
+// ListI18nsInvoker 查询国际化信息列表
+func (c *CesClient) ListI18nsInvoker(request *model.ListI18nsRequest) *ListI18nsInvoker {
+	requestDef := GenReqDefForListI18ns()
+	return &ListI18nsInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
 // ListNotificationMaskResources 查询告警通知屏蔽资源列表
@@ -775,9 +803,30 @@ func (c *CesClient) ListNotificationMasksInvoker(request *model.ListNotification
 	return &ListNotificationMasksInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
+// ListNotificationPolicyConfig 查询全局通知策略
+//
+// 查询全局通知策略。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *CesClient) ListNotificationPolicyConfig(request *model.ListNotificationPolicyConfigRequest) (*model.ListNotificationPolicyConfigResponse, error) {
+	requestDef := GenReqDefForListNotificationPolicyConfig()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.ListNotificationPolicyConfigResponse), nil
+	}
+}
+
+// ListNotificationPolicyConfigInvoker 查询全局通知策略
+func (c *CesClient) ListNotificationPolicyConfigInvoker(request *model.ListNotificationPolicyConfigRequest) *ListNotificationPolicyConfigInvoker {
+	requestDef := GenReqDefForListNotificationPolicyConfig()
+	return &ListNotificationPolicyConfigInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
 // ListOneClickAlarmRules 查询一键告警关联告警规则列表
 //
-// 查询一键告警关联告警规则列表
+// 查询一键告警关联告警规则列表。
 //
 // Please refer to HUAWEI cloud API Explorer for details.
 func (c *CesClient) ListOneClickAlarmRules(request *model.ListOneClickAlarmRulesRequest) (*model.ListOneClickAlarmRulesResponse, error) {
@@ -819,7 +868,7 @@ func (c *CesClient) ListOneClickAlarmsInvoker(request *model.ListOneClickAlarmsR
 
 // ListResourceGroups 查询资源分组列表
 //
-// 查询资源分组列表
+// 查询资源分组列表。
 //
 // Please refer to HUAWEI cloud API Explorer for details.
 func (c *CesClient) ListResourceGroups(request *model.ListResourceGroupsRequest) (*model.ListResourceGroupsResponse, error) {
@@ -859,6 +908,92 @@ func (c *CesClient) ListResourceGroupsServicesResourcesInvoker(request *model.Li
 	return &ListResourceGroupsServicesResourcesInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
+// ListServiceEventMeta 云服务事件列表接口
+//
+// 云服务事件列表接口，用于获取对应云服务的事件列表。
+// 可通过云服务命名空间等条件过滤查询，支持分页。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *CesClient) ListServiceEventMeta(request *model.ListServiceEventMetaRequest) (*model.ListServiceEventMetaResponse, error) {
+	requestDef := GenReqDefForListServiceEventMeta()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.ListServiceEventMetaResponse), nil
+	}
+}
+
+// ListServiceEventMetaInvoker 云服务事件列表接口
+func (c *CesClient) ListServiceEventMetaInvoker(request *model.ListServiceEventMetaRequest) *ListServiceEventMetaInvoker {
+	requestDef := GenReqDefForListServiceEventMeta()
+	return &ListServiceEventMetaInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// ListSimpleTopNDims 按条件查询云服务指标TopN资源信息
+//
+// 按条件查询云服务指标TopN资源信息。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *CesClient) ListSimpleTopNDims(request *model.ListSimpleTopNDimsRequest) (*model.ListSimpleTopNDimsResponse, error) {
+	requestDef := GenReqDefForListSimpleTopNDims()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.ListSimpleTopNDimsResponse), nil
+	}
+}
+
+// ListSimpleTopNDimsInvoker 按条件查询云服务指标TopN资源信息
+func (c *CesClient) ListSimpleTopNDimsInvoker(request *model.ListSimpleTopNDimsRequest) *ListSimpleTopNDimsInvoker {
+	requestDef := GenReqDefForListSimpleTopNDims()
+	return &ListSimpleTopNDimsInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// ListSystemMetricMeta 云服务指标列表接口
+//
+// 云服务指标列表接口，用于获取对应云服务的指标列表。
+// 可通过云服务命名空间、维度名、指标名等条件过滤查询，支持分页。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *CesClient) ListSystemMetricMeta(request *model.ListSystemMetricMetaRequest) (*model.ListSystemMetricMetaResponse, error) {
+	requestDef := GenReqDefForListSystemMetricMeta()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.ListSystemMetricMetaResponse), nil
+	}
+}
+
+// ListSystemMetricMetaInvoker 云服务指标列表接口
+func (c *CesClient) ListSystemMetricMetaInvoker(request *model.ListSystemMetricMetaRequest) *ListSystemMetricMetaInvoker {
+	requestDef := GenReqDefForListSystemMetricMeta()
+	return &ListSystemMetricMetaInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// ListTemplateResourceGroupRelations 查询指定告警模板与资源分组关联关系
+//
+// 查询指定告警模板与资源分组关联关系
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *CesClient) ListTemplateResourceGroupRelations(request *model.ListTemplateResourceGroupRelationsRequest) (*model.ListTemplateResourceGroupRelationsResponse, error) {
+	requestDef := GenReqDefForListTemplateResourceGroupRelations()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.ListTemplateResourceGroupRelationsResponse), nil
+	}
+}
+
+// ListTemplateResourceGroupRelationsInvoker 查询指定告警模板与资源分组关联关系
+func (c *CesClient) ListTemplateResourceGroupRelationsInvoker(request *model.ListTemplateResourceGroupRelationsRequest) *ListTemplateResourceGroupRelationsInvoker {
+	requestDef := GenReqDefForListTemplateResourceGroupRelations()
+	return &ListTemplateResourceGroupRelationsInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
 // ShowAlarmTemplate 查询告警模板详情
 //
 // 查询告警模板详情
@@ -880,9 +1015,30 @@ func (c *CesClient) ShowAlarmTemplateInvoker(request *model.ShowAlarmTemplateReq
 	return &ShowAlarmTemplateInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
+// ShowMetricDisplayConfig 查询云服务指标数据存储是否在当前区域
+//
+// 查询云服务指标数据存储是否在当前区域。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *CesClient) ShowMetricDisplayConfig(request *model.ShowMetricDisplayConfigRequest) (*model.ShowMetricDisplayConfigResponse, error) {
+	requestDef := GenReqDefForShowMetricDisplayConfig()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.ShowMetricDisplayConfigResponse), nil
+	}
+}
+
+// ShowMetricDisplayConfigInvoker 查询云服务指标数据存储是否在当前区域
+func (c *CesClient) ShowMetricDisplayConfigInvoker(request *model.ShowMetricDisplayConfigRequest) *ShowMetricDisplayConfigInvoker {
+	requestDef := GenReqDefForShowMetricDisplayConfig()
+	return &ShowMetricDisplayConfigInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
 // ShowResourceGroup 查询指定资源分组详情
 //
-// 查询指定资源分组详情
+// 查询指定资源分组详情。
 //
 // Please refer to HUAWEI cloud API Explorer for details.
 func (c *CesClient) ShowResourceGroup(request *model.ShowResourceGroupRequest) (*model.ShowResourceGroupResponse, error) {
@@ -904,6 +1060,7 @@ func (c *CesClient) ShowResourceGroupInvoker(request *model.ShowResourceGroupReq
 // ShowWidget 查询指定监控视图信息
 //
 // 查询指定监控视图信息
+// [目前华东-青岛、拉美-墨西哥城一、土耳其-伊斯坦布尔、亚太-雅加达、中东-利雅得、亚太-马尼拉6个局点不支持该接口](tag:hws,hws_hk)
 //
 // Please refer to HUAWEI cloud API Explorer for details.
 func (c *CesClient) ShowWidget(request *model.ShowWidgetRequest) (*model.ShowWidgetResponse, error) {
@@ -924,7 +1081,7 @@ func (c *CesClient) ShowWidgetInvoker(request *model.ShowWidgetRequest) *ShowWid
 
 // UpdateAlarmNotifications 修改告警规则告警通知信息
 //
-// 修改告警规则告警通知信息，告警策略&amp;资源请使用对应接口
+// 修改告警规则告警通知信息，告警策略&amp;资源请使用对应接口。
 //
 // Please refer to HUAWEI cloud API Explorer for details.
 func (c *CesClient) UpdateAlarmNotifications(request *model.UpdateAlarmNotificationsRequest) (*model.UpdateAlarmNotificationsResponse, error) {
@@ -945,7 +1102,7 @@ func (c *CesClient) UpdateAlarmNotificationsInvoker(request *model.UpdateAlarmNo
 
 // UpdateAlarmRulePolicies 修改告警规则策略(全量修改)
 //
-// 修改告警规则策略(全量修改)
+// 修改告警规则策略(全量修改)。
 //
 // Please refer to HUAWEI cloud API Explorer for details.
 func (c *CesClient) UpdateAlarmRulePolicies(request *model.UpdateAlarmRulePoliciesRequest) (*model.UpdateAlarmRulePoliciesResponse, error) {
@@ -988,6 +1145,7 @@ func (c *CesClient) UpdateAlarmTemplateInvoker(request *model.UpdateAlarmTemplat
 // UpdateDashboard 修改监控看板
 //
 // 修改监控看板
+// [目前华东-青岛、拉美-墨西哥城一、土耳其-伊斯坦布尔、亚太-雅加达、中东-利雅得、亚太-马尼拉6个局点不支持该接口](tag:hws,hws_hk)
 //
 // Please refer to HUAWEI cloud API Explorer for details.
 func (c *CesClient) UpdateDashboard(request *model.UpdateDashboardRequest) (*model.UpdateDashboardResponse, error) {
@@ -1026,6 +1184,27 @@ func (c *CesClient) UpdateNotificationMask(request *model.UpdateNotificationMask
 func (c *CesClient) UpdateNotificationMaskInvoker(request *model.UpdateNotificationMaskRequest) *UpdateNotificationMaskInvoker {
 	requestDef := GenReqDefForUpdateNotificationMask()
 	return &UpdateNotificationMaskInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// UpdateNotificationPolicyConfig 修改全局通知策略
+//
+// 修改全局通知策略
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *CesClient) UpdateNotificationPolicyConfig(request *model.UpdateNotificationPolicyConfigRequest) (*model.UpdateNotificationPolicyConfigResponse, error) {
+	requestDef := GenReqDefForUpdateNotificationPolicyConfig()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.UpdateNotificationPolicyConfigResponse), nil
+	}
+}
+
+// UpdateNotificationPolicyConfigInvoker 修改全局通知策略
+func (c *CesClient) UpdateNotificationPolicyConfigInvoker(request *model.UpdateNotificationPolicyConfigRequest) *UpdateNotificationPolicyConfigInvoker {
+	requestDef := GenReqDefForUpdateNotificationPolicyConfig()
+	return &UpdateNotificationPolicyConfigInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
 // UpdateOneClickAlarmNotifications 批量修改开启状态的一键告警关联告警规则的告警通知
@@ -1070,8 +1249,9 @@ func (c *CesClient) UpdateResourceGroupInvoker(request *model.UpdateResourceGrou
 	return &UpdateResourceGroupInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
-// UpdateResourceGroupAssociationAlarmTemplate 资源分组异步关联自定义告警模板
+// UpdateResourceGroupAssociationAlarmTemplate 资源分组异步关联自定义告警模板（已废弃）
 //
+// 本接口已废弃，请使用新接口[修改资源分组与告警模板关联关系](UpdateResourceGroupTemplateRelations.xml)
 // 提交资源分组批量关联自定义告警模板异步任务，由异步任务覆盖性创建告警规则。每个用户创建处于待执行状态的异步任务数量上限为100个，单个资源分组仅可有1个未完成的任务。
 //
 // Please refer to HUAWEI cloud API Explorer for details.
@@ -1085,8 +1265,52 @@ func (c *CesClient) UpdateResourceGroupAssociationAlarmTemplate(request *model.U
 	}
 }
 
-// UpdateResourceGroupAssociationAlarmTemplateInvoker 资源分组异步关联自定义告警模板
+// UpdateResourceGroupAssociationAlarmTemplateInvoker 资源分组异步关联自定义告警模板（已废弃）
 func (c *CesClient) UpdateResourceGroupAssociationAlarmTemplateInvoker(request *model.UpdateResourceGroupAssociationAlarmTemplateRequest) *UpdateResourceGroupAssociationAlarmTemplateInvoker {
 	requestDef := GenReqDefForUpdateResourceGroupAssociationAlarmTemplate()
 	return &UpdateResourceGroupAssociationAlarmTemplateInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// UpdateResourceGroupTemplateRelations 修改资源分组与告警模板关联关系
+//
+// 提交资源分组批量关联自定义告警模板异步任务，由异步任务覆盖性创建告警规则。
+// 每个用户创建处于待执行状态的异步任务数量上限为100个，单个资源分组仅可有1个未完成的任务。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *CesClient) UpdateResourceGroupTemplateRelations(request *model.UpdateResourceGroupTemplateRelationsRequest) (*model.UpdateResourceGroupTemplateRelationsResponse, error) {
+	requestDef := GenReqDefForUpdateResourceGroupTemplateRelations()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.UpdateResourceGroupTemplateRelationsResponse), nil
+	}
+}
+
+// UpdateResourceGroupTemplateRelationsInvoker 修改资源分组与告警模板关联关系
+func (c *CesClient) UpdateResourceGroupTemplateRelationsInvoker(request *model.UpdateResourceGroupTemplateRelationsRequest) *UpdateResourceGroupTemplateRelationsInvoker {
+	requestDef := GenReqDefForUpdateResourceGroupTemplateRelations()
+	return &UpdateResourceGroupTemplateRelationsInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// UpdateTemplateResourceGroupRelations 修改告警模板与资源分组关联关系
+//
+// 提交告警模板批量关联资源分组异步任务，由异步任务覆盖性创建告警规则。
+// 每个用户创建处于待执行状态的异步任务数量上限为100个，单个告警模板仅可有1个未完成的任务。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *CesClient) UpdateTemplateResourceGroupRelations(request *model.UpdateTemplateResourceGroupRelationsRequest) (*model.UpdateTemplateResourceGroupRelationsResponse, error) {
+	requestDef := GenReqDefForUpdateTemplateResourceGroupRelations()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.UpdateTemplateResourceGroupRelationsResponse), nil
+	}
+}
+
+// UpdateTemplateResourceGroupRelationsInvoker 修改告警模板与资源分组关联关系
+func (c *CesClient) UpdateTemplateResourceGroupRelationsInvoker(request *model.UpdateTemplateResourceGroupRelationsRequest) *UpdateTemplateResourceGroupRelationsInvoker {
+	requestDef := GenReqDefForUpdateTemplateResourceGroupRelations()
+	return &UpdateTemplateResourceGroupRelationsInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }

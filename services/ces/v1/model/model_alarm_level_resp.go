@@ -6,7 +6,7 @@ import (
 	"strings"
 )
 
-// AlarmLevelResp **参数解释**： 告警级别。 **取值范围**： 取值为1、2、3、4 - 1：紧急 - 2：重要 - 3：次要 - 4：提示
+// AlarmLevelResp **参数解释**： 告警级别。 **取值范围**： - 1：紧急 - 2：重要 - 3：次要 - 4：提示
 type AlarmLevelResp struct {
 }
 

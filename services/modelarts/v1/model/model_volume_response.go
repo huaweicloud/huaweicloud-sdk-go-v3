@@ -25,6 +25,12 @@ type VolumeResponse struct {
 
 	// **参数解释**：存储挂载类型，枚举类。 **约束限制**：无限制。 - STATIC:不支持在实例运行期间挂载以及卸载的存储 - DYNAMIC:支持在实例运行期间挂载以及卸载的存储
 	MountType *VolumeResponseMountType `json:"mount_type,omitempty"`
+
+	// **参数解释**：挂载参数列表。 **取值范围**：不涉及。
+	MountOptions *[]string `json:"mount_options,omitempty"`
+
+	// **参数解释**：是否只读。 **取值范围**：true：只读，false：读写。
+	ReadOnly *bool `json:"read_only,omitempty"`
 }
 
 func (o VolumeResponse) String() string {

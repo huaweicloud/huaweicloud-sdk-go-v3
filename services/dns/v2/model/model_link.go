@@ -6,10 +6,10 @@ import (
 	"strings"
 )
 
-// Link 指向当前资源的链接。
+// Link **参数解释：** 指向当前资源的链接。 **取值范围：** 不涉及。
 type Link struct {
 
-	// 当前资源的链接。
+	// **参数解释：** 当前资源的链接。 **取值范围：** 不涉及。
 	Self *string `json:"self,omitempty"`
 }
 

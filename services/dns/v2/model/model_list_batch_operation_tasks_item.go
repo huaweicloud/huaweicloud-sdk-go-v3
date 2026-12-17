@@ -17,7 +17,7 @@ type ListBatchOperationTasksItem struct {
 	// **参数解释：** 任务状态。 **取值范围：** - PENDING：执行中 - DONE：已完成
 	Status *string `json:"status,omitempty"`
 
-	// **参数解释：** 任务的创建时间。 格式：yyyy-MM-dd HH:mm:ss。 **取值范围：** 不涉及。
+	// **参数解释：** 任务的创建时间。 使用UTC+0时间格式，格式为yyyy-MM-dd'T'HH:mm:ss.SSS，例如：2023-01-01T12:00:00.000。 **取值范围：** 不涉及。
 	CreatedAt *string `json:"created_at,omitempty"`
 
 	// **参数解释：** 批量操作成功的数量。 **取值范围：** 不涉及。

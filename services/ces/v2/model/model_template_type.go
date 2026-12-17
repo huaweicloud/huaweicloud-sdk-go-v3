@@ -9,7 +9,7 @@ import (
 	"strings"
 )
 
-// TemplateType 模板类型(custom代表默认自定义模板，system代表系统模板)
+// TemplateType **参数解释**： 模板类型。 **取值范围**： - system：默认指标模板。 - custom： 自定义指标模板。    - system_event： 默认事件模板。 - custom_event： 自定义事件模板。    - system_custom_event： 全部事件模板。
 type TemplateType struct {
 	value string
 }

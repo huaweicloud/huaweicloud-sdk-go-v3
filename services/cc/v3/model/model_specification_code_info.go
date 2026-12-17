@@ -17,7 +17,7 @@ type SpecificationCodeInfo struct {
 	MaxBandwidth *int64 `json:"max_bandwidth,omitempty"`
 
 	// 最小带宽。
-	MimBandwidth *int64 `json:"mim_bandwidth,omitempty"`
+	MinBandwidth *int64 `json:"min_bandwidth,omitempty"`
 }
 
 func (o SpecificationCodeInfo) String() string {

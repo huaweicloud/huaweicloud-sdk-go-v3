@@ -12,6 +12,8 @@ type ListCentralNetworkQuotasResponse struct {
 	// 请求ID。
 	RequestId string `json:"request_id"`
 
+	PageInfo *PageInfo `json:"page_info,omitempty"`
+
 	// 配额列表
 	Quotas         []CentralNetworkQuota `json:"quotas"`
 	HttpStatusCode int                   `json:"-"`

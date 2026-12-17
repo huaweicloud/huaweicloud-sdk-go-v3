@@ -9,7 +9,7 @@ import (
 // BatchDeleteAlarmTemplatesResponse Response Object
 type BatchDeleteAlarmTemplatesResponse struct {
 
-	// 成功删除的告警模板ID列表
+	// **参数解释**： 成功删除的告警模板ID列表，用于确认哪些告警模板已被成功删除。 **约束限制**： 列表长度1到100。
 	TemplateIds    *[]string `json:"template_ids,omitempty"`
 	HttpStatusCode int       `json:"-"`
 }

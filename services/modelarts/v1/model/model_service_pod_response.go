@@ -31,6 +31,9 @@ type ServicePodResponse struct {
 
 	// **参数解释：** pod所属单元名称。 **取值范围：** 不涉及。
 	PodRoleName *string `json:"pod_role_name,omitempty"`
+
+	// **参数解释：** pod IP地址。 **取值范围：** 不涉及。
+	PodIp *string `json:"pod_ip,omitempty"`
 }
 
 func (o ServicePodResponse) String() string {

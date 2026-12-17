@@ -28,6 +28,9 @@ type InstanceInfo struct {
 
 	// 企业项目ID
 	EnterpriseProjectId *string `json:"enterprise_project_id,omitempty"`
+
+	// 实例类型，0-大陆，1-海外
+	OverseasType *int32 `json:"overseas_type,omitempty"`
 }
 
 func (o InstanceInfo) String() string {

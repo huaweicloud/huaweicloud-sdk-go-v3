@@ -6,7 +6,7 @@ import (
 	"strings"
 )
 
-// RollupEnableResp **参数解释** 是否开启聚合 **取值范围** - true：表示开启聚合 - false：表示不开启聚合
+// RollupEnableResp **参数解释**： 是否开启聚合。 **取值范围**： - true：表示开启聚合 - false：表示不开启聚合
 type RollupEnableResp struct {
 }
 

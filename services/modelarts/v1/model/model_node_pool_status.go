@@ -9,6 +9,8 @@ import (
 // NodePoolStatus 节点池状态信息。
 type NodePoolStatus struct {
 	Resources *NodePoolStatusResources `json:"resources,omitempty"`
+
+	NodeFragmentation *NodeFragmentation `json:"nodeFragmentation,omitempty"`
 }
 
 func (o NodePoolStatus) String() string {

@@ -12,7 +12,7 @@ type CreateV2AgencyResponse struct {
 	// **参数解释**：委托名称。 **取值范围**：长度1~128个字符，只能由英文字母、数字及下划线组成。
 	AgencyName *string `json:"agency_name,omitempty"`
 
-	XRequestId     *string `json:"X-request-id,omitempty"`
+	XRequestId     *string `json:"X-Request-Id,omitempty"`
 	HttpStatusCode int     `json:"-"`
 }
 

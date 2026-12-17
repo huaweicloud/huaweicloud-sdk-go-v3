@@ -52,7 +52,7 @@ type AssetDetail struct {
 	Tags map[string][]string `json:"tags,omitempty"`
 
 	// **参数解释**：资产支持的操作列表，例如监督微调:SFT,LORA微调:LORA,在线部署:ONLINE-DEPLOY,强化学习:AgenticRL。 **约束限制**：不涉及。
-	SupportActions *interface{} `json:"support_actions,omitempty"`
+	SupportActions *[]string `json:"support_actions,omitempty"`
 
 	// **参数解释**：资产文件存储地址,支持OBS（对象存储服务）协议的URL和相对路径。 **取值范围**：0-1024位字符。
 	AssetLocation *string `json:"asset_location,omitempty"`

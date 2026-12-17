@@ -6,7 +6,7 @@ import (
 	"strings"
 )
 
-// UpdateTdeStatusRequestBody sqlserverTDE开关信息
+// UpdateTdeStatusRequestBody TDE开关信息
 type UpdateTdeStatusRequestBody struct {
 
 	// 轮转天数

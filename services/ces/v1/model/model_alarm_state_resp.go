@@ -6,7 +6,7 @@ import (
 	"strings"
 )
 
-// AlarmStateResp **参数解释**： 告警状态。 **取值范围**： 只能为ok、alarm、insufficient_data。 - ok：正常 - alarm：告警 - insufficient_data：数据不足
+// AlarmStateResp **参数解释**： 告警状态。 **取值范围**： - ok：正常 - alarm：告警 - insufficient_data：数据不足
 type AlarmStateResp struct {
 }
 

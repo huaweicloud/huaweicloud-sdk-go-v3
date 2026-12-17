@@ -16,8 +16,10 @@ type ListAuraStatementRecordsResponse struct {
 	NextMarker *string `json:"next_marker,omitempty"`
 
 	// **参数解释**：sql历史记录。
-	Records        *[]StatementRecord `json:"records,omitempty"`
-	HttpStatusCode int                `json:"-"`
+	Records *[]StatementRecord `json:"records,omitempty"`
+
+	XRequestId     *string `json:"X-Request-Id,omitempty"`
+	HttpStatusCode int     `json:"-"`
 }
 
 func (o ListAuraStatementRecordsResponse) String() string {

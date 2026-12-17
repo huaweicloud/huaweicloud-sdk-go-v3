@@ -15,7 +15,7 @@ type ListV2TenantImagesResponse struct {
 	// **参数解释**：自定义镜像列表，列表中每个元素为V2ImageInfo对象，数组长度不超过10000。 **约束限制**：不涉及。
 	Images *[]V2ImageInfo `json:"images,omitempty"`
 
-	XRequestId     *string `json:"X-request-id,omitempty"`
+	XRequestId     *string `json:"X-Request-Id,omitempty"`
 	HttpStatusCode int     `json:"-"`
 }
 

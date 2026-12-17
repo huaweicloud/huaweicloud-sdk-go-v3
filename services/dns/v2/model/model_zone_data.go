@@ -8,7 +8,7 @@ import (
 
 type ZoneData struct {
 
-	// **参数解释：** 域名的ID，UUID形式的一个资源标识。 **取值范围：** 不涉及。
+	// **参数解释：** 域名的ID。 **取值范围：** 不涉及。
 	Id *string `json:"id,omitempty"`
 
 	// **参数解释：** 域名。 **取值范围：** 不涉及。
@@ -26,7 +26,7 @@ type ZoneData struct {
 	// **参数解释：** 该域名下SOA记录中用于标识域名文件变更的序列值，用于主从节点同步。 该参数暂未使用。 **取值范围：** 不涉及。
 	Serial *int32 `json:"serial,omitempty"`
 
-	// **参数解释：** 主从模式中，从DNS服务器获取DNS信息。 目前暂未使用。 **取值范围：** 不涉及。
+	// **参数解释：** 主从模式中，从DNS服务器获取DNS信息。目前暂未使用。该字段为字符串数组，每个元素为主DNS服务器的IP地址。
 	Masters *[]string `json:"masters,omitempty"`
 
 	// **参数解释：** 域名状态。 **取值范围：** - ACTIVE：正常 - PENDING_CREATE：创建中 - PENDING_UPDATE：更新中 - PENDING_DELETE：删除中 - PENDING_FREEZE：冻结中 - FREEZE：冻结 - ILLEGAL：违规冻结 - POLICE：公安冻结 - PENDING_DISABLE：暂停中 - DISABLE：暂停 - ERROR：失败
@@ -41,10 +41,10 @@ type ZoneData struct {
 	// **参数解释：** 域名类型。 **取值范围：** - public：公网域名 - private：内网域名
 	ZoneType *string `json:"zone_type,omitempty"`
 
-	// **参数解释：** 创建时间。 格式：yyyy-MM-dd'T'HH:mm:ss.SSS。 **取值范围：** 不涉及。
+	// **参数解释：** 创建时间。 使用UTC+0时间格式，格式为yyyy-MM-dd'T'HH:mm:ss.SSS，例如：2023-01-01T12:00:00.000。 **取值范围：** 不涉及。
 	CreatedAt *string `json:"created_at,omitempty"`
 
-	// **参数解释：** 更新时间。 格式：yyyy-MM-dd'T'HH:mm:ss.SSS。 **取值范围：** 不涉及。
+	// **参数解释：** 更新时间。 使用UTC+0时间格式，格式为yyyy-MM-dd'T'HH:mm:ss.SSS，例如：2023-01-01T12:00:00.000。 **取值范围：** 不涉及。
 	UpdatedAt *string `json:"updated_at,omitempty"`
 
 	// **参数解释：** 该域名下的记录集个数。 **取值范围：** 不涉及。

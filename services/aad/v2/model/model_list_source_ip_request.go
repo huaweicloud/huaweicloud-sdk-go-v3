@@ -8,6 +8,9 @@ import (
 
 // ListSourceIpRequest Request Object
 type ListSourceIpRequest struct {
+
+	// 防护区域，0-大陆，1-海外
+	OverseasType *int32 `json:"overseas_type,omitempty"`
 }
 
 func (o ListSourceIpRequest) String() string {

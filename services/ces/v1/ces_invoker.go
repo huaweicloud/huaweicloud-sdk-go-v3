@@ -404,3 +404,35 @@ func (i *UpdateResourceGroupInvoker) Invoke() (*model.UpdateResourceGroupRespons
 		return result.(*model.UpdateResourceGroupResponse), nil
 	}
 }
+
+type ListAllVersionInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *ListAllVersionInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *ListAllVersionInvoker) Invoke() (*model.ListAllVersionResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.ListAllVersionResponse), nil
+	}
+}
+
+type ShowSpecificVersionInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *ShowSpecificVersionInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *ShowSpecificVersionInvoker) Invoke() (*model.ShowSpecificVersionResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.ShowSpecificVersionResponse), nil
+	}
+}

@@ -19,27 +19,6 @@ func OptVerseClientBuilder() *httpclient.HcHttpClientBuilder {
 	return builder
 }
 
-// BatchDeleteEvolveTask 删除算法演化任务
-//
-// 删除算法演化任务
-//
-// Please refer to HUAWEI cloud API Explorer for details.
-func (c *OptVerseClient) BatchDeleteEvolveTask(request *model.BatchDeleteEvolveTaskRequest) (*model.BatchDeleteEvolveTaskResponse, error) {
-	requestDef := GenReqDefForBatchDeleteEvolveTask()
-
-	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
-		return nil, err
-	} else {
-		return resp.(*model.BatchDeleteEvolveTaskResponse), nil
-	}
-}
-
-// BatchDeleteEvolveTaskInvoker 删除算法演化任务
-func (c *OptVerseClient) BatchDeleteEvolveTaskInvoker(request *model.BatchDeleteEvolveTaskRequest) *BatchDeleteEvolveTaskInvoker {
-	requestDef := GenReqDefForBatchDeleteEvolveTask()
-	return &BatchDeleteEvolveTaskInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
-}
-
 // CreateAlgorithm 创建设计项目
 //
 // 创建设计项目
@@ -59,27 +38,6 @@ func (c *OptVerseClient) CreateAlgorithm(request *model.CreateAlgorithmRequest) 
 func (c *OptVerseClient) CreateAlgorithmInvoker(request *model.CreateAlgorithmRequest) *CreateAlgorithmInvoker {
 	requestDef := GenReqDefForCreateAlgorithm()
 	return &CreateAlgorithmInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
-}
-
-// CreateEvolveTask 创建演化任务
-//
-// 创建演化任务
-//
-// Please refer to HUAWEI cloud API Explorer for details.
-func (c *OptVerseClient) CreateEvolveTask(request *model.CreateEvolveTaskRequest) (*model.CreateEvolveTaskResponse, error) {
-	requestDef := GenReqDefForCreateEvolveTask()
-
-	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
-		return nil, err
-	} else {
-		return resp.(*model.CreateEvolveTaskResponse), nil
-	}
-}
-
-// CreateEvolveTaskInvoker 创建演化任务
-func (c *OptVerseClient) CreateEvolveTaskInvoker(request *model.CreateEvolveTaskRequest) *CreateEvolveTaskInvoker {
-	requestDef := GenReqDefForCreateEvolveTask()
-	return &CreateEvolveTaskInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
 // DeleteAlgorithm 删除算法设计项目
@@ -122,27 +80,6 @@ func (c *OptVerseClient) DeleteAlgorithmFile(request *model.DeleteAlgorithmFileR
 func (c *OptVerseClient) DeleteAlgorithmFileInvoker(request *model.DeleteAlgorithmFileRequest) *DeleteAlgorithmFileInvoker {
 	requestDef := GenReqDefForDeleteAlgorithmFile()
 	return &DeleteAlgorithmFileInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
-}
-
-// DeleteEvolveTask 删除算法演化任务
-//
-// 删除算法演化任务
-//
-// Please refer to HUAWEI cloud API Explorer for details.
-func (c *OptVerseClient) DeleteEvolveTask(request *model.DeleteEvolveTaskRequest) (*model.DeleteEvolveTaskResponse, error) {
-	requestDef := GenReqDefForDeleteEvolveTask()
-
-	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
-		return nil, err
-	} else {
-		return resp.(*model.DeleteEvolveTaskResponse), nil
-	}
-}
-
-// DeleteEvolveTaskInvoker 删除算法演化任务
-func (c *OptVerseClient) DeleteEvolveTaskInvoker(request *model.DeleteEvolveTaskRequest) *DeleteEvolveTaskInvoker {
-	requestDef := GenReqDefForDeleteEvolveTask()
-	return &DeleteEvolveTaskInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
 // ImportAlgorithmFile 上传算法文件（ZIP包）
@@ -208,69 +145,6 @@ func (c *OptVerseClient) ListDirectoryByAlgorithmIdInvoker(request *model.ListDi
 	return &ListDirectoryByAlgorithmIdInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
-// ListDirectoryByResultCommitId 获取某一演化任务某次结果的commit的目录
-//
-// 获取某一演化任务某次结果的commit的目录
-//
-// Please refer to HUAWEI cloud API Explorer for details.
-func (c *OptVerseClient) ListDirectoryByResultCommitId(request *model.ListDirectoryByResultCommitIdRequest) (*model.ListDirectoryByResultCommitIdResponse, error) {
-	requestDef := GenReqDefForListDirectoryByResultCommitId()
-
-	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
-		return nil, err
-	} else {
-		return resp.(*model.ListDirectoryByResultCommitIdResponse), nil
-	}
-}
-
-// ListDirectoryByResultCommitIdInvoker 获取某一演化任务某次结果的commit的目录
-func (c *OptVerseClient) ListDirectoryByResultCommitIdInvoker(request *model.ListDirectoryByResultCommitIdRequest) *ListDirectoryByResultCommitIdInvoker {
-	requestDef := GenReqDefForListDirectoryByResultCommitId()
-	return &ListDirectoryByResultCommitIdInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
-}
-
-// ListEvolveTaskMetas 批量查询演化项目列表
-//
-// 批量查询演化项目列表
-//
-// Please refer to HUAWEI cloud API Explorer for details.
-func (c *OptVerseClient) ListEvolveTaskMetas(request *model.ListEvolveTaskMetasRequest) (*model.ListEvolveTaskMetasResponse, error) {
-	requestDef := GenReqDefForListEvolveTaskMetas()
-
-	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
-		return nil, err
-	} else {
-		return resp.(*model.ListEvolveTaskMetasResponse), nil
-	}
-}
-
-// ListEvolveTaskMetasInvoker 批量查询演化项目列表
-func (c *OptVerseClient) ListEvolveTaskMetasInvoker(request *model.ListEvolveTaskMetasRequest) *ListEvolveTaskMetasInvoker {
-	requestDef := GenReqDefForListEvolveTaskMetas()
-	return &ListEvolveTaskMetasInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
-}
-
-// ListEvolveTaskStats 查询演化任务状态统计
-//
-// 查询演化任务状态统计
-//
-// Please refer to HUAWEI cloud API Explorer for details.
-func (c *OptVerseClient) ListEvolveTaskStats(request *model.ListEvolveTaskStatsRequest) (*model.ListEvolveTaskStatsResponse, error) {
-	requestDef := GenReqDefForListEvolveTaskStats()
-
-	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
-		return nil, err
-	} else {
-		return resp.(*model.ListEvolveTaskStatsResponse), nil
-	}
-}
-
-// ListEvolveTaskStatsInvoker 查询演化任务状态统计
-func (c *OptVerseClient) ListEvolveTaskStatsInvoker(request *model.ListEvolveTaskStatsRequest) *ListEvolveTaskStatsInvoker {
-	requestDef := GenReqDefForListEvolveTaskStats()
-	return &ListEvolveTaskStatsInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
-}
-
 // SaveAlgorithmFile 上传算法文件
 //
 // 上传算法文件
@@ -332,6 +206,553 @@ func (c *OptVerseClient) ShowAlgorithmFile(request *model.ShowAlgorithmFileReque
 func (c *OptVerseClient) ShowAlgorithmFileInvoker(request *model.ShowAlgorithmFileRequest) *ShowAlgorithmFileInvoker {
 	requestDef := GenReqDefForShowAlgorithmFile()
 	return &ShowAlgorithmFileInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// UpdateAlgorithm 更新算法设计项目信息
+//
+// 更新算法设计项目信息
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *OptVerseClient) UpdateAlgorithm(request *model.UpdateAlgorithmRequest) (*model.UpdateAlgorithmResponse, error) {
+	requestDef := GenReqDefForUpdateAlgorithm()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.UpdateAlgorithmResponse), nil
+	}
+}
+
+// UpdateAlgorithmInvoker 更新算法设计项目信息
+func (c *OptVerseClient) UpdateAlgorithmInvoker(request *model.UpdateAlgorithmRequest) *UpdateAlgorithmInvoker {
+	requestDef := GenReqDefForUpdateAlgorithm()
+	return &UpdateAlgorithmInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// DeleteModelAsset 删除模型资产
+//
+// 删除模型资产。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *OptVerseClient) DeleteModelAsset(request *model.DeleteModelAssetRequest) (*model.DeleteModelAssetResponse, error) {
+	requestDef := GenReqDefForDeleteModelAsset()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.DeleteModelAssetResponse), nil
+	}
+}
+
+// DeleteModelAssetInvoker 删除模型资产
+func (c *OptVerseClient) DeleteModelAssetInvoker(request *model.DeleteModelAssetRequest) *DeleteModelAssetInvoker {
+	requestDef := GenReqDefForDeleteModelAsset()
+	return &DeleteModelAssetInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// ListModelAssets 获取模型资产列表
+//
+// 获取模型资产列表。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *OptVerseClient) ListModelAssets(request *model.ListModelAssetsRequest) (*model.ListModelAssetsResponse, error) {
+	requestDef := GenReqDefForListModelAssets()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.ListModelAssetsResponse), nil
+	}
+}
+
+// ListModelAssetsInvoker 获取模型资产列表
+func (c *OptVerseClient) ListModelAssetsInvoker(request *model.ListModelAssetsRequest) *ListModelAssetsInvoker {
+	requestDef := GenReqDefForListModelAssets()
+	return &ListModelAssetsInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// ShowModelAsset 查询资产详情
+//
+// 查询资产详情。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *OptVerseClient) ShowModelAsset(request *model.ShowModelAssetRequest) (*model.ShowModelAssetResponse, error) {
+	requestDef := GenReqDefForShowModelAsset()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.ShowModelAssetResponse), nil
+	}
+}
+
+// ShowModelAssetInvoker 查询资产详情
+func (c *OptVerseClient) ShowModelAssetInvoker(request *model.ShowModelAssetRequest) *ShowModelAssetInvoker {
+	requestDef := GenReqDefForShowModelAsset()
+	return &ShowModelAssetInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// UpdateModelAsset 编辑模型资产
+//
+// 编辑模型资产描述。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *OptVerseClient) UpdateModelAsset(request *model.UpdateModelAssetRequest) (*model.UpdateModelAssetResponse, error) {
+	requestDef := GenReqDefForUpdateModelAsset()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.UpdateModelAssetResponse), nil
+	}
+}
+
+// UpdateModelAssetInvoker 编辑模型资产
+func (c *OptVerseClient) UpdateModelAssetInvoker(request *model.UpdateModelAssetRequest) *UpdateModelAssetInvoker {
+	requestDef := GenReqDefForUpdateModelAsset()
+	return &UpdateModelAssetInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// AuthorizePermission 授权
+//
+// 授予LLM4AD操作用户桶的权限
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *OptVerseClient) AuthorizePermission(request *model.AuthorizePermissionRequest) (*model.AuthorizePermissionResponse, error) {
+	requestDef := GenReqDefForAuthorizePermission()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.AuthorizePermissionResponse), nil
+	}
+}
+
+// AuthorizePermissionInvoker 授权
+func (c *OptVerseClient) AuthorizePermissionInvoker(request *model.AuthorizePermissionRequest) *AuthorizePermissionInvoker {
+	requestDef := GenReqDefForAuthorizePermission()
+	return &AuthorizePermissionInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// ListBuckets 获取Bucket清单
+//
+// 获取Bucket清单
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *OptVerseClient) ListBuckets(request *model.ListBucketsRequest) (*model.ListBucketsResponse, error) {
+	requestDef := GenReqDefForListBuckets()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.ListBucketsResponse), nil
+	}
+}
+
+// ListBucketsInvoker 获取Bucket清单
+func (c *OptVerseClient) ListBucketsInvoker(request *model.ListBucketsRequest) *ListBucketsInvoker {
+	requestDef := GenReqDefForListBuckets()
+	return &ListBucketsInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// ListObject 获取Object清单
+//
+// 获取Object清单
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *OptVerseClient) ListObject(request *model.ListObjectRequest) (*model.ListObjectResponse, error) {
+	requestDef := GenReqDefForListObject()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.ListObjectResponse), nil
+	}
+}
+
+// ListObjectInvoker 获取Object清单
+func (c *OptVerseClient) ListObjectInvoker(request *model.ListObjectRequest) *ListObjectInvoker {
+	requestDef := GenReqDefForListObject()
+	return &ListObjectInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// ListPermission 检查桶的权限
+//
+// 检查桶的权限
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *OptVerseClient) ListPermission(request *model.ListPermissionRequest) (*model.ListPermissionResponse, error) {
+	requestDef := GenReqDefForListPermission()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.ListPermissionResponse), nil
+	}
+}
+
+// ListPermissionInvoker 检查桶的权限
+func (c *OptVerseClient) ListPermissionInvoker(request *model.ListPermissionRequest) *ListPermissionInvoker {
+	requestDef := GenReqDefForListPermission()
+	return &ListPermissionInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// RevokePermission 取消授权
+//
+// 取消LLM4AD对用户桶的权限
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *OptVerseClient) RevokePermission(request *model.RevokePermissionRequest) (*model.RevokePermissionResponse, error) {
+	requestDef := GenReqDefForRevokePermission()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.RevokePermissionResponse), nil
+	}
+}
+
+// RevokePermissionInvoker 取消授权
+func (c *OptVerseClient) RevokePermissionInvoker(request *model.RevokePermissionRequest) *RevokePermissionInvoker {
+	requestDef := GenReqDefForRevokePermission()
+	return &RevokePermissionInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// CancelChat 取消对话
+//
+// 取消对话。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *OptVerseClient) CancelChat(request *model.CancelChatRequest) (*model.CancelChatResponse, error) {
+	requestDef := GenReqDefForCancelChat()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.CancelChatResponse), nil
+	}
+}
+
+// CancelChatInvoker 取消对话
+func (c *OptVerseClient) CancelChatInvoker(request *model.CancelChatRequest) *CancelChatInvoker {
+	requestDef := GenReqDefForCancelChat()
+	return &CancelChatInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// CreateArtifacts 产物中心
+//
+// 创建产物中心产物。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *OptVerseClient) CreateArtifacts(request *model.CreateArtifactsRequest) (*model.CreateArtifactsResponse, error) {
+	requestDef := GenReqDefForCreateArtifacts()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.CreateArtifactsResponse), nil
+	}
+}
+
+// CreateArtifactsInvoker 产物中心
+func (c *OptVerseClient) CreateArtifactsInvoker(request *model.CreateArtifactsRequest) *CreateArtifactsInvoker {
+	requestDef := GenReqDefForCreateArtifacts()
+	return &CreateArtifactsInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// DeleteChat 删除对话
+//
+// 删除对话。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *OptVerseClient) DeleteChat(request *model.DeleteChatRequest) (*model.DeleteChatResponse, error) {
+	requestDef := GenReqDefForDeleteChat()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.DeleteChatResponse), nil
+	}
+}
+
+// DeleteChatInvoker 删除对话
+func (c *OptVerseClient) DeleteChatInvoker(request *model.DeleteChatRequest) *DeleteChatInvoker {
+	requestDef := GenReqDefForDeleteChat()
+	return &DeleteChatInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// DownloadFile 下载文件
+//
+// 下载文件
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *OptVerseClient) DownloadFile(request *model.DownloadFileRequest) (*model.DownloadFileResponse, error) {
+	requestDef := GenReqDefForDownloadFile()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.DownloadFileResponse), nil
+	}
+}
+
+// DownloadFileInvoker 下载文件
+func (c *OptVerseClient) DownloadFileInvoker(request *model.DownloadFileRequest) *DownloadFileInvoker {
+	requestDef := GenReqDefForDownloadFile()
+	return &DownloadFileInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// ListArtifacts 获取产物中心列表
+//
+// 获取产物中心列表。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *OptVerseClient) ListArtifacts(request *model.ListArtifactsRequest) (*model.ListArtifactsResponse, error) {
+	requestDef := GenReqDefForListArtifacts()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.ListArtifactsResponse), nil
+	}
+}
+
+// ListArtifactsInvoker 获取产物中心列表
+func (c *OptVerseClient) ListArtifactsInvoker(request *model.ListArtifactsRequest) *ListArtifactsInvoker {
+	requestDef := GenReqDefForListArtifacts()
+	return &ListArtifactsInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// ListChat 获取对话列表
+//
+// 获取对话列表。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *OptVerseClient) ListChat(request *model.ListChatRequest) (*model.ListChatResponse, error) {
+	requestDef := GenReqDefForListChat()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.ListChatResponse), nil
+	}
+}
+
+// ListChatInvoker 获取对话列表
+func (c *OptVerseClient) ListChatInvoker(request *model.ListChatRequest) *ListChatInvoker {
+	requestDef := GenReqDefForListChat()
+	return &ListChatInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// PublishChatModel 发布对话模型
+//
+// 发布对话模型。
+// 发布前会校验当前助手最后一个阶段的文档是否已确认，确认后才可将对话产物发布成模型。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *OptVerseClient) PublishChatModel(request *model.PublishChatModelRequest) (*model.PublishChatModelResponse, error) {
+	requestDef := GenReqDefForPublishChatModel()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.PublishChatModelResponse), nil
+	}
+}
+
+// PublishChatModelInvoker 发布对话模型
+func (c *OptVerseClient) PublishChatModelInvoker(request *model.PublishChatModelRequest) *PublishChatModelInvoker {
+	requestDef := GenReqDefForPublishChatModel()
+	return &PublishChatModelInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// ShowChat 获取对话详情
+//
+// 获取对话详情。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *OptVerseClient) ShowChat(request *model.ShowChatRequest) (*model.ShowChatResponse, error) {
+	requestDef := GenReqDefForShowChat()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.ShowChatResponse), nil
+	}
+}
+
+// ShowChatInvoker 获取对话详情
+func (c *OptVerseClient) ShowChatInvoker(request *model.ShowChatRequest) *ShowChatInvoker {
+	requestDef := GenReqDefForShowChat()
+	return &ShowChatInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// UpdateChat 更新对话
+//
+// 更新对话。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *OptVerseClient) UpdateChat(request *model.UpdateChatRequest) (*model.UpdateChatResponse, error) {
+	requestDef := GenReqDefForUpdateChat()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.UpdateChatResponse), nil
+	}
+}
+
+// UpdateChatInvoker 更新对话
+func (c *OptVerseClient) UpdateChatInvoker(request *model.UpdateChatRequest) *UpdateChatInvoker {
+	requestDef := GenReqDefForUpdateChat()
+	return &UpdateChatInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// UploadFile 上传文件
+//
+// 上传文件
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *OptVerseClient) UploadFile(request *model.UploadFileRequest) (*model.UploadFileResponse, error) {
+	requestDef := GenReqDefForUploadFile()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.UploadFileResponse), nil
+	}
+}
+
+// UploadFileInvoker 上传文件
+func (c *OptVerseClient) UploadFileInvoker(request *model.UploadFileRequest) *UploadFileInvoker {
+	requestDef := GenReqDefForUploadFile()
+	return &UploadFileInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// BatchDeleteEvolveTask 删除算法演化任务
+//
+// 删除算法演化任务
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *OptVerseClient) BatchDeleteEvolveTask(request *model.BatchDeleteEvolveTaskRequest) (*model.BatchDeleteEvolveTaskResponse, error) {
+	requestDef := GenReqDefForBatchDeleteEvolveTask()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.BatchDeleteEvolveTaskResponse), nil
+	}
+}
+
+// BatchDeleteEvolveTaskInvoker 删除算法演化任务
+func (c *OptVerseClient) BatchDeleteEvolveTaskInvoker(request *model.BatchDeleteEvolveTaskRequest) *BatchDeleteEvolveTaskInvoker {
+	requestDef := GenReqDefForBatchDeleteEvolveTask()
+	return &BatchDeleteEvolveTaskInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// CreateEvolveTask 创建演化任务
+//
+// 创建演化任务
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *OptVerseClient) CreateEvolveTask(request *model.CreateEvolveTaskRequest) (*model.CreateEvolveTaskResponse, error) {
+	requestDef := GenReqDefForCreateEvolveTask()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.CreateEvolveTaskResponse), nil
+	}
+}
+
+// CreateEvolveTaskInvoker 创建演化任务
+func (c *OptVerseClient) CreateEvolveTaskInvoker(request *model.CreateEvolveTaskRequest) *CreateEvolveTaskInvoker {
+	requestDef := GenReqDefForCreateEvolveTask()
+	return &CreateEvolveTaskInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// DeleteEvolveTask 删除算法演化任务
+//
+// 删除算法演化任务
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *OptVerseClient) DeleteEvolveTask(request *model.DeleteEvolveTaskRequest) (*model.DeleteEvolveTaskResponse, error) {
+	requestDef := GenReqDefForDeleteEvolveTask()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.DeleteEvolveTaskResponse), nil
+	}
+}
+
+// DeleteEvolveTaskInvoker 删除算法演化任务
+func (c *OptVerseClient) DeleteEvolveTaskInvoker(request *model.DeleteEvolveTaskRequest) *DeleteEvolveTaskInvoker {
+	requestDef := GenReqDefForDeleteEvolveTask()
+	return &DeleteEvolveTaskInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// ListDirectoryByResultCommitId 获取某一演化任务某次结果的commit的目录
+//
+// 获取某一演化任务某次结果的commit的目录
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *OptVerseClient) ListDirectoryByResultCommitId(request *model.ListDirectoryByResultCommitIdRequest) (*model.ListDirectoryByResultCommitIdResponse, error) {
+	requestDef := GenReqDefForListDirectoryByResultCommitId()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.ListDirectoryByResultCommitIdResponse), nil
+	}
+}
+
+// ListDirectoryByResultCommitIdInvoker 获取某一演化任务某次结果的commit的目录
+func (c *OptVerseClient) ListDirectoryByResultCommitIdInvoker(request *model.ListDirectoryByResultCommitIdRequest) *ListDirectoryByResultCommitIdInvoker {
+	requestDef := GenReqDefForListDirectoryByResultCommitId()
+	return &ListDirectoryByResultCommitIdInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// ListEvolveTaskMetas 批量查询演化项目列表
+//
+// 批量查询演化项目列表
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *OptVerseClient) ListEvolveTaskMetas(request *model.ListEvolveTaskMetasRequest) (*model.ListEvolveTaskMetasResponse, error) {
+	requestDef := GenReqDefForListEvolveTaskMetas()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.ListEvolveTaskMetasResponse), nil
+	}
+}
+
+// ListEvolveTaskMetasInvoker 批量查询演化项目列表
+func (c *OptVerseClient) ListEvolveTaskMetasInvoker(request *model.ListEvolveTaskMetasRequest) *ListEvolveTaskMetasInvoker {
+	requestDef := GenReqDefForListEvolveTaskMetas()
+	return &ListEvolveTaskMetasInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// ListEvolveTaskStats 查询演化任务状态统计
+//
+// 查询演化任务状态统计
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *OptVerseClient) ListEvolveTaskStats(request *model.ListEvolveTaskStatsRequest) (*model.ListEvolveTaskStatsResponse, error) {
+	requestDef := GenReqDefForListEvolveTaskStats()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.ListEvolveTaskStatsResponse), nil
+	}
+}
+
+// ListEvolveTaskStatsInvoker 查询演化任务状态统计
+func (c *OptVerseClient) ListEvolveTaskStatsInvoker(request *model.ListEvolveTaskStatsRequest) *ListEvolveTaskStatsInvoker {
+	requestDef := GenReqDefForListEvolveTaskStats()
+	return &ListEvolveTaskStatsInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
 // ShowTaskDetails 获取某一演化任务详情
@@ -481,27 +902,6 @@ func (c *OptVerseClient) StopEvolveTaskInvoker(request *model.StopEvolveTaskRequ
 	return &StopEvolveTaskInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
-// UpdateAlgorithm 更新算法设计项目信息
-//
-// 更新算法设计项目信息
-//
-// Please refer to HUAWEI cloud API Explorer for details.
-func (c *OptVerseClient) UpdateAlgorithm(request *model.UpdateAlgorithmRequest) (*model.UpdateAlgorithmResponse, error) {
-	requestDef := GenReqDefForUpdateAlgorithm()
-
-	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
-		return nil, err
-	} else {
-		return resp.(*model.UpdateAlgorithmResponse), nil
-	}
-}
-
-// UpdateAlgorithmInvoker 更新算法设计项目信息
-func (c *OptVerseClient) UpdateAlgorithmInvoker(request *model.UpdateAlgorithmRequest) *UpdateAlgorithmInvoker {
-	requestDef := GenReqDefForUpdateAlgorithm()
-	return &UpdateAlgorithmInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
-}
-
 // UpdateEvolveTask 更新算法演化任务信息
 //
 // 更新算法演化任务信息
@@ -521,301 +921,6 @@ func (c *OptVerseClient) UpdateEvolveTask(request *model.UpdateEvolveTaskRequest
 func (c *OptVerseClient) UpdateEvolveTaskInvoker(request *model.UpdateEvolveTaskRequest) *UpdateEvolveTaskInvoker {
 	requestDef := GenReqDefForUpdateEvolveTask()
 	return &UpdateEvolveTaskInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
-}
-
-// DeleteModelAsset 删除模型资产
-//
-// 删除模型资产。
-//
-// Please refer to HUAWEI cloud API Explorer for details.
-func (c *OptVerseClient) DeleteModelAsset(request *model.DeleteModelAssetRequest) (*model.DeleteModelAssetResponse, error) {
-	requestDef := GenReqDefForDeleteModelAsset()
-
-	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
-		return nil, err
-	} else {
-		return resp.(*model.DeleteModelAssetResponse), nil
-	}
-}
-
-// DeleteModelAssetInvoker 删除模型资产
-func (c *OptVerseClient) DeleteModelAssetInvoker(request *model.DeleteModelAssetRequest) *DeleteModelAssetInvoker {
-	requestDef := GenReqDefForDeleteModelAsset()
-	return &DeleteModelAssetInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
-}
-
-// ListModelAssets 获取模型资产列表
-//
-// 获取模型资产列表。
-//
-// Please refer to HUAWEI cloud API Explorer for details.
-func (c *OptVerseClient) ListModelAssets(request *model.ListModelAssetsRequest) (*model.ListModelAssetsResponse, error) {
-	requestDef := GenReqDefForListModelAssets()
-
-	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
-		return nil, err
-	} else {
-		return resp.(*model.ListModelAssetsResponse), nil
-	}
-}
-
-// ListModelAssetsInvoker 获取模型资产列表
-func (c *OptVerseClient) ListModelAssetsInvoker(request *model.ListModelAssetsRequest) *ListModelAssetsInvoker {
-	requestDef := GenReqDefForListModelAssets()
-	return &ListModelAssetsInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
-}
-
-// ShowModelAssetDetail 查询资产详情
-//
-// 查询资产详情。
-//
-// Please refer to HUAWEI cloud API Explorer for details.
-func (c *OptVerseClient) ShowModelAssetDetail(request *model.ShowModelAssetDetailRequest) (*model.ShowModelAssetDetailResponse, error) {
-	requestDef := GenReqDefForShowModelAssetDetail()
-
-	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
-		return nil, err
-	} else {
-		return resp.(*model.ShowModelAssetDetailResponse), nil
-	}
-}
-
-// ShowModelAssetDetailInvoker 查询资产详情
-func (c *OptVerseClient) ShowModelAssetDetailInvoker(request *model.ShowModelAssetDetailRequest) *ShowModelAssetDetailInvoker {
-	requestDef := GenReqDefForShowModelAssetDetail()
-	return &ShowModelAssetDetailInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
-}
-
-// UpdateModelAsset 编辑模型资产
-//
-// 编辑模型资产描述。
-//
-// Please refer to HUAWEI cloud API Explorer for details.
-func (c *OptVerseClient) UpdateModelAsset(request *model.UpdateModelAssetRequest) (*model.UpdateModelAssetResponse, error) {
-	requestDef := GenReqDefForUpdateModelAsset()
-
-	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
-		return nil, err
-	} else {
-		return resp.(*model.UpdateModelAssetResponse), nil
-	}
-}
-
-// UpdateModelAssetInvoker 编辑模型资产
-func (c *OptVerseClient) UpdateModelAssetInvoker(request *model.UpdateModelAssetRequest) *UpdateModelAssetInvoker {
-	requestDef := GenReqDefForUpdateModelAsset()
-	return &UpdateModelAssetInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
-}
-
-// CancelChat 取消对话
-//
-// 取消对话。
-//
-// Please refer to HUAWEI cloud API Explorer for details.
-func (c *OptVerseClient) CancelChat(request *model.CancelChatRequest) (*model.CancelChatResponse, error) {
-	requestDef := GenReqDefForCancelChat()
-
-	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
-		return nil, err
-	} else {
-		return resp.(*model.CancelChatResponse), nil
-	}
-}
-
-// CancelChatInvoker 取消对话
-func (c *OptVerseClient) CancelChatInvoker(request *model.CancelChatRequest) *CancelChatInvoker {
-	requestDef := GenReqDefForCancelChat()
-	return &CancelChatInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
-}
-
-// CreateArtifacts 产物中心
-//
-// 创建产物中心产物。
-//
-// Please refer to HUAWEI cloud API Explorer for details.
-func (c *OptVerseClient) CreateArtifacts(request *model.CreateArtifactsRequest) (*model.CreateArtifactsResponse, error) {
-	requestDef := GenReqDefForCreateArtifacts()
-
-	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
-		return nil, err
-	} else {
-		return resp.(*model.CreateArtifactsResponse), nil
-	}
-}
-
-// CreateArtifactsInvoker 产物中心
-func (c *OptVerseClient) CreateArtifactsInvoker(request *model.CreateArtifactsRequest) *CreateArtifactsInvoker {
-	requestDef := GenReqDefForCreateArtifacts()
-	return &CreateArtifactsInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
-}
-
-// DeleteChat 删除对话
-//
-// 删除对话。
-//
-// Please refer to HUAWEI cloud API Explorer for details.
-func (c *OptVerseClient) DeleteChat(request *model.DeleteChatRequest) (*model.DeleteChatResponse, error) {
-	requestDef := GenReqDefForDeleteChat()
-
-	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
-		return nil, err
-	} else {
-		return resp.(*model.DeleteChatResponse), nil
-	}
-}
-
-// DeleteChatInvoker 删除对话
-func (c *OptVerseClient) DeleteChatInvoker(request *model.DeleteChatRequest) *DeleteChatInvoker {
-	requestDef := GenReqDefForDeleteChat()
-	return &DeleteChatInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
-}
-
-// DownloadFile 下载文件
-//
-// 下载文件
-//
-// Please refer to HUAWEI cloud API Explorer for details.
-func (c *OptVerseClient) DownloadFile(request *model.DownloadFileRequest) (*model.DownloadFileResponse, error) {
-	requestDef := GenReqDefForDownloadFile()
-
-	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
-		return nil, err
-	} else {
-		return resp.(*model.DownloadFileResponse), nil
-	}
-}
-
-// DownloadFileInvoker 下载文件
-func (c *OptVerseClient) DownloadFileInvoker(request *model.DownloadFileRequest) *DownloadFileInvoker {
-	requestDef := GenReqDefForDownloadFile()
-	return &DownloadFileInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
-}
-
-// ListArtifacts 获取产物中心列表
-//
-// 获取产物中心列表。
-//
-// Please refer to HUAWEI cloud API Explorer for details.
-func (c *OptVerseClient) ListArtifacts(request *model.ListArtifactsRequest) (*model.ListArtifactsResponse, error) {
-	requestDef := GenReqDefForListArtifacts()
-
-	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
-		return nil, err
-	} else {
-		return resp.(*model.ListArtifactsResponse), nil
-	}
-}
-
-// ListArtifactsInvoker 获取产物中心列表
-func (c *OptVerseClient) ListArtifactsInvoker(request *model.ListArtifactsRequest) *ListArtifactsInvoker {
-	requestDef := GenReqDefForListArtifacts()
-	return &ListArtifactsInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
-}
-
-// ListChat 获取对话列表
-//
-// 获取对话列表。
-//
-// Please refer to HUAWEI cloud API Explorer for details.
-func (c *OptVerseClient) ListChat(request *model.ListChatRequest) (*model.ListChatResponse, error) {
-	requestDef := GenReqDefForListChat()
-
-	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
-		return nil, err
-	} else {
-		return resp.(*model.ListChatResponse), nil
-	}
-}
-
-// ListChatInvoker 获取对话列表
-func (c *OptVerseClient) ListChatInvoker(request *model.ListChatRequest) *ListChatInvoker {
-	requestDef := GenReqDefForListChat()
-	return &ListChatInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
-}
-
-// PublishChat 发布助手
-//
-// 发布助手。
-// 发布前会校验当前助手最后一个阶段的文档是否已确认，确认后才可发布。
-//
-// Please refer to HUAWEI cloud API Explorer for details.
-func (c *OptVerseClient) PublishChat(request *model.PublishChatRequest) (*model.PublishChatResponse, error) {
-	requestDef := GenReqDefForPublishChat()
-
-	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
-		return nil, err
-	} else {
-		return resp.(*model.PublishChatResponse), nil
-	}
-}
-
-// PublishChatInvoker 发布助手
-func (c *OptVerseClient) PublishChatInvoker(request *model.PublishChatRequest) *PublishChatInvoker {
-	requestDef := GenReqDefForPublishChat()
-	return &PublishChatInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
-}
-
-// ShowChat 获取对话详情
-//
-// 获取对话详情。
-//
-// Please refer to HUAWEI cloud API Explorer for details.
-func (c *OptVerseClient) ShowChat(request *model.ShowChatRequest) (*model.ShowChatResponse, error) {
-	requestDef := GenReqDefForShowChat()
-
-	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
-		return nil, err
-	} else {
-		return resp.(*model.ShowChatResponse), nil
-	}
-}
-
-// ShowChatInvoker 获取对话详情
-func (c *OptVerseClient) ShowChatInvoker(request *model.ShowChatRequest) *ShowChatInvoker {
-	requestDef := GenReqDefForShowChat()
-	return &ShowChatInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
-}
-
-// UpdateChat 更新对话
-//
-// 更新对话。
-//
-// Please refer to HUAWEI cloud API Explorer for details.
-func (c *OptVerseClient) UpdateChat(request *model.UpdateChatRequest) (*model.UpdateChatResponse, error) {
-	requestDef := GenReqDefForUpdateChat()
-
-	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
-		return nil, err
-	} else {
-		return resp.(*model.UpdateChatResponse), nil
-	}
-}
-
-// UpdateChatInvoker 更新对话
-func (c *OptVerseClient) UpdateChatInvoker(request *model.UpdateChatRequest) *UpdateChatInvoker {
-	requestDef := GenReqDefForUpdateChat()
-	return &UpdateChatInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
-}
-
-// UploadFile 上传文件
-//
-// 上传文件
-//
-// Please refer to HUAWEI cloud API Explorer for details.
-func (c *OptVerseClient) UploadFile(request *model.UploadFileRequest) (*model.UploadFileResponse, error) {
-	requestDef := GenReqDefForUploadFile()
-
-	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
-		return nil, err
-	} else {
-		return resp.(*model.UploadFileResponse), nil
-	}
-}
-
-// UploadFileInvoker 上传文件
-func (c *OptVerseClient) UploadFileInvoker(request *model.UploadFileRequest) *UploadFileInvoker {
-	requestDef := GenReqDefForUploadFile()
-	return &UploadFileInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
 // CreateModelService 创建模型服务
@@ -902,6 +1007,27 @@ func (c *OptVerseClient) ListModelServiceTasksInvoker(request *model.ListModelSe
 	return &ListModelServiceTasksInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
+// ListModelServices 获取模型服务列表
+//
+// 获取模型服务列表。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *OptVerseClient) ListModelServices(request *model.ListModelServicesRequest) (*model.ListModelServicesResponse, error) {
+	requestDef := GenReqDefForListModelServices()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.ListModelServicesResponse), nil
+	}
+}
+
+// ListModelServicesInvoker 获取模型服务列表
+func (c *OptVerseClient) ListModelServicesInvoker(request *model.ListModelServicesRequest) *ListModelServicesInvoker {
+	requestDef := GenReqDefForListModelServices()
+	return &ListModelServicesInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
 // ShowModelServiceDetail 获取模型服务详情
 //
 // 获取模型服务详情。
@@ -921,27 +1047,6 @@ func (c *OptVerseClient) ShowModelServiceDetail(request *model.ShowModelServiceD
 func (c *OptVerseClient) ShowModelServiceDetailInvoker(request *model.ShowModelServiceDetailRequest) *ShowModelServiceDetailInvoker {
 	requestDef := GenReqDefForShowModelServiceDetail()
 	return &ShowModelServiceDetailInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
-}
-
-// ShowModelServiceList 获取模型服务列表
-//
-// 获取模型服务列表。
-//
-// Please refer to HUAWEI cloud API Explorer for details.
-func (c *OptVerseClient) ShowModelServiceList(request *model.ShowModelServiceListRequest) (*model.ShowModelServiceListResponse, error) {
-	requestDef := GenReqDefForShowModelServiceList()
-
-	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
-		return nil, err
-	} else {
-		return resp.(*model.ShowModelServiceListResponse), nil
-	}
-}
-
-// ShowModelServiceListInvoker 获取模型服务列表
-func (c *OptVerseClient) ShowModelServiceListInvoker(request *model.ShowModelServiceListRequest) *ShowModelServiceListInvoker {
-	requestDef := GenReqDefForShowModelServiceList()
-	return &ShowModelServiceListInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
 // ShowModelServiceTask 获取模型服务任务详情
@@ -1068,109 +1173,4 @@ func (c *OptVerseClient) PublishModel(request *model.PublishModelRequest) (*mode
 func (c *OptVerseClient) PublishModelInvoker(request *model.PublishModelRequest) *PublishModelInvoker {
 	requestDef := GenReqDefForPublishModel()
 	return &PublishModelInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
-}
-
-// AuthorizePermission 授权
-//
-// 授予LLM4AD操作用户桶的权限
-//
-// Please refer to HUAWEI cloud API Explorer for details.
-func (c *OptVerseClient) AuthorizePermission(request *model.AuthorizePermissionRequest) (*model.AuthorizePermissionResponse, error) {
-	requestDef := GenReqDefForAuthorizePermission()
-
-	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
-		return nil, err
-	} else {
-		return resp.(*model.AuthorizePermissionResponse), nil
-	}
-}
-
-// AuthorizePermissionInvoker 授权
-func (c *OptVerseClient) AuthorizePermissionInvoker(request *model.AuthorizePermissionRequest) *AuthorizePermissionInvoker {
-	requestDef := GenReqDefForAuthorizePermission()
-	return &AuthorizePermissionInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
-}
-
-// ListBuckets 获取Bucket清单
-//
-// 获取Bucket清单
-//
-// Please refer to HUAWEI cloud API Explorer for details.
-func (c *OptVerseClient) ListBuckets(request *model.ListBucketsRequest) (*model.ListBucketsResponse, error) {
-	requestDef := GenReqDefForListBuckets()
-
-	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
-		return nil, err
-	} else {
-		return resp.(*model.ListBucketsResponse), nil
-	}
-}
-
-// ListBucketsInvoker 获取Bucket清单
-func (c *OptVerseClient) ListBucketsInvoker(request *model.ListBucketsRequest) *ListBucketsInvoker {
-	requestDef := GenReqDefForListBuckets()
-	return &ListBucketsInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
-}
-
-// ListObject 获取Object清单
-//
-// 获取Object清单
-//
-// Please refer to HUAWEI cloud API Explorer for details.
-func (c *OptVerseClient) ListObject(request *model.ListObjectRequest) (*model.ListObjectResponse, error) {
-	requestDef := GenReqDefForListObject()
-
-	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
-		return nil, err
-	} else {
-		return resp.(*model.ListObjectResponse), nil
-	}
-}
-
-// ListObjectInvoker 获取Object清单
-func (c *OptVerseClient) ListObjectInvoker(request *model.ListObjectRequest) *ListObjectInvoker {
-	requestDef := GenReqDefForListObject()
-	return &ListObjectInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
-}
-
-// ListPermission 检查桶的权限
-//
-// 检查桶的权限
-//
-// Please refer to HUAWEI cloud API Explorer for details.
-func (c *OptVerseClient) ListPermission(request *model.ListPermissionRequest) (*model.ListPermissionResponse, error) {
-	requestDef := GenReqDefForListPermission()
-
-	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
-		return nil, err
-	} else {
-		return resp.(*model.ListPermissionResponse), nil
-	}
-}
-
-// ListPermissionInvoker 检查桶的权限
-func (c *OptVerseClient) ListPermissionInvoker(request *model.ListPermissionRequest) *ListPermissionInvoker {
-	requestDef := GenReqDefForListPermission()
-	return &ListPermissionInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
-}
-
-// RevokePermission 取消授权
-//
-// 取消LLM4AD对用户桶的权限
-//
-// Please refer to HUAWEI cloud API Explorer for details.
-func (c *OptVerseClient) RevokePermission(request *model.RevokePermissionRequest) (*model.RevokePermissionResponse, error) {
-	requestDef := GenReqDefForRevokePermission()
-
-	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
-		return nil, err
-	} else {
-		return resp.(*model.RevokePermissionResponse), nil
-	}
-}
-
-// RevokePermissionInvoker 取消授权
-func (c *OptVerseClient) RevokePermissionInvoker(request *model.RevokePermissionRequest) *RevokePermissionInvoker {
-	requestDef := GenReqDefForRevokePermission()
-	return &RevokePermissionInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }

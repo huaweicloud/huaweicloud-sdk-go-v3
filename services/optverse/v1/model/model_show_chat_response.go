@@ -29,6 +29,8 @@ type ShowChatResponse struct {
 
 	AgentType *AgentType `json:"agent_type,omitempty"`
 
+	DomainType *DomainType `json:"domain_type,omitempty"`
+
 	// **参数解释**： 对话路由ID。 **约束限制**： 不涉及 **取值范围**： 不涉及 **默认取值**： 不涉及
 	RouteId *string `json:"route_id,omitempty"`
 

@@ -48,6 +48,11 @@ type PoolResource struct {
 	VolumeGroupConfigs *[]VolumeGroupConfig `json:"volumeGroupConfigs,omitempty"`
 
 	Os *Os `json:"os,omitempty"`
+
+	AutoRecovery *IdleAutoRecovery `json:"autoRecovery,omitempty"`
+
+	// **参数解释**：资源规格对应芯片的版本（如 a5-e），取自 ResourceFlavor 的 XPU.Variant。 **约束限制**：仅用于接口返回展示，不落 CR；创建/更新节点池请求中传入会被忽略。 **取值范围**：不涉及。 **默认取值**：不涉及。
+	Variant *string `json:"variant,omitempty"`
 }
 
 func (o PoolResource) String() string {

@@ -8,7 +8,7 @@ import (
 
 type IpValue struct {
 
-	// IP地址信息。
+	// **参数解释：** IP地址信息。 **取值范围：** 不涉及。
 	Ip *string `json:"ip,omitempty"`
 }
 

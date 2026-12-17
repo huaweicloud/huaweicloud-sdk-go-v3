@@ -1,7 +1,6 @@
 package model
 
 import (
-	"github.com/huaweicloud/huaweicloud-sdk-go-v3/core/sdktime"
 	"github.com/huaweicloud/huaweicloud-sdk-go-v3/core/utils"
 
 	"strings"
@@ -23,13 +22,22 @@ type InferDeploymentVersionItemResp struct {
 	Description *string `json:"description,omitempty"`
 
 	// **参数解释：** 创建时间 **取值范围：** 不涉及。
-	CreateAt *sdktime.SdkTime `json:"create_at,omitempty"`
+	CreateAt *int64 `json:"create_at,omitempty"`
 
 	// **参数解释：** 更新时间 **取值范围：** 不涉及。
-	UpdateAt *sdktime.SdkTime `json:"update_at,omitempty"`
+	UpdateAt *int64 `json:"update_at,omitempty"`
 
 	// **参数解释：** 部署类型。 **取值范围：** - SINGLE：单机单卡。 - MULTI：多机多卡。
 	DeployType *string `json:"deploy_type,omitempty"`
+
+	// **参数解释：** 此部署版本号下部署的状态。 **取值范围：** 不涉及。
+	Status *string `json:"status,omitempty"`
+
+	// **参数解释：** 资源等待策略开关，true为排队等待，false为立即结束。 **取值范围：** 不涉及。
+	AsyncScheduling *bool `json:"async_scheduling,omitempty"`
+
+	// **参数解释：** 排队序号，有值的时候表示在队列中的排队序号。-1表示排队数量超过20 **取值范围：** 不涉及。
+	SchedulerOrder *string `json:"scheduler_order,omitempty"`
 }
 
 func (o InferDeploymentVersionItemResp) String() string {

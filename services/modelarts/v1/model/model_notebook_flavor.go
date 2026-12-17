@@ -11,7 +11,7 @@ import (
 
 type NotebookFlavor struct {
 
-	// **参数解释**：架构类型。 **取值范围**：枚举类型，取值如下： - x86_64 - aarch64
+	// **参数解释**：架构类型。 **取值范围**：枚举类型，取值如下： - X86_64 - AARCH64
 	Arch *NotebookFlavorArch `json:"arch,omitempty"`
 
 	Ascend *AscendInfo `json:"ascend,omitempty"`
@@ -24,7 +24,7 @@ type NotebookFlavor struct {
 	// **参数解释**：规格描述信息。 **取值范围**：不涉及。
 	Description *string `json:"description,omitempty"`
 
-	// **参数解释**：实例类别。 **取值范围**：枚举类型，取值如下： - DEFAULT：CodeLab免费规格实例，每个用户最多只能创建一个。 - NOTEBOOK：计费规格实例。
+	// **参数解释**：实例类别。 **取值范围**：枚举类型，取值如下： - NOTEBOOK：计费规格实例。
 	Feature *NotebookFlavorFeature `json:"feature,omitempty"`
 
 	// **参数解释**：是否为免费规格。 **取值范围**：布尔类型： - true：免费规格。 - false：不是免费规格。
@@ -74,17 +74,17 @@ type NotebookFlavorArch struct {
 }
 
 type NotebookFlavorArchEnum struct {
-	X86_64  NotebookFlavorArch
 	AARCH64 NotebookFlavorArch
+	X86_64  NotebookFlavorArch
 }
 
 func GetNotebookFlavorArchEnum() NotebookFlavorArchEnum {
 	return NotebookFlavorArchEnum{
-		X86_64: NotebookFlavorArch{
-			value: "x86_64",
-		},
 		AARCH64: NotebookFlavorArch{
-			value: "aarch64",
+			value: "AARCH64",
+		},
+		X86_64: NotebookFlavorArch{
+			value: "X86_64",
 		},
 	}
 }

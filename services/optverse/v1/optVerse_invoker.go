@@ -5,22 +5,6 @@ import (
 	"github.com/huaweicloud/huaweicloud-sdk-go-v3/services/optverse/v1/model"
 )
 
-type BatchDeleteEvolveTaskInvoker struct {
-	*invoker.BaseInvoker
-}
-
-func (i *BatchDeleteEvolveTaskInvoker) GetBaseInvoker() *invoker.BaseInvoker {
-	return i.BaseInvoker
-}
-
-func (i *BatchDeleteEvolveTaskInvoker) Invoke() (*model.BatchDeleteEvolveTaskResponse, error) {
-	if result, err := i.BaseInvoker.Invoke(); err != nil {
-		return nil, err
-	} else {
-		return result.(*model.BatchDeleteEvolveTaskResponse), nil
-	}
-}
-
 type CreateAlgorithmInvoker struct {
 	*invoker.BaseInvoker
 }
@@ -34,22 +18,6 @@ func (i *CreateAlgorithmInvoker) Invoke() (*model.CreateAlgorithmResponse, error
 		return nil, err
 	} else {
 		return result.(*model.CreateAlgorithmResponse), nil
-	}
-}
-
-type CreateEvolveTaskInvoker struct {
-	*invoker.BaseInvoker
-}
-
-func (i *CreateEvolveTaskInvoker) GetBaseInvoker() *invoker.BaseInvoker {
-	return i.BaseInvoker
-}
-
-func (i *CreateEvolveTaskInvoker) Invoke() (*model.CreateEvolveTaskResponse, error) {
-	if result, err := i.BaseInvoker.Invoke(); err != nil {
-		return nil, err
-	} else {
-		return result.(*model.CreateEvolveTaskResponse), nil
 	}
 }
 
@@ -82,22 +50,6 @@ func (i *DeleteAlgorithmFileInvoker) Invoke() (*model.DeleteAlgorithmFileRespons
 		return nil, err
 	} else {
 		return result.(*model.DeleteAlgorithmFileResponse), nil
-	}
-}
-
-type DeleteEvolveTaskInvoker struct {
-	*invoker.BaseInvoker
-}
-
-func (i *DeleteEvolveTaskInvoker) GetBaseInvoker() *invoker.BaseInvoker {
-	return i.BaseInvoker
-}
-
-func (i *DeleteEvolveTaskInvoker) Invoke() (*model.DeleteEvolveTaskResponse, error) {
-	if result, err := i.BaseInvoker.Invoke(); err != nil {
-		return nil, err
-	} else {
-		return result.(*model.DeleteEvolveTaskResponse), nil
 	}
 }
 
@@ -149,54 +101,6 @@ func (i *ListDirectoryByAlgorithmIdInvoker) Invoke() (*model.ListDirectoryByAlgo
 	}
 }
 
-type ListDirectoryByResultCommitIdInvoker struct {
-	*invoker.BaseInvoker
-}
-
-func (i *ListDirectoryByResultCommitIdInvoker) GetBaseInvoker() *invoker.BaseInvoker {
-	return i.BaseInvoker
-}
-
-func (i *ListDirectoryByResultCommitIdInvoker) Invoke() (*model.ListDirectoryByResultCommitIdResponse, error) {
-	if result, err := i.BaseInvoker.Invoke(); err != nil {
-		return nil, err
-	} else {
-		return result.(*model.ListDirectoryByResultCommitIdResponse), nil
-	}
-}
-
-type ListEvolveTaskMetasInvoker struct {
-	*invoker.BaseInvoker
-}
-
-func (i *ListEvolveTaskMetasInvoker) GetBaseInvoker() *invoker.BaseInvoker {
-	return i.BaseInvoker
-}
-
-func (i *ListEvolveTaskMetasInvoker) Invoke() (*model.ListEvolveTaskMetasResponse, error) {
-	if result, err := i.BaseInvoker.Invoke(); err != nil {
-		return nil, err
-	} else {
-		return result.(*model.ListEvolveTaskMetasResponse), nil
-	}
-}
-
-type ListEvolveTaskStatsInvoker struct {
-	*invoker.BaseInvoker
-}
-
-func (i *ListEvolveTaskStatsInvoker) GetBaseInvoker() *invoker.BaseInvoker {
-	return i.BaseInvoker
-}
-
-func (i *ListEvolveTaskStatsInvoker) Invoke() (*model.ListEvolveTaskStatsResponse, error) {
-	if result, err := i.BaseInvoker.Invoke(); err != nil {
-		return nil, err
-	} else {
-		return result.(*model.ListEvolveTaskStatsResponse), nil
-	}
-}
-
 type SaveAlgorithmFileInvoker struct {
 	*invoker.BaseInvoker
 }
@@ -242,6 +146,422 @@ func (i *ShowAlgorithmFileInvoker) Invoke() (*model.ShowAlgorithmFileResponse, e
 		return nil, err
 	} else {
 		return result.(*model.ShowAlgorithmFileResponse), nil
+	}
+}
+
+type UpdateAlgorithmInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *UpdateAlgorithmInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *UpdateAlgorithmInvoker) Invoke() (*model.UpdateAlgorithmResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.UpdateAlgorithmResponse), nil
+	}
+}
+
+type DeleteModelAssetInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *DeleteModelAssetInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *DeleteModelAssetInvoker) Invoke() (*model.DeleteModelAssetResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.DeleteModelAssetResponse), nil
+	}
+}
+
+type ListModelAssetsInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *ListModelAssetsInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *ListModelAssetsInvoker) Invoke() (*model.ListModelAssetsResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.ListModelAssetsResponse), nil
+	}
+}
+
+type ShowModelAssetInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *ShowModelAssetInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *ShowModelAssetInvoker) Invoke() (*model.ShowModelAssetResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.ShowModelAssetResponse), nil
+	}
+}
+
+type UpdateModelAssetInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *UpdateModelAssetInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *UpdateModelAssetInvoker) Invoke() (*model.UpdateModelAssetResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.UpdateModelAssetResponse), nil
+	}
+}
+
+type AuthorizePermissionInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *AuthorizePermissionInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *AuthorizePermissionInvoker) Invoke() (*model.AuthorizePermissionResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.AuthorizePermissionResponse), nil
+	}
+}
+
+type ListBucketsInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *ListBucketsInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *ListBucketsInvoker) Invoke() (*model.ListBucketsResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.ListBucketsResponse), nil
+	}
+}
+
+type ListObjectInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *ListObjectInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *ListObjectInvoker) Invoke() (*model.ListObjectResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.ListObjectResponse), nil
+	}
+}
+
+type ListPermissionInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *ListPermissionInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *ListPermissionInvoker) Invoke() (*model.ListPermissionResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.ListPermissionResponse), nil
+	}
+}
+
+type RevokePermissionInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *RevokePermissionInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *RevokePermissionInvoker) Invoke() (*model.RevokePermissionResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.RevokePermissionResponse), nil
+	}
+}
+
+type CancelChatInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *CancelChatInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *CancelChatInvoker) Invoke() (*model.CancelChatResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.CancelChatResponse), nil
+	}
+}
+
+type CreateArtifactsInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *CreateArtifactsInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *CreateArtifactsInvoker) Invoke() (*model.CreateArtifactsResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.CreateArtifactsResponse), nil
+	}
+}
+
+type DeleteChatInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *DeleteChatInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *DeleteChatInvoker) Invoke() (*model.DeleteChatResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.DeleteChatResponse), nil
+	}
+}
+
+type DownloadFileInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *DownloadFileInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *DownloadFileInvoker) Invoke() (*model.DownloadFileResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.DownloadFileResponse), nil
+	}
+}
+
+type ListArtifactsInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *ListArtifactsInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *ListArtifactsInvoker) Invoke() (*model.ListArtifactsResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.ListArtifactsResponse), nil
+	}
+}
+
+type ListChatInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *ListChatInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *ListChatInvoker) Invoke() (*model.ListChatResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.ListChatResponse), nil
+	}
+}
+
+type PublishChatModelInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *PublishChatModelInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *PublishChatModelInvoker) Invoke() (*model.PublishChatModelResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.PublishChatModelResponse), nil
+	}
+}
+
+type ShowChatInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *ShowChatInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *ShowChatInvoker) Invoke() (*model.ShowChatResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.ShowChatResponse), nil
+	}
+}
+
+type UpdateChatInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *UpdateChatInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *UpdateChatInvoker) Invoke() (*model.UpdateChatResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.UpdateChatResponse), nil
+	}
+}
+
+type UploadFileInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *UploadFileInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *UploadFileInvoker) Invoke() (*model.UploadFileResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.UploadFileResponse), nil
+	}
+}
+
+type BatchDeleteEvolveTaskInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *BatchDeleteEvolveTaskInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *BatchDeleteEvolveTaskInvoker) Invoke() (*model.BatchDeleteEvolveTaskResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.BatchDeleteEvolveTaskResponse), nil
+	}
+}
+
+type CreateEvolveTaskInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *CreateEvolveTaskInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *CreateEvolveTaskInvoker) Invoke() (*model.CreateEvolveTaskResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.CreateEvolveTaskResponse), nil
+	}
+}
+
+type DeleteEvolveTaskInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *DeleteEvolveTaskInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *DeleteEvolveTaskInvoker) Invoke() (*model.DeleteEvolveTaskResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.DeleteEvolveTaskResponse), nil
+	}
+}
+
+type ListDirectoryByResultCommitIdInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *ListDirectoryByResultCommitIdInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *ListDirectoryByResultCommitIdInvoker) Invoke() (*model.ListDirectoryByResultCommitIdResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.ListDirectoryByResultCommitIdResponse), nil
+	}
+}
+
+type ListEvolveTaskMetasInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *ListEvolveTaskMetasInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *ListEvolveTaskMetasInvoker) Invoke() (*model.ListEvolveTaskMetasResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.ListEvolveTaskMetasResponse), nil
+	}
+}
+
+type ListEvolveTaskStatsInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *ListEvolveTaskStatsInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *ListEvolveTaskStatsInvoker) Invoke() (*model.ListEvolveTaskStatsResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.ListEvolveTaskStatsResponse), nil
 	}
 }
 
@@ -357,22 +677,6 @@ func (i *StopEvolveTaskInvoker) Invoke() (*model.StopEvolveTaskResponse, error) 
 	}
 }
 
-type UpdateAlgorithmInvoker struct {
-	*invoker.BaseInvoker
-}
-
-func (i *UpdateAlgorithmInvoker) GetBaseInvoker() *invoker.BaseInvoker {
-	return i.BaseInvoker
-}
-
-func (i *UpdateAlgorithmInvoker) Invoke() (*model.UpdateAlgorithmResponse, error) {
-	if result, err := i.BaseInvoker.Invoke(); err != nil {
-		return nil, err
-	} else {
-		return result.(*model.UpdateAlgorithmResponse), nil
-	}
-}
-
 type UpdateEvolveTaskInvoker struct {
 	*invoker.BaseInvoker
 }
@@ -386,230 +690,6 @@ func (i *UpdateEvolveTaskInvoker) Invoke() (*model.UpdateEvolveTaskResponse, err
 		return nil, err
 	} else {
 		return result.(*model.UpdateEvolveTaskResponse), nil
-	}
-}
-
-type DeleteModelAssetInvoker struct {
-	*invoker.BaseInvoker
-}
-
-func (i *DeleteModelAssetInvoker) GetBaseInvoker() *invoker.BaseInvoker {
-	return i.BaseInvoker
-}
-
-func (i *DeleteModelAssetInvoker) Invoke() (*model.DeleteModelAssetResponse, error) {
-	if result, err := i.BaseInvoker.Invoke(); err != nil {
-		return nil, err
-	} else {
-		return result.(*model.DeleteModelAssetResponse), nil
-	}
-}
-
-type ListModelAssetsInvoker struct {
-	*invoker.BaseInvoker
-}
-
-func (i *ListModelAssetsInvoker) GetBaseInvoker() *invoker.BaseInvoker {
-	return i.BaseInvoker
-}
-
-func (i *ListModelAssetsInvoker) Invoke() (*model.ListModelAssetsResponse, error) {
-	if result, err := i.BaseInvoker.Invoke(); err != nil {
-		return nil, err
-	} else {
-		return result.(*model.ListModelAssetsResponse), nil
-	}
-}
-
-type ShowModelAssetDetailInvoker struct {
-	*invoker.BaseInvoker
-}
-
-func (i *ShowModelAssetDetailInvoker) GetBaseInvoker() *invoker.BaseInvoker {
-	return i.BaseInvoker
-}
-
-func (i *ShowModelAssetDetailInvoker) Invoke() (*model.ShowModelAssetDetailResponse, error) {
-	if result, err := i.BaseInvoker.Invoke(); err != nil {
-		return nil, err
-	} else {
-		return result.(*model.ShowModelAssetDetailResponse), nil
-	}
-}
-
-type UpdateModelAssetInvoker struct {
-	*invoker.BaseInvoker
-}
-
-func (i *UpdateModelAssetInvoker) GetBaseInvoker() *invoker.BaseInvoker {
-	return i.BaseInvoker
-}
-
-func (i *UpdateModelAssetInvoker) Invoke() (*model.UpdateModelAssetResponse, error) {
-	if result, err := i.BaseInvoker.Invoke(); err != nil {
-		return nil, err
-	} else {
-		return result.(*model.UpdateModelAssetResponse), nil
-	}
-}
-
-type CancelChatInvoker struct {
-	*invoker.BaseInvoker
-}
-
-func (i *CancelChatInvoker) GetBaseInvoker() *invoker.BaseInvoker {
-	return i.BaseInvoker
-}
-
-func (i *CancelChatInvoker) Invoke() (*model.CancelChatResponse, error) {
-	if result, err := i.BaseInvoker.Invoke(); err != nil {
-		return nil, err
-	} else {
-		return result.(*model.CancelChatResponse), nil
-	}
-}
-
-type CreateArtifactsInvoker struct {
-	*invoker.BaseInvoker
-}
-
-func (i *CreateArtifactsInvoker) GetBaseInvoker() *invoker.BaseInvoker {
-	return i.BaseInvoker
-}
-
-func (i *CreateArtifactsInvoker) Invoke() (*model.CreateArtifactsResponse, error) {
-	if result, err := i.BaseInvoker.Invoke(); err != nil {
-		return nil, err
-	} else {
-		return result.(*model.CreateArtifactsResponse), nil
-	}
-}
-
-type DeleteChatInvoker struct {
-	*invoker.BaseInvoker
-}
-
-func (i *DeleteChatInvoker) GetBaseInvoker() *invoker.BaseInvoker {
-	return i.BaseInvoker
-}
-
-func (i *DeleteChatInvoker) Invoke() (*model.DeleteChatResponse, error) {
-	if result, err := i.BaseInvoker.Invoke(); err != nil {
-		return nil, err
-	} else {
-		return result.(*model.DeleteChatResponse), nil
-	}
-}
-
-type DownloadFileInvoker struct {
-	*invoker.BaseInvoker
-}
-
-func (i *DownloadFileInvoker) GetBaseInvoker() *invoker.BaseInvoker {
-	return i.BaseInvoker
-}
-
-func (i *DownloadFileInvoker) Invoke() (*model.DownloadFileResponse, error) {
-	if result, err := i.BaseInvoker.Invoke(); err != nil {
-		return nil, err
-	} else {
-		return result.(*model.DownloadFileResponse), nil
-	}
-}
-
-type ListArtifactsInvoker struct {
-	*invoker.BaseInvoker
-}
-
-func (i *ListArtifactsInvoker) GetBaseInvoker() *invoker.BaseInvoker {
-	return i.BaseInvoker
-}
-
-func (i *ListArtifactsInvoker) Invoke() (*model.ListArtifactsResponse, error) {
-	if result, err := i.BaseInvoker.Invoke(); err != nil {
-		return nil, err
-	} else {
-		return result.(*model.ListArtifactsResponse), nil
-	}
-}
-
-type ListChatInvoker struct {
-	*invoker.BaseInvoker
-}
-
-func (i *ListChatInvoker) GetBaseInvoker() *invoker.BaseInvoker {
-	return i.BaseInvoker
-}
-
-func (i *ListChatInvoker) Invoke() (*model.ListChatResponse, error) {
-	if result, err := i.BaseInvoker.Invoke(); err != nil {
-		return nil, err
-	} else {
-		return result.(*model.ListChatResponse), nil
-	}
-}
-
-type PublishChatInvoker struct {
-	*invoker.BaseInvoker
-}
-
-func (i *PublishChatInvoker) GetBaseInvoker() *invoker.BaseInvoker {
-	return i.BaseInvoker
-}
-
-func (i *PublishChatInvoker) Invoke() (*model.PublishChatResponse, error) {
-	if result, err := i.BaseInvoker.Invoke(); err != nil {
-		return nil, err
-	} else {
-		return result.(*model.PublishChatResponse), nil
-	}
-}
-
-type ShowChatInvoker struct {
-	*invoker.BaseInvoker
-}
-
-func (i *ShowChatInvoker) GetBaseInvoker() *invoker.BaseInvoker {
-	return i.BaseInvoker
-}
-
-func (i *ShowChatInvoker) Invoke() (*model.ShowChatResponse, error) {
-	if result, err := i.BaseInvoker.Invoke(); err != nil {
-		return nil, err
-	} else {
-		return result.(*model.ShowChatResponse), nil
-	}
-}
-
-type UpdateChatInvoker struct {
-	*invoker.BaseInvoker
-}
-
-func (i *UpdateChatInvoker) GetBaseInvoker() *invoker.BaseInvoker {
-	return i.BaseInvoker
-}
-
-func (i *UpdateChatInvoker) Invoke() (*model.UpdateChatResponse, error) {
-	if result, err := i.BaseInvoker.Invoke(); err != nil {
-		return nil, err
-	} else {
-		return result.(*model.UpdateChatResponse), nil
-	}
-}
-
-type UploadFileInvoker struct {
-	*invoker.BaseInvoker
-}
-
-func (i *UploadFileInvoker) GetBaseInvoker() *invoker.BaseInvoker {
-	return i.BaseInvoker
-}
-
-func (i *UploadFileInvoker) Invoke() (*model.UploadFileResponse, error) {
-	if result, err := i.BaseInvoker.Invoke(); err != nil {
-		return nil, err
-	} else {
-		return result.(*model.UploadFileResponse), nil
 	}
 }
 
@@ -677,6 +757,22 @@ func (i *ListModelServiceTasksInvoker) Invoke() (*model.ListModelServiceTasksRes
 	}
 }
 
+type ListModelServicesInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *ListModelServicesInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *ListModelServicesInvoker) Invoke() (*model.ListModelServicesResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.ListModelServicesResponse), nil
+	}
+}
+
 type ShowModelServiceDetailInvoker struct {
 	*invoker.BaseInvoker
 }
@@ -690,22 +786,6 @@ func (i *ShowModelServiceDetailInvoker) Invoke() (*model.ShowModelServiceDetailR
 		return nil, err
 	} else {
 		return result.(*model.ShowModelServiceDetailResponse), nil
-	}
-}
-
-type ShowModelServiceListInvoker struct {
-	*invoker.BaseInvoker
-}
-
-func (i *ShowModelServiceListInvoker) GetBaseInvoker() *invoker.BaseInvoker {
-	return i.BaseInvoker
-}
-
-func (i *ShowModelServiceListInvoker) Invoke() (*model.ShowModelServiceListResponse, error) {
-	if result, err := i.BaseInvoker.Invoke(); err != nil {
-		return nil, err
-	} else {
-		return result.(*model.ShowModelServiceListResponse), nil
 	}
 }
 
@@ -802,85 +882,5 @@ func (i *PublishModelInvoker) Invoke() (*model.PublishModelResponse, error) {
 		return nil, err
 	} else {
 		return result.(*model.PublishModelResponse), nil
-	}
-}
-
-type AuthorizePermissionInvoker struct {
-	*invoker.BaseInvoker
-}
-
-func (i *AuthorizePermissionInvoker) GetBaseInvoker() *invoker.BaseInvoker {
-	return i.BaseInvoker
-}
-
-func (i *AuthorizePermissionInvoker) Invoke() (*model.AuthorizePermissionResponse, error) {
-	if result, err := i.BaseInvoker.Invoke(); err != nil {
-		return nil, err
-	} else {
-		return result.(*model.AuthorizePermissionResponse), nil
-	}
-}
-
-type ListBucketsInvoker struct {
-	*invoker.BaseInvoker
-}
-
-func (i *ListBucketsInvoker) GetBaseInvoker() *invoker.BaseInvoker {
-	return i.BaseInvoker
-}
-
-func (i *ListBucketsInvoker) Invoke() (*model.ListBucketsResponse, error) {
-	if result, err := i.BaseInvoker.Invoke(); err != nil {
-		return nil, err
-	} else {
-		return result.(*model.ListBucketsResponse), nil
-	}
-}
-
-type ListObjectInvoker struct {
-	*invoker.BaseInvoker
-}
-
-func (i *ListObjectInvoker) GetBaseInvoker() *invoker.BaseInvoker {
-	return i.BaseInvoker
-}
-
-func (i *ListObjectInvoker) Invoke() (*model.ListObjectResponse, error) {
-	if result, err := i.BaseInvoker.Invoke(); err != nil {
-		return nil, err
-	} else {
-		return result.(*model.ListObjectResponse), nil
-	}
-}
-
-type ListPermissionInvoker struct {
-	*invoker.BaseInvoker
-}
-
-func (i *ListPermissionInvoker) GetBaseInvoker() *invoker.BaseInvoker {
-	return i.BaseInvoker
-}
-
-func (i *ListPermissionInvoker) Invoke() (*model.ListPermissionResponse, error) {
-	if result, err := i.BaseInvoker.Invoke(); err != nil {
-		return nil, err
-	} else {
-		return result.(*model.ListPermissionResponse), nil
-	}
-}
-
-type RevokePermissionInvoker struct {
-	*invoker.BaseInvoker
-}
-
-func (i *RevokePermissionInvoker) GetBaseInvoker() *invoker.BaseInvoker {
-	return i.BaseInvoker
-}
-
-func (i *RevokePermissionInvoker) Invoke() (*model.RevokePermissionResponse, error) {
-	if result, err := i.BaseInvoker.Invoke(); err != nil {
-		return nil, err
-	} else {
-		return result.(*model.RevokePermissionResponse), nil
 	}
 }

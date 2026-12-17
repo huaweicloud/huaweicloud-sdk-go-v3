@@ -9,7 +9,7 @@ import (
 // ShowDomainQuotaResponse Response Object
 type ShowDomainQuotaResponse struct {
 
-	// 配额项数据。
+	// **参数解释：** 配额项数据。 该字段为数组，每个元素包含资源类型、配额上限及已使用数量。
 	Quotas         *[]DomainQuotaResponseQuotas `json:"quotas,omitempty"`
 	HttpStatusCode int                          `json:"-"`
 }

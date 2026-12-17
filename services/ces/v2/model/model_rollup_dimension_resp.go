@@ -6,7 +6,7 @@ import (
 	"strings"
 )
 
-// RollupDimensionResp **参数解释** 聚合维度 **取值范围** 长度为[1,32]个字符
+// RollupDimensionResp **参数解释**： 聚合维度。 **取值范围**： 长度为1到32个字符。
 type RollupDimensionResp struct {
 }
 

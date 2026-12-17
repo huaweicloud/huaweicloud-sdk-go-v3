@@ -9,7 +9,7 @@ import (
 // BatchListMetricDataResponse Response Object
 type BatchListMetricDataResponse struct {
 
-	// **参数解释** 监控指标响应体
+	// **参数解释**： 监控指标响应体。
 	Metrics        *[]BatchMetricData `json:"metrics,omitempty"`
 	HttpStatusCode int                `json:"-"`
 }

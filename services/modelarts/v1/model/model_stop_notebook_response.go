@@ -18,7 +18,7 @@ type StopNotebookResponse struct {
 	// **参数解释**：实例描述。 **取值范围**：不涉及。
 	Description *string `json:"description,omitempty"`
 
-	// **参数解释**：本地IDE（如PyCharm、VS Code）或SSH客户端，通过SSH远程接入Notebook实例时需要的相关配置。
+	// **参数解释**：创建Jupyter或者Code-Server，本地IDE（如VS Code）或通过SSH远程接入Notebook实例时需要的相关配置
 	Endpoints *[]EndpointsRes `json:"endpoints,omitempty"`
 
 	// **参数解释**：实例失败原因。 **取值范围**：不涉及。
@@ -55,7 +55,7 @@ type StopNotebookResponse struct {
 	// **参数解释**：工作空间ID。未创建工作空间时默认值为“0”，存在创建并使用的工作空间，以实际取值为准。 **取值范围**：不涉及。
 	WorkspaceId *string `json:"workspace_id,omitempty"`
 
-	// **参数解释**：实例类别。 **取值范围**：枚举类型，取值如下： - DEFAULT：CodeLab免费规格实例，每个用户最多只能创建一个。 - NOTEBOOK：计费规格实例。
+	// **参数解释**：实例类别。 **取值范围**：枚举类型，取值如下： - NOTEBOOK：计费规格实例。
 	Feature *string `json:"feature,omitempty"`
 
 	// **参数解释**：计费资源类型。枚举类型，取值如下： - STORAGE：存储资源计费。 - COMPUTE：计算资源计费。 - ALL：所有计费类型。
@@ -85,8 +85,10 @@ type StopNotebookResponse struct {
 	JupyterVersion *string `json:"jupyter_version,omitempty"`
 
 	// **参数解释**：实例标签。
-	Tags           *[]TmsTagResponse `json:"tags,omitempty"`
-	HttpStatusCode int               `json:"-"`
+	Tags *[]TmsTagResponse `json:"tags,omitempty"`
+
+	PodSpec        *PodSpecResp `json:"pod_spec,omitempty"`
+	HttpStatusCode int          `json:"-"`
 }
 
 func (o StopNotebookResponse) String() string {

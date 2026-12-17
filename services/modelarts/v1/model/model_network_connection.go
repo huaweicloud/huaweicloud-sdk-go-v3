@@ -11,6 +11,9 @@ type NetworkConnection struct {
 
 	// **参数解释**：Peer方式打通网络列表。
 	PeerConnectionList *[]PeerConnectionItem `json:"peerConnectionList,omitempty"`
+
+	// **参数解释**：挂载网卡方式打通sfsturbo列表。
+	SfsTurboConnectionList *[]SfsTurboConnectionItem `json:"sfsTurboConnectionList,omitempty"`
 }
 
 func (o NetworkConnection) String() string {

@@ -20,13 +20,13 @@ type CreateSupabaseApplicationRequestBody struct {
 	// Supabase版本号，格式 x.y.z。
 	Version string `json:"version"`
 
-	// 部署模式。当前仅支持Single。
+	// 部署模式。Single为单机，Ha为主备（两个节点）。
 	Mode CreateSupabaseApplicationRequestBodyMode `json:"mode"`
 
-	// 规格码，格式 rds.supabase.{...}。
+	// 规格码，格式 rds.supabase.{...}。Single模式如rds.supabase.n1.large.2；Ha模式必须以.ha结尾，如rds.supabase.n1.large.2.ha。
 	FlavorRef string `json:"flavor_ref"`
 
-	// 可用区ID。Single模式下为1个可用区。
+	// 可用区ID。Single模式下为1个可用区；Ha模式下为2个可用区，以英文逗号分隔，第一个为主节点可用区。
 	AvailabilityZone string `json:"availability_zone"`
 
 	// 指定实例内网IP（可选）。IPv4格式。
@@ -46,6 +46,8 @@ type CreateSupabaseApplicationRequestBody struct {
 	ManagedInstance *SupabaseInstanceCreateRequest `json:"managed_instance,omitempty"`
 
 	ExistingInstance *SupabaseExistingInstanceRequest `json:"existing_instance,omitempty"`
+
+	Eip *SupabaseEipConfig `json:"eip,omitempty"`
 }
 
 func (o CreateSupabaseApplicationRequestBody) String() string {
@@ -63,12 +65,16 @@ type CreateSupabaseApplicationRequestBodyMode struct {
 
 type CreateSupabaseApplicationRequestBodyModeEnum struct {
 	SINGLE CreateSupabaseApplicationRequestBodyMode
+	HA     CreateSupabaseApplicationRequestBodyMode
 }
 
 func GetCreateSupabaseApplicationRequestBodyModeEnum() CreateSupabaseApplicationRequestBodyModeEnum {
 	return CreateSupabaseApplicationRequestBodyModeEnum{
 		SINGLE: CreateSupabaseApplicationRequestBodyMode{
 			value: "Single",
+		},
+		HA: CreateSupabaseApplicationRequestBodyMode{
+			value: "Ha",
 		},
 	}
 }

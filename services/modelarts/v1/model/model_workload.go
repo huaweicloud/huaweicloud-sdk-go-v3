@@ -44,6 +44,9 @@ type Workload struct {
 
 	ResourceRequirement *WorkloadResourceRequirement `json:"resourceRequirement,omitempty"`
 
+	// **参数解释**：作业按照资源规格分组的资源请求量。
+	ResourceRequirementList *[]WorkloadResourceRequirement `json:"resourceRequirementList,omitempty"`
+
 	// **参数解释**：作业的优先级。 **取值范围**：不涉及。
 	Priority *string `json:"priority,omitempty"`
 

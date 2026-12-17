@@ -21,6 +21,7 @@ type ListSupabaseApplicationFlavorsRequest struct {
 
 	IsFree *bool `json:"is_free,omitempty"`
 
+	// 部署模式。Single为单机，Ha为主备。
 	Mode *ListSupabaseApplicationFlavorsRequestMode `json:"mode,omitempty"`
 }
 
@@ -86,12 +87,16 @@ type ListSupabaseApplicationFlavorsRequestMode struct {
 
 type ListSupabaseApplicationFlavorsRequestModeEnum struct {
 	SINGLE ListSupabaseApplicationFlavorsRequestMode
+	HA     ListSupabaseApplicationFlavorsRequestMode
 }
 
 func GetListSupabaseApplicationFlavorsRequestModeEnum() ListSupabaseApplicationFlavorsRequestModeEnum {
 	return ListSupabaseApplicationFlavorsRequestModeEnum{
 		SINGLE: ListSupabaseApplicationFlavorsRequestMode{
 			value: "Single",
+		},
+		HA: ListSupabaseApplicationFlavorsRequestMode{
+			value: "Ha",
 		},
 	}
 }

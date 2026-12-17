@@ -13,7 +13,7 @@ type ServiceLimitResponse struct {
 	// **参数解释：** 请求大小限制。 **取值范围：** 1-50M。
 	RequestSizeLimit int32 `json:"request_size_limit"`
 
-	// **参数解释：** 超时时间。 **取值范围：** 1到7200秒。
+	// **参数解释：** 超时时间。 **取值范围：** 1到1200秒。
 	RequestTimeout int32 `json:"request_timeout"`
 
 	// **参数解释：** IP白名单。

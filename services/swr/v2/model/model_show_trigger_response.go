@@ -48,7 +48,7 @@ type ShowTriggerResponse struct {
 	// 触发器历史
 	TriggerHistory *[]TriggerHistories `json:"trigger_history,omitempty"`
 
-	// 触发器类型，cce、cci
+	// 触发器类型，cce、cci、cce-autopilot
 	TriggerMode *string `json:"trigger_mode,omitempty"`
 
 	// 触发条件，all、tag、regular

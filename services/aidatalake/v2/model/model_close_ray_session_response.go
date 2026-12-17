@@ -12,7 +12,7 @@ type CloseRaySessionResponse struct {
 	// **参数解释**：会话ID。 **约束限制**：不涉及。 **取值范围**：长度为1~36的英文、数字、中划线的组合。 **默认取值**：不涉及。
 	SessionId *string `json:"session_id,omitempty"`
 
-	XRequestId     *string `json:"X-request-id,omitempty"`
+	XRequestId     *string `json:"X-Request-Id,omitempty"`
 	HttpStatusCode int     `json:"-"`
 }
 

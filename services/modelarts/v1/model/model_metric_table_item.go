@@ -14,6 +14,10 @@ type MetricTableItem struct {
 	Available *Available `json:"available,omitempty"`
 
 	Workload *WorkloadInfo `json:"workload,omitempty"`
+
+	RemainingAvailable *RemainingAvailable `json:"remainingAvailable,omitempty"`
+
+	ParentRemainingAvailable *ParentRemainingAvailable `json:"parentRemainingAvailable,omitempty"`
 }
 
 func (o MetricTableItem) String() string {

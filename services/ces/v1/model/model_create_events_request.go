@@ -9,7 +9,7 @@ import (
 // CreateEventsRequest Request Object
 type CreateEventsRequest struct {
 
-	// 上报自定义事件。请求参数。
+	// **参数解释**： 上报自定义事件列表。 **约束限制**： 包含的指标数据对象个数为1~100。
 	Body *[]CreateEventsRequestBody `json:"body,omitempty"`
 }
 

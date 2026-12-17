@@ -17,7 +17,7 @@ type ServiceItemResponseData struct {
 	// **参数解释：** 服务当前状态。 **取值范围：** - DEPLOYING：部署中。 - FAILED：失败。 - STOPPED：停止。 - RUNNING：运行中。 - DELETING：删除中。 - STOPPING：停止中。 - CONCERNING：告警。 - UPGRADING：升级中。 - ERROR：异常。 - INTERRUPTING：中断中。
 	Status *string `json:"status,omitempty"`
 
-	// **参数解释：** 服务版本号，以数字及点号组成，形如1.0.1。 **取值范围：** 1.0.0 ~ 99.99.99，长度不超过8位。
+	// **参数解释：** 服务版本号，以数字及点号组成，形如1.0.1。 **取值范围：** 0.0.0 ~ 99.99.99，长度不超过8位。
 	Version *string `json:"version,omitempty"`
 
 	// **参数解释：** 服务版本数量。 **取值范围：** 不涉及。
@@ -58,6 +58,17 @@ type ServiceItemResponseData struct {
 
 	// **参数解释：** 当服务或者部署被冻结时返回的冻结类型信息。
 	FrozenInfos *[]FrozenInfo `json:"frozen_infos,omitempty"`
+
+	// **参数解释：** 部署总数 **取值范围：** 不涉及。
+	DeploymentCount *int32 `json:"deployment_count,omitempty"`
+
+	Resources *ResourceSummary `json:"resources,omitempty"`
+
+	// **参数解释：** 资源用量明细。
+	ResourceDetails *[]ResourceUsageDetail `json:"resource_details,omitempty"`
+
+	// **参数解释：** 按部署状态统计数量。
+	DeploymentStatusCount *[]DeploymentStatusCount `json:"deployment_status_count,omitempty"`
 }
 
 func (o ServiceItemResponseData) String() string {

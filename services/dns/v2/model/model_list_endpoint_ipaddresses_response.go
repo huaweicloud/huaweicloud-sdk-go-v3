@@ -9,7 +9,7 @@ import (
 // ListEndpointIpaddressesResponse Response Object
 type ListEndpointIpaddressesResponse struct {
 
-	// 列表数据结构。
+	// **参数解释：** 列表数据结构。 该字段为数组，每个元素包含IP地址、子网ID、状态等信息。
 	Ipaddresses    *[]IpaddressesData `json:"ipaddresses,omitempty"`
 	HttpStatusCode int                `json:"-"`
 }

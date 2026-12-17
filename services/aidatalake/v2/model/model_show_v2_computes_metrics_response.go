@@ -10,7 +10,7 @@ import (
 type ShowV2ComputesMetricsResponse struct {
 	Data *[]ComputeResourceMetrics `json:"data,omitempty"`
 
-	XRequestId     *string `json:"X-request-id,omitempty"`
+	XRequestId     *string `json:"X-Request-Id,omitempty"`
 	HttpStatusCode int     `json:"-"`
 }
 

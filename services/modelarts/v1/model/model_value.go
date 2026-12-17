@@ -17,6 +17,9 @@ type Value struct {
 
 	// GPU卡的数量。
 	Tnt004 *string `json:"tnt004,omitempty"`
+
+	// NPU/GPU卡的数量。
+	Card *string `json:"card,omitempty"`
 }
 
 func (o Value) String() string {

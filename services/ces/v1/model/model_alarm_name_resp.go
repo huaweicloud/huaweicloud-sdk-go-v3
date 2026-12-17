@@ -6,7 +6,7 @@ import (
 	"strings"
 )
 
-// AlarmNameResp **参数解释**： 告警名称。 **取值范围**： 只能包含0-9/a-z/A-Z/_/-或汉字，字符长度为[1,128]。
+// AlarmNameResp **参数解释**： 告警规则名称。 **取值范围**： 只能包含0-9/a-z/A-Z/_/-或汉字，字符长度为1~128。
 type AlarmNameResp struct {
 }
 

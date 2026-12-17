@@ -11,7 +11,7 @@ import (
 
 type InferFlavor struct {
 
-	// **参数解释：** 架构类型。 **取值范围：** - X86_64 - arm64
+	// **参数解释：** 架构类型。 **取值范围：** - x86_64 - aarch64
 	Arch *InferFlavorArch `json:"arch,omitempty"`
 
 	Ascend *AscendResource `json:"ascend,omitempty"`
@@ -68,17 +68,17 @@ type InferFlavorArch struct {
 }
 
 type InferFlavorArchEnum struct {
-	ARM64  InferFlavorArch
-	X86_64 InferFlavorArch
+	X86_64  InferFlavorArch
+	AARCH64 InferFlavorArch
 }
 
 func GetInferFlavorArchEnum() InferFlavorArchEnum {
 	return InferFlavorArchEnum{
-		ARM64: InferFlavorArch{
-			value: "arm64",
-		},
 		X86_64: InferFlavorArch{
-			value: "X86_64",
+			value: "x86_64",
+		},
+		AARCH64: InferFlavorArch{
+			value: "aarch64",
 		},
 	}
 }

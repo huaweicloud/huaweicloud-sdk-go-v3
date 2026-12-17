@@ -18,6 +18,9 @@ type ListWorkloadsRequest struct {
 	// **参数解释**：根据作业类型查询资源池作业列表。 **约束限制**：不涉及。 **取值范围**：可选值如下： - train：训练作业 - infer：推理服务 - notebook：Notebook作业 - x-infer：新版推理作业 **默认取值**：不涉及。
 	Type *string `json:"type,omitempty"`
 
+	// **参数解释**：根据用户创建者查询资源池作业列表。支持多个用户名，传递多个用户名参数或用逗号分隔. **约束限制**：不涉及。 **取值范围**：不涉及。 **默认取值**：不涉及。
+	UserName *string `json:"userName,omitempty"`
+
 	// **参数解释**：根据作业状态查询资源池作业列表。 **约束限制**：不涉及。 **取值范围**：可选值如下： - Queue：排队中的作业。 - Pending：等待中的作业。 - Abnormal：异常的作业。 - Terminating：中止中的作业。 - Creating：创建中的作业。 - Running：运行中的作业。 - Completed：已完成的作业。 - Terminated：已终止的作业。 - Failed：运行失败的作业。 **默认取值**：不涉及。
 	Status *string `json:"status,omitempty"`
 
@@ -30,7 +33,7 @@ type ListWorkloadsRequest struct {
 	// **参数解释**：分页查询的偏移量。 **约束限制**：不涉及。 **取值范围**：0-2147483647。 **默认取值**：0。
 	Offset *string `json:"offset,omitempty"`
 
-	// **参数解释**：分页单次查询返回的资源数量。 **约束限制**：不涉及。 **取值范围**：0 - 500。 **默认取值**：500。
+	// **参数解释**：单页查询最大数量，值为空或者0时默认为500，最大值为500。 **约束限制**：不涉及。 **取值范围**：0 - 500。 **默认取值**：500。
 	Limit *int32 `json:"limit,omitempty"`
 }
 

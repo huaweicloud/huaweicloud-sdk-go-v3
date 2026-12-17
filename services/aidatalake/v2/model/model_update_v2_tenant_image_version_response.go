@@ -59,7 +59,7 @@ type UpdateV2TenantImageVersionResponse struct {
 
 	ImageSnapshot *V2ImageSnapshotInfo `json:"image_snapshot,omitempty"`
 
-	XRequestId     *string `json:"X-request-id,omitempty"`
+	XRequestId     *string `json:"X-Request-Id,omitempty"`
 	HttpStatusCode int     `json:"-"`
 }
 

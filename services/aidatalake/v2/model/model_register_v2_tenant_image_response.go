@@ -26,7 +26,7 @@ type RegisterV2TenantImageResponse struct {
 	// **参数解释**：可见性。 **取值范围**：   - PRIVATE：私有。用户自己创建的。   - PUBLIC：公共。查询所有公共的，包括其他用户创建的。
 	Visibility *string `json:"visibility,omitempty"`
 
-	XRequestId     *string `json:"X-request-id,omitempty"`
+	XRequestId     *string `json:"X-Request-Id,omitempty"`
 	HttpStatusCode int     `json:"-"`
 }
 

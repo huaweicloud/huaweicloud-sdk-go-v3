@@ -6,7 +6,7 @@ import (
 	"strings"
 )
 
-// AlarmActionEnabledResp **参数解释**： 该条告警触发时，是否开启告警通知。 **取值范围**： 布尔值。 - true：开启告警通知。 - false：不开启告警通知。
+// AlarmActionEnabledResp **参数解释**： 该条告警触发时，是否开启告警通知。 **取值范围**： - true：开启告警通知。 - false：不开启告警通知。
 type AlarmActionEnabledResp struct {
 }
 

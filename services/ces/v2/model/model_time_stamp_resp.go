@@ -6,7 +6,7 @@ import (
 	"strings"
 )
 
-// TimeStampResp **参数解释**： 指标采集时间 **取值范围**： 最小值为0
+// TimeStampResp **参数解释**： 指标采集时间。 **取值范围**： 最小值为0。
 type TimeStampResp struct {
 }
 

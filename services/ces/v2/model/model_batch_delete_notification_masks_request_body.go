@@ -8,7 +8,7 @@ import (
 
 type BatchDeleteNotificationMasksRequestBody struct {
 
-	// 屏蔽规则编号
+	// **参数解释**： 屏蔽规则编号。
 	NotificationMaskIds []string `json:"notification_mask_ids"`
 }
 

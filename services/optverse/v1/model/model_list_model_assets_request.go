@@ -3,6 +3,9 @@ package model
 import (
 	"github.com/huaweicloud/huaweicloud-sdk-go-v3/core/utils"
 
+	"errors"
+	"github.com/huaweicloud/huaweicloud-sdk-go-v3/core/converter"
+
 	"strings"
 )
 
@@ -13,7 +16,7 @@ type ListModelAssetsRequest struct {
 	AssetCode *string `json:"asset_code,omitempty"`
 
 	// **参数解释**： 资产来源。 **约束限制**： 不涉及 **取值范围**： * Preset：预置 * AIGallery：订阅 * Import：导入 * Publish：发布 **默认取值**： 不涉及
-	AssetSource *string `json:"asset_source,omitempty"`
+	AssetSource *ListModelAssetsRequestAssetSource `json:"asset_source,omitempty"`
 
 	// **参数解释**： 资产类型。 **约束限制**： 不涉及 **取值范围**： 不涉及 **默认取值**： 不涉及
 	AssetType *string `json:"asset_type,omitempty"`
@@ -37,7 +40,7 @@ type ListModelAssetsRequest struct {
 	Limit *int32 `json:"limit,omitempty"`
 
 	// **参数解释**： 排序规则。 **约束限制**： 不涉及 **取值范围**： - DESC：降序。 - ASC：升序。 **默认取值**： DESC
-	SortDir *string `json:"sort_dir,omitempty"`
+	SortDir *ListModelAssetsRequestSortDir `json:"sort_dir,omitempty"`
 }
 
 func (o ListModelAssetsRequest) String() string {
@@ -47,4 +50,106 @@ func (o ListModelAssetsRequest) String() string {
 	}
 
 	return strings.Join([]string{"ListModelAssetsRequest", string(data)}, " ")
+}
+
+type ListModelAssetsRequestAssetSource struct {
+	value string
+}
+
+type ListModelAssetsRequestAssetSourceEnum struct {
+	PRESET     ListModelAssetsRequestAssetSource
+	AI_GALLERY ListModelAssetsRequestAssetSource
+	IMPORT     ListModelAssetsRequestAssetSource
+	PUBLISH    ListModelAssetsRequestAssetSource
+}
+
+func GetListModelAssetsRequestAssetSourceEnum() ListModelAssetsRequestAssetSourceEnum {
+	return ListModelAssetsRequestAssetSourceEnum{
+		PRESET: ListModelAssetsRequestAssetSource{
+			value: "Preset",
+		},
+		AI_GALLERY: ListModelAssetsRequestAssetSource{
+			value: "AIGallery",
+		},
+		IMPORT: ListModelAssetsRequestAssetSource{
+			value: "Import",
+		},
+		PUBLISH: ListModelAssetsRequestAssetSource{
+			value: "Publish",
+		},
+	}
+}
+
+func (c ListModelAssetsRequestAssetSource) Value() string {
+	return c.value
+}
+
+func (c ListModelAssetsRequestAssetSource) MarshalJSON() ([]byte, error) {
+	return utils.Marshal(c.value)
+}
+
+func (c *ListModelAssetsRequestAssetSource) UnmarshalJSON(b []byte) error {
+	myConverter := converter.StringConverterFactory("string")
+	if myConverter == nil {
+		return errors.New("unsupported StringConverter type: string")
+	}
+
+	interf, err := myConverter.CovertStringToInterface(strings.Trim(string(b[:]), "\""))
+	if err != nil {
+		return err
+	}
+
+	if val, ok := interf.(string); ok {
+		c.value = val
+		return nil
+	} else {
+		return errors.New("convert enum data to string error")
+	}
+}
+
+type ListModelAssetsRequestSortDir struct {
+	value string
+}
+
+type ListModelAssetsRequestSortDirEnum struct {
+	ASC  ListModelAssetsRequestSortDir
+	DESC ListModelAssetsRequestSortDir
+}
+
+func GetListModelAssetsRequestSortDirEnum() ListModelAssetsRequestSortDirEnum {
+	return ListModelAssetsRequestSortDirEnum{
+		ASC: ListModelAssetsRequestSortDir{
+			value: "asc",
+		},
+		DESC: ListModelAssetsRequestSortDir{
+			value: "desc",
+		},
+	}
+}
+
+func (c ListModelAssetsRequestSortDir) Value() string {
+	return c.value
+}
+
+func (c ListModelAssetsRequestSortDir) MarshalJSON() ([]byte, error) {
+	return utils.Marshal(c.value)
+}
+
+func (c *ListModelAssetsRequestSortDir) UnmarshalJSON(b []byte) error {
+	myConverter := converter.StringConverterFactory("string")
+	if myConverter == nil {
+		return errors.New("unsupported StringConverter type: string")
+	}
+
+	interf, err := myConverter.CovertStringToInterface(strings.Trim(string(b[:]), "\""))
+	if err != nil {
+		return err
+	}
+
+	if val, ok := interf.(string); ok {
+		c.value = val
+		return nil
+	} else {
+		return errors.New("convert enum data to string error")
+	}
 }

@@ -133,6 +133,22 @@ func (i *BatchCreateServiceOpensInvoker) Invoke() (*model.BatchCreateServiceOpen
 	}
 }
 
+type BatchDeleteInferDeploymentPodInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *BatchDeleteInferDeploymentPodInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *BatchDeleteInferDeploymentPodInvoker) Invoke() (*model.BatchDeleteInferDeploymentPodResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.BatchDeleteInferDeploymentPodResponse), nil
+	}
+}
+
 type BatchDeleteInferIntranetConnectionsInvoker struct {
 	*invoker.BaseInvoker
 }
@@ -306,6 +322,22 @@ func (i *BatchResetPoolNodesInvoker) Invoke() (*model.BatchResetPoolNodesRespons
 		return nil, err
 	} else {
 		return result.(*model.BatchResetPoolNodesResponse), nil
+	}
+}
+
+type BatchResizeEvaluatePoolNodesInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *BatchResizeEvaluatePoolNodesInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *BatchResizeEvaluatePoolNodesInvoker) Invoke() (*model.BatchResizeEvaluatePoolNodesResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.BatchResizeEvaluatePoolNodesResponse), nil
 	}
 }
 
@@ -1314,6 +1346,22 @@ func (i *DeleteNodePoolInvoker) Invoke() (*model.DeleteNodePoolResponse, error) 
 		return nil, err
 	} else {
 		return result.(*model.DeleteNodePoolResponse), nil
+	}
+}
+
+type DeletePluginInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *DeletePluginInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *DeletePluginInvoker) Invoke() (*model.DeletePluginResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.DeletePluginResponse), nil
 	}
 }
 
@@ -2677,6 +2725,22 @@ func (i *PatchNodePoolInvoker) Invoke() (*model.PatchNodePoolResponse, error) {
 	}
 }
 
+type PatchPluginInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *PatchPluginInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *PatchPluginInvoker) Invoke() (*model.PatchPluginResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.PatchPluginResponse), nil
+	}
+}
+
 type PatchPoolInvoker struct {
 	*invoker.BaseInvoker
 }
@@ -2770,6 +2834,22 @@ func (i *ReinstallDevServerOSInvoker) Invoke() (*model.ReinstallDevServerOsRespo
 		return nil, err
 	} else {
 		return result.(*model.ReinstallDevServerOsResponse), nil
+	}
+}
+
+type RetryEnablePoolScopeInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *RetryEnablePoolScopeInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *RetryEnablePoolScopeInvoker) Invoke() (*model.RetryEnablePoolScopeResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.RetryEnablePoolScopeResponse), nil
 	}
 }
 
@@ -3189,6 +3269,22 @@ func (i *ShowInferServiceClusterInvoker) Invoke() (*model.ShowInferServiceCluste
 	}
 }
 
+type ShowInferServiceExecutionInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *ShowInferServiceExecutionInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *ShowInferServiceExecutionInvoker) Invoke() (*model.ShowInferServiceExecutionResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.ShowInferServiceExecutionResponse), nil
+	}
+}
+
 type ShowInferServiceTagsInvoker struct {
 	*invoker.BaseInvoker
 }
@@ -3202,6 +3298,22 @@ func (i *ShowInferServiceTagsInvoker) Invoke() (*model.ShowInferServiceTagsRespo
 		return nil, err
 	} else {
 		return result.(*model.ShowInferServiceTagsResponse), nil
+	}
+}
+
+type ShowJobInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *ShowJobInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *ShowJobInvoker) Invoke() (*model.ShowJobResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.ShowJobResponse), nil
 	}
 }
 
@@ -3317,6 +3429,22 @@ func (i *ShowOsQuotaInvoker) Invoke() (*model.ShowOsQuotaResponse, error) {
 	}
 }
 
+type ShowPluginInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *ShowPluginInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *ShowPluginInvoker) Invoke() (*model.ShowPluginResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.ShowPluginResponse), nil
+	}
+}
+
 type ShowPluginTemplateInvoker struct {
 	*invoker.BaseInvoker
 }
@@ -3362,6 +3490,22 @@ func (i *ShowPoolMonitorInvoker) Invoke() (*model.ShowPoolMonitorResponse, error
 		return nil, err
 	} else {
 		return result.(*model.ShowPoolMonitorResponse), nil
+	}
+}
+
+type ShowPoolNetworkTopologyInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *ShowPoolNetworkTopologyInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *ShowPoolNetworkTopologyInvoker) Invoke() (*model.ShowPoolNetworkTopologyResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.ShowPoolNetworkTopologyResponse), nil
 	}
 }
 
@@ -3458,6 +3602,22 @@ func (i *ShowPoolTagsInvoker) Invoke() (*model.ShowPoolTagsResponse, error) {
 		return nil, err
 	} else {
 		return result.(*model.ShowPoolTagsResponse), nil
+	}
+}
+
+type ShowResourceFlavorInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *ShowResourceFlavorInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *ShowResourceFlavorInvoker) Invoke() (*model.ShowResourceFlavorResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.ShowResourceFlavorResponse), nil
 	}
 }
 
@@ -4082,6 +4242,22 @@ func (i *UpdateInferServiceInvoker) Invoke() (*model.UpdateInferServiceResponse,
 		return nil, err
 	} else {
 		return result.(*model.UpdateInferServiceResponse), nil
+	}
+}
+
+type UpdatePoolTagsInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *UpdatePoolTagsInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *UpdatePoolTagsInvoker) Invoke() (*model.UpdatePoolTagsResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.UpdatePoolTagsResponse), nil
 	}
 }
 

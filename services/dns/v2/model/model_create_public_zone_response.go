@@ -9,19 +9,19 @@ import (
 // CreatePublicZoneResponse Response Object
 type CreatePublicZoneResponse struct {
 
-	// **参数解释：** 域名的ID，UUID形式的一个资源标识。 **取值范围：** 不涉及。
+	// **参数解释：** 域名的ID。 **取值范围：** 不涉及。
 	Id *string `json:"id,omitempty"`
 
 	// **参数解释：** 域名。 **取值范围：** 不涉及。
 	Name *string `json:"name,omitempty"`
 
-	// **参数解释：** 域名的描述信息。 **取值范围：** 长度不超过255个字符。
+	// **参数解释：** 域名的描述信息，长度不超过255个字符。 **取值范围：** 不涉及。
 	Description *string `json:"description,omitempty"`
 
 	// **参数解释：** 管理该域名的管理员邮箱，用于生成该域名的SOA记录。 **取值范围：** 不涉及。
 	Email *string `json:"email,omitempty"`
 
-	// **参数解释：** 域名类型。 **取值范围：** public：公网域名。
+	// **参数解释：** 域名类型。 **取值范围：** - public：公网域名
 	ZoneType *string `json:"zone_type,omitempty"`
 
 	// **参数解释：** 该域名下SOA记录中的有效缓存时间，以秒为单位。 **取值范围：** 不涉及。
@@ -42,10 +42,10 @@ type CreatePublicZoneResponse struct {
 	// **参数解释：** 域名所属的项目ID。 **取值范围：** 不涉及。
 	ProjectId *string `json:"project_id,omitempty"`
 
-	// **参数解释：** 域名的创建时间。 格式：yyyy-MM-dd'T'HH:mm:ss.SSS。 **取值范围：** 不涉及。
+	// **参数解释：** 域名的创建时间。 使用UTC+0时间格式，格式为yyyy-MM-dd'T'HH:mm:ss.SSS，例如：2023-01-01T12:00:00.000。 **取值范围：** 不涉及。
 	CreatedAt *string `json:"created_at,omitempty"`
 
-	// **参数解释：** 域名的最近一次修改时间。 格式：yyyy-MM-dd'T'HH:mm:ss.SSS。 **取值范围：** 不涉及。
+	// **参数解释：** 域名的最近一次修改时间。 使用UTC+0时间格式，格式为yyyy-MM-dd'T'HH:mm:ss.SSS，例如：2023-01-01T12:00:00.000。 **取值范围：** 不涉及。
 	UpdatedAt *string `json:"updated_at,omitempty"`
 
 	Links *PageLink `json:"links,omitempty"`
@@ -53,7 +53,7 @@ type CreatePublicZoneResponse struct {
 	// **参数解释：** 域名所属的企业项目ID。可以使用该字段过滤企业项目下的域名。 **取值范围：** 最大长度36字节，带“-”连字符的UUID格式，或者是字符串“0”。“0”表示默认企业项目。
 	EnterpriseProjectId *string `json:"enterprise_project_id,omitempty"`
 
-	// **参数解释：** 主从模式中，从DNS服务器获取DNS信息。目前暂未使用。 **取值范围：** 不涉及。
+	// **参数解释：** 主从模式中，从DNS服务器获取DNS信息。目前暂未使用。该字段为字符串数组，每个元素为主DNS服务器的IP地址。
 	Masters        *[]string `json:"masters,omitempty"`
 	HttpStatusCode int       `json:"-"`
 }

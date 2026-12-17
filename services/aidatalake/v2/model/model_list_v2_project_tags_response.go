@@ -15,7 +15,7 @@ type ListV2ProjectTagsResponse struct {
 	// **参数解释**：项目标签列表，每个元素为一个V2ProjectResourceTag对象，包含key（标签键）和values（标签值列表）字段。
 	Tags *[]V2ProjectResourceTag `json:"tags,omitempty"`
 
-	XRequestId     *string `json:"X-request-id,omitempty"`
+	XRequestId     *string `json:"X-Request-Id,omitempty"`
 	HttpStatusCode int     `json:"-"`
 }
 

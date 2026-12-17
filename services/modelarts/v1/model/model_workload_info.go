@@ -12,6 +12,8 @@ type WorkloadInfo struct {
 
 	Queue *WorkloadStatisticsInfo `json:"queue,omitempty"`
 
+	RunningResource *RunningResource `json:"runningResource,omitempty"`
+
 	// UTC时间，格式yyyy-MM-dd'T'HH:mm:ss'Z'。
 	Timestamp *string `json:"timestamp,omitempty"`
 

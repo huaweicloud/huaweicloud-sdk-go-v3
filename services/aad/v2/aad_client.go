@@ -19,6 +19,27 @@ func AadClientBuilder() *httpclient.HcHttpClientBuilder {
 	return builder
 }
 
+// AddFrequencyControlRule 添加频率控制规则
+//
+// 添加频率控制规则。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *AadClient) AddFrequencyControlRule(request *model.AddFrequencyControlRuleRequest) (*model.AddFrequencyControlRuleResponse, error) {
+	requestDef := GenReqDefForAddFrequencyControlRule()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.AddFrequencyControlRuleResponse), nil
+	}
+}
+
+// AddFrequencyControlRuleInvoker 添加频率控制规则
+func (c *AadClient) AddFrequencyControlRuleInvoker(request *model.AddFrequencyControlRuleRequest) *AddFrequencyControlRuleInvoker {
+	requestDef := GenReqDefForAddFrequencyControlRule()
+	return &AddFrequencyControlRuleInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
 // AddWafWhiteIpRule 防护策略web-cc黑白名单-创建黑白名单规则
 //
 // 防护策略web-cc黑白名单-创建黑白名单规则
@@ -38,6 +59,90 @@ func (c *AadClient) AddWafWhiteIpRule(request *model.AddWafWhiteIpRuleRequest) (
 func (c *AadClient) AddWafWhiteIpRuleInvoker(request *model.AddWafWhiteIpRuleRequest) *AddWafWhiteIpRuleInvoker {
 	requestDef := GenReqDefForAddWafWhiteIpRule()
 	return &AddWafWhiteIpRuleInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// BatchDeleteAdvancedAlarmConfig 批量删除高级告警通知配置
+//
+// 批量删除高级告警通知配置。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *AadClient) BatchDeleteAdvancedAlarmConfig(request *model.BatchDeleteAdvancedAlarmConfigRequest) (*model.BatchDeleteAdvancedAlarmConfigResponse, error) {
+	requestDef := GenReqDefForBatchDeleteAdvancedAlarmConfig()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.BatchDeleteAdvancedAlarmConfigResponse), nil
+	}
+}
+
+// BatchDeleteAdvancedAlarmConfigInvoker 批量删除高级告警通知配置
+func (c *AadClient) BatchDeleteAdvancedAlarmConfigInvoker(request *model.BatchDeleteAdvancedAlarmConfigRequest) *BatchDeleteAdvancedAlarmConfigInvoker {
+	requestDef := GenReqDefForBatchDeleteAdvancedAlarmConfig()
+	return &BatchDeleteAdvancedAlarmConfigInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// BatchDeleteCnadAdvancedAlarmConfig 批量删除高级高警配置
+//
+// 批量删除高级高警配置。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *AadClient) BatchDeleteCnadAdvancedAlarmConfig(request *model.BatchDeleteCnadAdvancedAlarmConfigRequest) (*model.BatchDeleteCnadAdvancedAlarmConfigResponse, error) {
+	requestDef := GenReqDefForBatchDeleteCnadAdvancedAlarmConfig()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.BatchDeleteCnadAdvancedAlarmConfigResponse), nil
+	}
+}
+
+// BatchDeleteCnadAdvancedAlarmConfigInvoker 批量删除高级高警配置
+func (c *AadClient) BatchDeleteCnadAdvancedAlarmConfigInvoker(request *model.BatchDeleteCnadAdvancedAlarmConfigRequest) *BatchDeleteCnadAdvancedAlarmConfigInvoker {
+	requestDef := GenReqDefForBatchDeleteCnadAdvancedAlarmConfig()
+	return &BatchDeleteCnadAdvancedAlarmConfigInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// CreateAdvancedAlarmConfig 创建高级告警通知配置
+//
+// 创建高级告警通知配置。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *AadClient) CreateAdvancedAlarmConfig(request *model.CreateAdvancedAlarmConfigRequest) (*model.CreateAdvancedAlarmConfigResponse, error) {
+	requestDef := GenReqDefForCreateAdvancedAlarmConfig()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.CreateAdvancedAlarmConfigResponse), nil
+	}
+}
+
+// CreateAdvancedAlarmConfigInvoker 创建高级告警通知配置
+func (c *AadClient) CreateAdvancedAlarmConfigInvoker(request *model.CreateAdvancedAlarmConfigRequest) *CreateAdvancedAlarmConfigInvoker {
+	requestDef := GenReqDefForCreateAdvancedAlarmConfig()
+	return &CreateAdvancedAlarmConfigInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// CreateCnadAdvancedAlarmConfig 设置高级告警配置
+//
+// 设置告警配置。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *AadClient) CreateCnadAdvancedAlarmConfig(request *model.CreateCnadAdvancedAlarmConfigRequest) (*model.CreateCnadAdvancedAlarmConfigResponse, error) {
+	requestDef := GenReqDefForCreateCnadAdvancedAlarmConfig()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.CreateCnadAdvancedAlarmConfigResponse), nil
+	}
+}
+
+// CreateCnadAdvancedAlarmConfigInvoker 设置高级告警配置
+func (c *AadClient) CreateCnadAdvancedAlarmConfigInvoker(request *model.CreateCnadAdvancedAlarmConfigRequest) *CreateCnadAdvancedAlarmConfigInvoker {
+	requestDef := GenReqDefForCreateCnadAdvancedAlarmConfig()
+	return &CreateCnadAdvancedAlarmConfigInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
 // CreateDomain 创建防护域名
@@ -61,6 +166,27 @@ func (c *AadClient) CreateDomainInvoker(request *model.CreateDomainRequest) *Cre
 	return &CreateDomainInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
+// CreateInstance 创建实例
+//
+// 创建实例
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *AadClient) CreateInstance(request *model.CreateInstanceRequest) (*model.CreateInstanceResponse, error) {
+	requestDef := GenReqDefForCreateInstance()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.CreateInstanceResponse), nil
+	}
+}
+
+// CreateInstanceInvoker 创建实例
+func (c *AadClient) CreateInstanceInvoker(request *model.CreateInstanceRequest) *CreateInstanceInvoker {
+	requestDef := GenReqDefForCreateInstance()
+	return &CreateInstanceInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
 // DeleteDomain 删除防护域名
 //
 // 删除防护域名
@@ -80,6 +206,27 @@ func (c *AadClient) DeleteDomain(request *model.DeleteDomainRequest) (*model.Del
 func (c *AadClient) DeleteDomainInvoker(request *model.DeleteDomainRequest) *DeleteDomainInvoker {
 	requestDef := GenReqDefForDeleteDomain()
 	return &DeleteDomainInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// DeleteFrequencyControlRule 删除频率控制规则
+//
+// 删除频率控制规则。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *AadClient) DeleteFrequencyControlRule(request *model.DeleteFrequencyControlRuleRequest) (*model.DeleteFrequencyControlRuleResponse, error) {
+	requestDef := GenReqDefForDeleteFrequencyControlRule()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.DeleteFrequencyControlRuleResponse), nil
+	}
+}
+
+// DeleteFrequencyControlRuleInvoker 删除频率控制规则
+func (c *AadClient) DeleteFrequencyControlRuleInvoker(request *model.DeleteFrequencyControlRuleRequest) *DeleteFrequencyControlRuleInvoker {
+	requestDef := GenReqDefForDeleteFrequencyControlRule()
+	return &DeleteFrequencyControlRuleInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
 // DeleteWafWhiteIpRule 防护策略web-cc黑白名单-删除黑白名单规则
@@ -418,6 +565,27 @@ func (c *AadClient) ListWhiteBlackIpRuleInvoker(request *model.ListWhiteBlackIpR
 	return &ListWhiteBlackIpRuleInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
+// ShowAdvancedAlarmConfig 查询高级告警通知配置
+//
+// 查询高级告警通知配置。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *AadClient) ShowAdvancedAlarmConfig(request *model.ShowAdvancedAlarmConfigRequest) (*model.ShowAdvancedAlarmConfigResponse, error) {
+	requestDef := GenReqDefForShowAdvancedAlarmConfig()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.ShowAdvancedAlarmConfigResponse), nil
+	}
+}
+
+// ShowAdvancedAlarmConfigInvoker 查询高级告警通知配置
+func (c *AadClient) ShowAdvancedAlarmConfigInvoker(request *model.ShowAdvancedAlarmConfigRequest) *ShowAdvancedAlarmConfigInvoker {
+	requestDef := GenReqDefForShowAdvancedAlarmConfig()
+	return &ShowAdvancedAlarmConfigInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
 // ShowAlarmConfig 查询告警设置
 //
 // 查询告警设置
@@ -607,6 +775,48 @@ func (c *AadClient) ShowWafQpsInvoker(request *model.ShowWafQpsRequest) *ShowWaf
 	return &ShowWafQpsInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
+// UpdateAdvancedAlarmConfig 更新高级告警通知配置
+//
+// 更新高级告警通知配置。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *AadClient) UpdateAdvancedAlarmConfig(request *model.UpdateAdvancedAlarmConfigRequest) (*model.UpdateAdvancedAlarmConfigResponse, error) {
+	requestDef := GenReqDefForUpdateAdvancedAlarmConfig()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.UpdateAdvancedAlarmConfigResponse), nil
+	}
+}
+
+// UpdateAdvancedAlarmConfigInvoker 更新高级告警通知配置
+func (c *AadClient) UpdateAdvancedAlarmConfigInvoker(request *model.UpdateAdvancedAlarmConfigRequest) *UpdateAdvancedAlarmConfigInvoker {
+	requestDef := GenReqDefForUpdateAdvancedAlarmConfig()
+	return &UpdateAdvancedAlarmConfigInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// UpdateCnadAdvancedAlarmConfig 更新高级告警配置
+//
+// 更新高级告警配置。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *AadClient) UpdateCnadAdvancedAlarmConfig(request *model.UpdateCnadAdvancedAlarmConfigRequest) (*model.UpdateCnadAdvancedAlarmConfigResponse, error) {
+	requestDef := GenReqDefForUpdateCnadAdvancedAlarmConfig()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.UpdateCnadAdvancedAlarmConfigResponse), nil
+	}
+}
+
+// UpdateCnadAdvancedAlarmConfigInvoker 更新高级告警配置
+func (c *AadClient) UpdateCnadAdvancedAlarmConfigInvoker(request *model.UpdateCnadAdvancedAlarmConfigRequest) *UpdateCnadAdvancedAlarmConfigInvoker {
+	requestDef := GenReqDefForUpdateCnadAdvancedAlarmConfig()
+	return &UpdateCnadAdvancedAlarmConfigInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
 // UpdateDomainConfig 修改域名配置
 //
 // 修改域名配置
@@ -647,6 +857,48 @@ func (c *AadClient) UpdateForwardRule(request *model.UpdateForwardRuleRequest) (
 func (c *AadClient) UpdateForwardRuleInvoker(request *model.UpdateForwardRuleRequest) *UpdateForwardRuleInvoker {
 	requestDef := GenReqDefForUpdateForwardRule()
 	return &UpdateForwardRuleInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// UpdateFrequencyControlRule 修改频率控制规则
+//
+// 修改频率控制规则。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *AadClient) UpdateFrequencyControlRule(request *model.UpdateFrequencyControlRuleRequest) (*model.UpdateFrequencyControlRuleResponse, error) {
+	requestDef := GenReqDefForUpdateFrequencyControlRule()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.UpdateFrequencyControlRuleResponse), nil
+	}
+}
+
+// UpdateFrequencyControlRuleInvoker 修改频率控制规则
+func (c *AadClient) UpdateFrequencyControlRuleInvoker(request *model.UpdateFrequencyControlRuleRequest) *UpdateFrequencyControlRuleInvoker {
+	requestDef := GenReqDefForUpdateFrequencyControlRule()
+	return &UpdateFrequencyControlRuleInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// UpdateInstanceName 修改实例名称
+//
+// 修改实例名称
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *AadClient) UpdateInstanceName(request *model.UpdateInstanceNameRequest) (*model.UpdateInstanceNameResponse, error) {
+	requestDef := GenReqDefForUpdateInstanceName()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.UpdateInstanceNameResponse), nil
+	}
+}
+
+// UpdateInstanceNameInvoker 修改实例名称
+func (c *AadClient) UpdateInstanceNameInvoker(request *model.UpdateInstanceNameRequest) *UpdateInstanceNameInvoker {
+	requestDef := GenReqDefForUpdateInstanceName()
+	return &UpdateInstanceNameInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
 // UpgradeInstanceSpec 修改实例规格

@@ -15,7 +15,7 @@ type PageInfo struct {
 	// **参数解释：** 上一页的页面标识。 **取值范围：** 不涉及。
 	PreviousMarker *string `json:"previous_marker,omitempty"`
 
-	// **参数解释：** 页面数量。 **取值范围：** 不涉及。
+	// **参数解释：** 当前页返回的资源数量。 **取值范围：** 不涉及。
 	CurrentCount *int32 `json:"current_count,omitempty"`
 }
 

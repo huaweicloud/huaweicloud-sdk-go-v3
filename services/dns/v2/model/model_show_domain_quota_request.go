@@ -9,7 +9,7 @@ import (
 // ShowDomainQuotaRequest Request Object
 type ShowDomainQuotaRequest struct {
 
-	// 租户ID。
+	// **参数解释：** 租户ID。 获取方式：通过管理控制台或调用IAM服务API获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
 	DomainId string `json:"domain_id"`
 }
 

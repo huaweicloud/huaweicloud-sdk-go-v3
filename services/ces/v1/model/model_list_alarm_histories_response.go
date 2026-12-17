@@ -9,7 +9,7 @@ import (
 // ListAlarmHistoriesResponse Response Object
 type ListAlarmHistoriesResponse struct {
 
-	// **参数解释**： 一条或者多条告警历史详细信息
+	// **参数解释**： 一条或者多条告警历史详细信息。
 	AlarmHistories *[]AlarmHistoryInfoResp `json:"alarm_histories,omitempty"`
 
 	MetaData       *MetaDataForAlarmHistoryResp `json:"meta_data,omitempty"`

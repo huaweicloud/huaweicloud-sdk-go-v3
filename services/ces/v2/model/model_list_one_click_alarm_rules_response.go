@@ -9,7 +9,7 @@ import (
 // ListOneClickAlarmRulesResponse Response Object
 type ListOneClickAlarmRulesResponse struct {
 
-	// 告警规则列表
+	// **参数解释**： 告警规则列表。
 	Alarms         *[]ListAlarmsRespAlarms `json:"alarms,omitempty"`
 	HttpStatusCode int                     `json:"-"`
 }

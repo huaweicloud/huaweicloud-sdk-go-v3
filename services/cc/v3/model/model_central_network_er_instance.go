@@ -25,6 +25,8 @@ type CentralNetworkErInstance struct {
 
 	// 站点编码。
 	SiteCode string `json:"site_code"`
+
+	State *CentralNetworkErInstanceStateEnum `json:"state"`
 }
 
 func (o CentralNetworkErInstance) String() string {

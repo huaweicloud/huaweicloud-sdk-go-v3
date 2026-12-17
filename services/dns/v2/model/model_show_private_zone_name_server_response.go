@@ -9,7 +9,7 @@ import (
 // ShowPrivateZoneNameServerResponse Response Object
 type ShowPrivateZoneNameServerResponse struct {
 
-	// **参数解释：** 名称服务器列表信息。 **取值范围：** 不涉及。
+	// **参数解释：** 名称服务器列表信息。 该字段为数组，每个元素包含DNS名称服务器的优先级和地址等信息，用于解析该域名的DNS请求。
 	Nameservers    *[]PrivateNameServer `json:"nameservers,omitempty"`
 	HttpStatusCode int                  `json:"-"`
 }

@@ -18,7 +18,7 @@ type CreateRaySessionResponse struct {
 	// **参数解释**：Ray集群GRPC连接端口号。 **约束限制**：不涉及。 **取值范围**：长度不超过5个字符，为空时返回空字符串。 **默认取值**：空字符串。
 	RayGrpcServerPort *string `json:"ray_grpc_server_port,omitempty"`
 
-	XRequestId     *string `json:"X-request-id,omitempty"`
+	XRequestId     *string `json:"X-Request-Id,omitempty"`
 	HttpStatusCode int     `json:"-"`
 }
 

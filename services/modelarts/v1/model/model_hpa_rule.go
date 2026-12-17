@@ -32,6 +32,12 @@ type HpaRule struct {
 
 	// **参数解释：** 自动扩缩容规则状态。 **取值范围：** - CREATING：创建中 - CONFIG_SUCCESS：配置成功 - EXECUTE_SUCCESS：执行成功 - DELETED：已删除 - FAILED: 执行失败
 	Status *string `json:"status,omitempty"`
+
+	// **参数解释：** 指标类型，支持CPU，内存，NPU等 **取值范围：** CPU/MEMORY/GPU/GPU_MEMORY/NPU/QPS
+	MetricType *string `json:"metric_type,omitempty"`
+
+	// **参数解释：** 指标扩缩容期望值 **取值范围：** 1-100整数
+	MetricValue *int32 `json:"metric_value,omitempty"`
 }
 
 func (o HpaRule) String() string {

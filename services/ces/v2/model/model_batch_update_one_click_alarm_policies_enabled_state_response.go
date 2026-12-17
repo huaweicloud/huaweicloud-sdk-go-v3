@@ -9,7 +9,7 @@ import (
 // BatchUpdateOneClickAlarmPoliciesEnabledStateResponse Response Object
 type BatchUpdateOneClickAlarmPoliciesEnabledStateResponse struct {
 
-	// 成功启停的告警规则策略ID列表
+	// **参数解释**： 成功启停的告警规则策略ID列表。
 	AlarmPolicyIds *[]string `json:"alarm_policy_ids,omitempty"`
 	HttpStatusCode int       `json:"-"`
 }

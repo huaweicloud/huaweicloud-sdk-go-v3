@@ -17,7 +17,7 @@ type NetworkCreationRequest struct {
 
 	Metadata *NetworkMetadataCreation `json:"metadata"`
 
-	Spec *NetworkSpec `json:"spec"`
+	Spec *NetworkSpecCreation `json:"spec"`
 }
 
 func (o NetworkCreationRequest) String() string {

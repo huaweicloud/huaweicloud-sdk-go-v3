@@ -8,8 +8,9 @@ import (
 
 // BatchDeleteRecordSetsResponse Response Object
 type BatchDeleteRecordSetsResponse struct {
+	Links *Link `json:"links,omitempty"`
 
-	// **参数解释：** 记录集列表信息。 **取值范围：** 不涉及。
+	// **参数解释：** 记录集列表信息。 该字段为数组，每个元素包含记录集ID、名称、类型、TTL及解析记录值列表等字段。
 	Recordsets *[]RecordsetData `json:"recordsets,omitempty"`
 
 	Metadata       *Metadata `json:"metadata,omitempty"`

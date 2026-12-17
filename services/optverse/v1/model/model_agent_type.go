@@ -9,7 +9,7 @@ import (
 	"strings"
 )
 
-// AgentType **参数解释**： 助手类型。 **约束限制**： 不涉及 **取值范围**： * optverse：天筹工具链 * predict：预测工具链 * vrp：路径规划工具链 * demand：需求助手 **默认取值**： 不涉及
+// AgentType **参数解释**： 助手类型。 **约束限制**： 不涉及 **取值范围**： * optverse：天筹工具链 * predict：预测工具链 * demand：需求助手 **默认取值**： 不涉及
 type AgentType struct {
 	value string
 }
@@ -17,7 +17,6 @@ type AgentType struct {
 type AgentTypeEnum struct {
 	OPTVERSE AgentType
 	PREDICT  AgentType
-	VRP      AgentType
 	DEMAND   AgentType
 }
 
@@ -28,9 +27,6 @@ func GetAgentTypeEnum() AgentTypeEnum {
 		},
 		PREDICT: AgentType{
 			value: "predict",
-		},
-		VRP: AgentType{
-			value: "vrp",
 		},
 		DEMAND: AgentType{
 			value: "demand",

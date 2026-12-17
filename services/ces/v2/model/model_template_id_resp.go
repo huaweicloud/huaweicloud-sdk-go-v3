@@ -6,7 +6,7 @@ import (
 	"strings"
 )
 
-// TemplateIdResp **参数解释**： 告警模板的ID。 **取值范围**： 以at开头，后跟字母、数字，长度为[2,64]个字符。
+// TemplateIdResp **参数解释**： 告警模板的ID。 **取值范围**： 以at开头，后跟字母、数字，长度为2到64个字符。
 type TemplateIdResp struct {
 }
 

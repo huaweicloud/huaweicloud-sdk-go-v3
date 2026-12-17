@@ -64,10 +64,10 @@ type IntranetConnectionInfo struct {
 	PoolId *string `json:"pool_id,omitempty"`
 
 	// **参数解释：** 创建时间。 **取值范围：** 不涉及。
-	CreateAt *string `json:"create_at,omitempty"`
+	CreateAt *int64 `json:"create_at,omitempty"`
 
 	// **参数解释：** 修改时间。 **取值范围：** 不涉及。
-	UpdateAt *string `json:"update_at,omitempty"`
+	UpdateAt *int64 `json:"update_at,omitempty"`
 }
 
 func (o IntranetConnectionInfo) String() string {

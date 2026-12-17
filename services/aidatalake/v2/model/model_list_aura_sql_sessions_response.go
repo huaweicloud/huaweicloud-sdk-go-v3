@@ -16,8 +16,10 @@ type ListAuraSqlSessionsResponse struct {
 	Total *int32 `json:"total,omitempty"`
 
 	// **参数解释**：Session列表。
-	Sessions       *[]SqlSessionInfo `json:"sessions,omitempty"`
-	HttpStatusCode int               `json:"-"`
+	Sessions *[]SqlSessionInfo `json:"sessions,omitempty"`
+
+	XRequestId     *string `json:"X-Request-Id,omitempty"`
+	HttpStatusCode int     `json:"-"`
 }
 
 func (o ListAuraSqlSessionsResponse) String() string {

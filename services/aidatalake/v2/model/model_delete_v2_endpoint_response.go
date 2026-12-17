@@ -12,7 +12,7 @@ type DeleteV2EndpointResponse struct {
 	// **参数解释**：端点ID。 **取值范围**：长度为1~36的英文字符、数字和中划线的组合。
 	EndpointId *string `json:"endpoint_id,omitempty"`
 
-	XRequestId     *string `json:"X-request-id,omitempty"`
+	XRequestId     *string `json:"X-Request-Id,omitempty"`
 	HttpStatusCode int     `json:"-"`
 }
 

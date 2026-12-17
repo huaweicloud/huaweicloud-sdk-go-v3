@@ -24,7 +24,7 @@ type StopInferServiceResponse struct {
 	// **参数解释：** 部署方式。 **取值范围：** - SINGLE：单机单卡。 - MULTI：多机多卡。
 	DeployType *string `json:"deploy_type,omitempty"`
 
-	// **参数解释：** 服务当前状态。 **取值范围：** - DEPLOYING：部署中 。 - FAILED：失败 。 - STOPPED：停止。 - RUNNING：运行中。 - DELETING：删除中 。 - STOPPING：停止中 。 - CONCERNING：告警 。 - UPGRADING：升级中 。 - ERROR：异常 。 - INIT：待部署。
+	// **参数解释：** 服务当前状态。 **取值范围：** - INIT：待部署。 - CREATING：创建中 。 - QUEUE：排队中 。 - DEPLOYING：部署中 。 - FAILED：失败 。 - STOPPED：停止。 - RUNNING：运行中。 - DELETING：删除中 。 - STOPPING：停止中 。 - CONCERNING：告警 。 - UPGRADING：升级中 。 - ERROR：异常 。
 	Status *string `json:"status,omitempty"`
 
 	// **参数解释：** 在线服务失败原因。 **取值范围：** 不涉及。
@@ -48,10 +48,10 @@ type StopInferServiceResponse struct {
 	Schedule *[]ScheduleConfigResponse `json:"schedule,omitempty"`
 
 	// **参数解释：** 创建时间，根据创建时的当前时间自动生成。 **取值范围：** 毫秒级时间戳，13位数字，如1609459200000。
-	CreateAt *string `json:"create_at,omitempty"`
+	CreateAt *int64 `json:"create_at,omitempty"`
 
 	// **参数解释：** 更新时间，根据更新时的当前时间自动生成。 **取值范围：** 毫秒级时间戳，13位数字，如1609459200000。
-	UpdateAt *string `json:"update_at,omitempty"`
+	UpdateAt *int64 `json:"update_at,omitempty"`
 
 	// **参数解释：** 模型类型。 **取值范围：** - TEXT_GENERATION：文本生成 - IMAGE_UNDERSTANDING：图像理解 - VIDEO_GENERATION：视频生成 - IMAGE_GENERATION：图像生成 - RERANK：重排序 - VECTOR_MODEL：向量模型 - EMBEDDING：Embedding嵌入
 	TaskType *string `json:"task_type,omitempty"`

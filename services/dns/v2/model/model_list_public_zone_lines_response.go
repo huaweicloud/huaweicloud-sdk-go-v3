@@ -10,7 +10,7 @@ import (
 type ListPublicZoneLinesResponse struct {
 	Links *PageLink `json:"links,omitempty"`
 
-	// **参数解释：** 查询公网域名的线路列表响应。 **取值范围：** 不涉及。
+	// **参数解释：** 查询公网域名的线路列表响应。 该字段为数组，每个元素包含线路、线路名称及创建时间。
 	Lines *[]PublicZoneLines `json:"lines,omitempty"`
 
 	Metadata       *Metadata `json:"metadata,omitempty"`

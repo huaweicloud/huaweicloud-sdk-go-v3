@@ -23,6 +23,12 @@ type NodeResource struct {
 
 	// **参数解释**：节点的snt9型NPU卡数量。 **取值范围**：不涉及。
 	HuaweiComAscendSnt9 *string `json:"huawei.com/ascend-snt9,omitempty"`
+
+	// **参数解释**：昇腾1980节点的NPU资源量，包括ascend-1980。 **取值范围**：不涉及。
+	HuaweiComAscend1980 *string `json:"huawei.com/ascend-1980,omitempty"`
+
+	// **参数解释**：节点上加速卡的物理卡数量。 **取值范围**：不涉及。
+	Card *string `json:"card,omitempty"`
 }
 
 func (o NodeResource) String() string {

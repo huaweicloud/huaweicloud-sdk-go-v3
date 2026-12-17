@@ -15,7 +15,7 @@ type ListV2TagResourcesResponse struct {
 	// **参数解释**：资源实例总数。 **取值范围**：0~2147483647。
 	TotalCount *int32 `json:"total_count,omitempty"`
 
-	XRequestId     *string `json:"X-request-id,omitempty"`
+	XRequestId     *string `json:"X-Request-Id,omitempty"`
 	HttpStatusCode int     `json:"-"`
 }
 

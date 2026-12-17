@@ -15,7 +15,7 @@ type CreateAuraDataframeJobResponse struct {
 	// **参数解释**：作业状态。  **约束限制**：不涉及。 **取值范围**：不涉及 **默认取值**：不涉及。
 	Status *string `json:"status,omitempty"`
 
-	XRequestId     *string `json:"X-request-id,omitempty"`
+	XRequestId     *string `json:"X-Request-Id,omitempty"`
 	HttpStatusCode int     `json:"-"`
 }
 

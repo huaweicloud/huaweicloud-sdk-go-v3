@@ -11,7 +11,7 @@ import (
 
 type BatchCreateInvocationRequestBody struct {
 
-	// **参数解释**: 主机id列表（INSTALL和UPDATE时必须） **取值范围**: 数组长度范围为[1,100]
+	// **参数解释**: 主机id列表（INSTALL和UPDATE时如果不传，则进行全量安装/升级。） **取值范围**: 数组长度范围为[0,100]
 	InstanceIds *[]string `json:"instance_ids,omitempty"`
 
 	// **参数解释**: 任务类型 **取值范围**: - INSTALL：安装 - UPDATE：升级 - ROLLBACK：回滚 - RETRY：重试 - SET_REMOTE_INSTALLER：设置远程安装主机 - REMOTE_INSTALL：执行远程安装

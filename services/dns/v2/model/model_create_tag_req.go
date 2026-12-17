@@ -6,8 +6,9 @@ import (
 	"strings"
 )
 
+// CreateTagReq **参数解释：** 为指定实例添加标签请求，包含待添加的资源标签。 **约束限制：** 不涉及。
 type CreateTagReq struct {
-	Tag *Tag `json:"tag"`
+	Tag *TagReq `json:"tag"`
 }
 
 func (o CreateTagReq) String() string {

@@ -9,40 +9,40 @@ import (
 	"strings"
 )
 
-// ExtendInfoResp **参数解释** 看板相关拓展信息
+// ExtendInfoResp **参数解释**： 看板相关拓展信息
 type ExtendInfoResp struct {
 
-	// **参数解释** 表示指标聚合方式 **取值范围** 枚举值： - average 平均值 - min 最小值 - max 最大值 - sum 求和值
+	// **参数解释**： 表示指标聚合方式。 **取值范围**： - average：平均值 - min：最小值 - max：最大值 - sum：求和值
 	Filter *ExtendInfoRespFilter `json:"filter,omitempty"`
 
-	// **参数解释** 表示指标聚合周期 **取值范围** - 1 原始值 - 60 一分钟 - 300 5分钟 - 1200 20分钟 - 3600 1小时 - 14400 4小时 - 86400 1天
+	// **参数解释**： 表示指标聚合周期。 **取值范围**： - 1：原始值 - 60：一分钟 - 300：5分钟 - 1200：20分钟 - 3600：1小时 - 14400：4小时 - 86400：1天
 	Period *string `json:"period,omitempty"`
 
-	// **参数解释** 展示时间 **取值范围** 枚举值： - 0 自定义时间 - 5 5分钟 - 15 15分钟 - 30 30分钟 - 60 1小时 - 120 2小时 - 180 3小时 - 720 12小时 - 1440 24小时 - 10080 7天 - 43200 30天
+	// **参数解释**： 展示时间。 **取值范围**： - 0：自定义时间 - 5：5分钟 - 15：15分钟 - 30：30分钟 - 60：1小时 - 120：2小时 - 180：3小时 - 720：12小时 - 1440：24小时 - 10080：7天 - 43200：30天
 	DisplayTime *ExtendInfoRespDisplayTime `json:"display_time,omitempty"`
 
-	// **参数解释** 刷新时间 **取值范围** 枚举值： - 0 不刷新 - 10 10秒 - 60 1分钟 - 300 5分钟 - 1200 20分钟
+	// **参数解释**： 刷新时间。 **取值范围**： - 0：不刷新 - 10：10秒 - 60：1分钟 - 300：5分钟 - 1200：20分钟
 	RefreshTime *ExtendInfoRespRefreshTime `json:"refresh_time,omitempty"`
 
-	// **参数解释** 开始时间 **取值范围** 时间戳取值为[0,9999999999999]
+	// **参数解释**： 开始时间。 **取值范围**： 时间戳取值为0到9999999999999。
 	From *int64 `json:"from,omitempty"`
 
-	// **参数解释** 结束时间 **取值范围** 时间戳取值为[0,9999999999999]
+	// **参数解释**： 结束时间。 **取值范围**： 时间戳取值为0到9999999999999。
 	To *int64 `json:"to,omitempty"`
 
-	// **参数解释** 监控大屏背景颜色 **取值范围** 背景颜色长度最长为100个字符
+	// **参数解释**： 监控大屏背景颜色。 **取值范围**： 背景颜色长度最长为100个字符。
 	ScreenColor *string `json:"screen_color,omitempty"`
 
-	// **参数解释** 监控大屏是否自动切换 **取值范围** - true 是 - false 否
+	// **参数解释**： 监控大屏是否自动切换。 **取值范围**： - true：是 - false：否
 	EnableScreenAutoPlay *bool `json:"enable_screen_auto_play,omitempty"`
 
-	// **参数解释**  监控大屏自动切换时间间隔  **取值范围**  枚举值：  - 10000 10秒  - 30000 30秒  - 60000 1分钟
+	// **参数解释**： 监控大屏自动切换时间间隔。 **取值范围**： - 10000：10秒 - 30000：30秒 - 60000：1分钟
 	TimeInterval *ExtendInfoRespTimeInterval `json:"time_interval,omitempty"`
 
-	// **参数解释** 是否开启图例 **取值范围** - true 是 - false 否
+	// **参数解释**： 是否开启图例。 **取值范围**： - true：是 - false：否
 	EnableLegend *bool `json:"enable_legend,omitempty"`
 
-	// **参数解释** 大屏展示视图数量 **取值范围** 视图数量为[0,65535]
+	// **参数解释**： 大屏展示视图数量。 **取值范围**： 视图数量为0到65535。
 	FullScreenWidgetNum *int32 `json:"full_screen_widget_num,omitempty"`
 }
 

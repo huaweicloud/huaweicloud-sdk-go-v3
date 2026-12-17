@@ -32,6 +32,9 @@ type ResourceExtendParams struct {
 
 	// **参数解释**：用户指定的节点池名称。最小长度为2，最大长度为50的小写字母、中划线-、数字组成，由小写字母开头，不能以-，-default结尾。 **取值范围**：不涉及
 	NodePoolName *string `json:"nodePoolName,omitempty"`
+
+	// **参数解释**：支持的指定超平面网络，非超节点时不涉及。 **取值范围**：不涉及。
+	HyperinstanceGroup *string `json:"hyperinstanceGroup,omitempty"`
 }
 
 func (o ResourceExtendParams) String() string {

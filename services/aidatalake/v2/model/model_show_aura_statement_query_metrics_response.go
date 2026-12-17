@@ -8,8 +8,10 @@ import (
 
 // ShowAuraStatementQueryMetricsResponse Response Object
 type ShowAuraStatementQueryMetricsResponse struct {
-	Body           *[]StatementQueryMetrics `json:"body,omitempty"`
-	HttpStatusCode int                      `json:"-"`
+	Body *[]StatementQueryMetrics `json:"body,omitempty"`
+
+	XRequestId     *string `json:"X-Request-Id,omitempty"`
+	HttpStatusCode int     `json:"-"`
 }
 
 func (o ShowAuraStatementQueryMetricsResponse) String() string {

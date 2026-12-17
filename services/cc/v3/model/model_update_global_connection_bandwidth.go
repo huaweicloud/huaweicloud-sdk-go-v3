@@ -32,6 +32,9 @@ type UpdateGlobalConnectionBandwidth struct {
 
 	// 功能说明：线路规格编码UUID。
 	SpecCodeId *string `json:"spec_code_id,omitempty"`
+
+	// 功能说明：是否回调同步接口 取值范围： - true-回调 - false-不回调
+	Notify *bool `json:"notify,omitempty"`
 }
 
 func (o UpdateGlobalConnectionBandwidth) String() string {

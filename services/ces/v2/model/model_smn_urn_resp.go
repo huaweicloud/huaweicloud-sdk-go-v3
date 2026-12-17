@@ -6,7 +6,7 @@ import (
 	"strings"
 )
 
-// SmnUrnResp **参数解释**： 通知组、通知对象对应的SMN主题URN。 **取值范围**： 只能包含字母、数字、“-”、“_” 、“:”。
+// SmnUrnResp **参数解释**： 联系组、通知对象对应的SMN主题URN。 **取值范围**： 只能包含字母、数字、“-”、“_” 、“:”。
 type SmnUrnResp struct {
 }
 

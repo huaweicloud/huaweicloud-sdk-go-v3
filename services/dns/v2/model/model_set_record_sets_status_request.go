@@ -9,7 +9,7 @@ import (
 // SetRecordSetsStatusRequest Request Object
 type SetRecordSetsStatusRequest struct {
 
-	// **参数解释：** 记录集ID。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+	// **参数解释：** 记录集ID。 获取方式：通过查询租户记录集列表（ListRecordSetsWithLine）接口获取。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
 	RecordsetId string `json:"recordset_id"`
 
 	Body *SetRecordSetsStatusRequestBody `json:"body,omitempty"`

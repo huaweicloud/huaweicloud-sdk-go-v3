@@ -10,10 +10,10 @@ import (
 type ListInferDeploymentInstancesRequest struct {
 
 	// **参数解释：** 服务唯一id
-	Id string `json:"id"`
+	ServiceId string `json:"service_id"`
 
-	// **参数解释：** 服务部署名字，可以为all
-	Name string `json:"name"`
+	// **参数解释：** 服务部署id，可以为all
+	DeploymentId string `json:"deployment_id"`
 
 	// **参数解释：** 服务实例状态，一次支持多种状态筛选，多种状态以\",\"连接，不能存在空格。默认不过滤。取值范围有4种RUNNING（运行中）、ERROR（错误）、INIT（初始化）、DELETED（已删除)。 **约束限制：** 不涉及。
 	Status *[]string `json:"status,omitempty"`

@@ -9,7 +9,7 @@ import (
 // ListEndpointVpcsResponse Response Object
 type ListEndpointVpcsResponse struct {
 
-	// 终端节点VPC列表。
+	// **参数解释：** 终端节点VPC列表。 该字段为数组，每个元素包含VPC ID及入站/出站终端节点数量。
 	Vpcs *[]VpcsData `json:"vpcs,omitempty"`
 
 	Metadata       *Metadata `json:"metadata,omitempty"`

@@ -24,6 +24,9 @@ type NodeEvent struct {
 	// **参数解释**：实例类型。 **取值范围**：不涉及。
 	InstanceType *string `json:"instanceType,omitempty"`
 
+	// **参数解释**：节点私有IP。 **取值范围**：不涉及。
+	PrivateIp *string `json:"privateIp,omitempty"`
+
 	// **参数解释**：底层实例Id。 **取值范围**：不涉及。
 	UnderLyingInstanceId *string `json:"underLyingInstanceId,omitempty"`
 

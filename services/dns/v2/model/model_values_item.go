@@ -6,10 +6,10 @@ import (
 	"strings"
 )
 
-// ValuesItem **参数解释：** 版本对象。 **取值范围：** 不涉及。
+// ValuesItem **参数解释：** 版本对象。
 type ValuesItem struct {
 
-	// **参数解释：** 所有版本列表。 **取值范围：** 不涉及。
+	// **参数解释：** 所有版本列表。 该字段为数组，每个元素为一个API版本信息，包含版本号、版本状态及指向该版本的URL链接等。
 	Values *[]ListApiVersionsItem `json:"values,omitempty"`
 }
 

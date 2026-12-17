@@ -16,7 +16,9 @@ type ListAuraSessionStatementRecordsResponse struct {
 	CurrentCount *int32 `json:"current_count,omitempty"`
 
 	// **参数解释**：下一页查询marker值，若为空表示当前已是最后一页。 **取值范围**：长度为1~64个字符，支持大小写英文字母、数字、连字符。
-	NextMarker     *string `json:"next_marker,omitempty"`
+	NextMarker *string `json:"next_marker,omitempty"`
+
+	XRequestId     *string `json:"X-Request-Id,omitempty"`
 	HttpStatusCode int     `json:"-"`
 }
 

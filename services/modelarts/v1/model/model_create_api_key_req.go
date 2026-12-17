@@ -20,6 +20,9 @@ type CreateApiKeyReq struct {
 
 	// **参数解释：** api-key生效范围。 **约束限制：** 不涉及。 **取值范围：** - USER：表示生效范围为用户级别，可以访问该用户创建的所有在线服务。 - SERVICE：表示生效范围为单个服务，可以访问绑定该api-key的在线服务。 **默认取值：** 不涉及。
 	Scope CreateApiKeyReqScope `json:"scope"`
+
+	// **参数解释：** 工作空间ID。[获取方法请参见[查询工作空间列表](ListWorkspace.xml)。](tag:hc)未创建工作空间时默认值为\"0\"，存在创建并使用的工作空间，以实际取值为准。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** \"0\"。
+	WorkspaceId *string `json:"workspace_id,omitempty"`
 }
 
 func (o CreateApiKeyReq) String() string {

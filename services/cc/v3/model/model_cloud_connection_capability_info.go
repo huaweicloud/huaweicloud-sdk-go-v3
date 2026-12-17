@@ -32,8 +32,8 @@ type CloudConnectionCapabilityInfo struct {
 	// 租户支持的区域列表。
 	SupportRegions []string `json:"support_regions"`
 
-	// 租户支持的Site列表。
-	SupportSites []string `json:"support_sites"`
+	// 租户支持的列表。
+	SupportList []string `json:"support_list"`
 
 	ResourceType *CloudConnectionCapabilityKeyEnum `json:"resource_type,omitempty"`
 }

@@ -1,6 +1,7 @@
 package model
 
 import (
+	"github.com/huaweicloud/huaweicloud-sdk-go-v3/core/sdktime"
 	"github.com/huaweicloud/huaweicloud-sdk-go-v3/core/utils"
 
 	"strings"
@@ -24,8 +25,8 @@ type ModelAssetRsp struct {
 	// **参数解释**： 资产对外版本。 **约束限制**： 不涉及 **取值范围**： 不涉及 **默认取值**： 不涉及
 	ExternalVersion string `json:"external_version"`
 
-	// **参数解释**： 对外是否可见。 **约束限制**： 不涉及 **取值范围**： * 1：可见 * 0：不可见 **默认取值**： 不涉及
-	IsAvailable string `json:"is_available"`
+	// **参数解释**： 对外是否可见。 **约束限制**： 不涉及 **取值范围**： * true：可见 * false：不可见 **默认取值**： 不涉及
+	IsAvailable bool `json:"is_available"`
 
 	// **参数解释**： OBS存储位置。 **约束限制**： 不涉及 **取值范围**： 不涉及 **默认取值**： 不涉及
 	AssetLocation string `json:"asset_location"`
@@ -45,14 +46,14 @@ type ModelAssetRsp struct {
 	// **参数解释**： 资产来源。 **约束限制**： 不涉及 **取值范围**： * Preset：预置 * AIGallery：订阅 * Import：导入 * Publish：发布 **默认取值**： 不涉及
 	AssetSource string `json:"asset_source"`
 
-	// **参数解释**： 资产应用场景，多个场景以英文逗号分隔。 **约束限制**： 不涉及 **取值范围**： 不涉及 **默认取值**： 不涉及
-	AssetActions string `json:"asset_actions"`
+	// **参数解释**： 资产应用场景。 **约束限制**： 不涉及 **取值范围**： 不涉及 **默认取值**： 不涉及
+	AssetActions []string `json:"asset_actions"`
 
-	// **参数解释**： 更新时间（毫秒时间戳）。 **约束限制**： 不涉及 **取值范围**： 不涉及 **默认取值**： 不涉及
-	UpdateTime int64 `json:"update_time"`
+	// **参数解释**： 更新时间。 **约束限制**： 不涉及 **取值范围**： 不涉及 **默认取值**： 不涉及
+	UpdateTime *sdktime.SdkTime `json:"update_time"`
 
-	// **参数解释**： 创建时间（毫秒时间戳）。 **约束限制**： 不涉及 **取值范围**： 不涉及 **默认取值**： 不涉及
-	CreateTime int64 `json:"create_time"`
+	// **参数解释**： 创建时间。 **约束限制**： 不涉及 **取值范围**： 不涉及 **默认取值**： 不涉及
+	CreateTime *sdktime.SdkTime `json:"create_time"`
 
 	// **参数解释**： 模型创建者名称。 **约束限制**： 不涉及 **取值范围**： 不涉及 **默认取值**： 不涉及
 	Creator *string `json:"creator,omitempty"`

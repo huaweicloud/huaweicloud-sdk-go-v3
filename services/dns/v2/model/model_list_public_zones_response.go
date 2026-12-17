@@ -10,7 +10,7 @@ import (
 type ListPublicZonesResponse struct {
 	Links *PageLink `json:"links,omitempty"`
 
-	// **参数解释：** 查询公网域名的列表响应。 **取值范围：** 不涉及。
+	// **参数解释：** 公网域名列表。该字段为数组，每个元素包含域名的ID、名称、状态、描述等信息。
 	Zones *[]PublicZoneResp `json:"zones,omitempty"`
 
 	Metadata       *Metadata `json:"metadata,omitempty"`

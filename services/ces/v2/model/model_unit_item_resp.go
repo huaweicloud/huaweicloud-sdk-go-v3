@@ -6,7 +6,7 @@ import (
 	"strings"
 )
 
-// UnitItemResp **参数解释** 单位 **取值范围** 长度为[0,32]个字符
+// UnitItemResp **参数解释**： 单位。 **取值范围**： 长度为0到32个字符。
 type UnitItemResp struct {
 }
 

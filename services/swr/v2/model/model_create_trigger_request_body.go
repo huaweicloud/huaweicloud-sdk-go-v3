@@ -39,7 +39,7 @@ type CreateTriggerRequestBody struct {
 	// 触发器名
 	Name string `json:"name"`
 
-	// 触发器类型，cce、cci，默认为cce
+	// 触发器类型，cce、cci、cce-autopilot，默认为cce
 	TriggerMode *string `json:"trigger_mode,omitempty"`
 
 	// 触发条件，all、tag、regular

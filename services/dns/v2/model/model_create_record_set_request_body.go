@@ -6,6 +6,7 @@ import (
 	"strings"
 )
 
+// CreateRecordSetRequestBody **参数解释：** 创建记录集请求，包含记录集名称、类型、TTL及解析记录值等信息。 **约束限制：** 不涉及。
 type CreateRecordSetRequestBody struct {
 
 	// **参数解释：** 域名，后缀需以zone name结束且为FQDN（Fully Qualified Domain Name，全称域名），即以“.”结束的完整主机名。 如“www.example.com.”。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
@@ -23,11 +24,11 @@ type CreateRecordSetRequestBody struct {
 	// **参数解释：** 解析记录在本地DNS服务器的缓存时间，缓存时间越长更新生效越慢，以秒为单位。 如果您的服务地址经常更换，建议TTL值设置相对小些，反之，建议设置相对大些。 **约束限制：** 不涉及。 **取值范围：** 1~2147483647。 **默认取值：** 300
 	Ttl *int32 `json:"ttl,omitempty"`
 
-	// **参数解释：** 解析记录的值。不同类型解析记录对应的值的规则不同。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
+	// **参数解释：** 解析记录的值。不同类型解析记录对应的值的规则不同。 该字段为字符串数组，每个元素为一条解析记录值。 **约束限制：** 不涉及。
 	Records []string `json:"records"`
 
-	// **参数解释：** 资源标签。 **约束限制：** 不涉及。 **取值范围：** 不涉及。 **默认取值：** 不涉及。
-	Tags *[]Tag `json:"tags,omitempty"`
+	// **参数解释：** 资源标签。 该字段为数组，每个元素包含标签键和标签值，用于资源标签的分类管理与筛选。 **约束限制：** 最多可以添加20个标签。
+	Tags *[]TagReq `json:"tags,omitempty"`
 }
 
 func (o CreateRecordSetRequestBody) String() string {

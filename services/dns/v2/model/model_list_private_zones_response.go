@@ -12,9 +12,11 @@ type ListPrivateZonesResponse struct {
 
 	Metadata *Metadata `json:"metadata,omitempty"`
 
-	// **参数解释：** 域名列表信息。 **取值范围：** 不涉及。
-	Zones          *[]PrivateZoneResp `json:"zones,omitempty"`
-	HttpStatusCode int                `json:"-"`
+	// **参数解释：** 域名列表信息。 该字段为数组，每个元素包含域名ID、名称、类型及状态等。
+	Zones *[]PrivateZoneResp `json:"zones,omitempty"`
+
+	PageInfo       *PageInfo `json:"page_info,omitempty"`
+	HttpStatusCode int       `json:"-"`
 }
 
 func (o ListPrivateZonesResponse) String() string {

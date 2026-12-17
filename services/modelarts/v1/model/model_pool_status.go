@@ -29,6 +29,11 @@ type PoolStatus struct {
 	Root *string `json:"root,omitempty"`
 
 	Clusters *PoolStatusClusters `json:"clusters,omitempty"`
+
+	NodeFragmentation *NodeFragmentation `json:"nodeFragmentation,omitempty"`
+
+	// 按节点池统计节点碎片。
+	NodePoolFragmentation *[]NodeFragmentation `json:"nodePoolFragmentation,omitempty"`
 }
 
 func (o PoolStatus) String() string {

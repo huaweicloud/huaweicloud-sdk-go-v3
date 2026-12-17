@@ -17,16 +17,16 @@ type InvocationInfo struct {
 	// **参数解释**: 主机id **取值范围**: 1到64个字符的字符串，且只包含字母、数字和连字符
 	InstanceId *string `json:"instance_id,omitempty"`
 
-	// **参数解释**: 主机名称 **取值范围**: 字符串长度范围为[1,128]
+	// **参数解释**: 主机名称，例如\"test-agent\" **取值范围**: 字符串长度范围为[1,128]
 	InstanceName *string `json:"instance_name,omitempty"`
 
 	// **参数解释**: 主机类型，仅支持ECS弹性云服务器和BMS裸金属服务器 **取值范围**: - ECS: 弹性云服务器 - BMS：裸金属服务器
 	InstanceType *InvocationInfoInstanceType `json:"instance_type,omitempty"`
 
-	// **参数解释**: 内网ip列表
+	// **参数解释**: 内网ip列表 **约束限制**: 不涉及 **取值范围**: 数组长度范围为[0,10]，每个元素为仅由数字(0-9)和小数点(.)组成的字符串，字符串长度为[1,15] **默认取值**: 不涉及
 	IntranetIps *[]string `json:"intranet_ips,omitempty"`
 
-	// **参数解释**: 弹性公网ip列表
+	// **参数解释**: 弹性公网ip列表 **约束限制**: 不涉及 **取值范围**: 数组长度范围为[0,10]，每个元素为仅由数字(0-9)和小数点(.)组成的字符串，字符串长度为[1,15] **默认取值**: 不涉及
 	ElasticIps *[]string `json:"elastic_ips,omitempty"`
 
 	// **参数解释**: 任务类型 **取值范围**: - INSTALL：安装 - UPDATE：升级 - ROLLBACK：回滚 - RETRY：重试 - SET_REMOTE_INSTALLER：设置远程安装主机 - REMOTE_INSTALL：执行远程安装
@@ -38,16 +38,16 @@ type InvocationInfo struct {
 	// **参数解释**: 任务对象, 支持telescope监控 **取值范围**: - telescope: 主机监控插件telescope
 	InvocationTarget *InvocationInfoInvocationTarget `json:"invocation_target,omitempty"`
 
-	// **参数解释**: 任务创建时间 **取值范围**: 数字范围为[1111111111111,9999999999999]
+	// **参数解释**: 任务创建时间，UNIX时间戳，单位毫秒 **取值范围**: 数字范围为[1111111111111,9999999999999]
 	CreateTime *int64 `json:"create_time,omitempty"`
 
-	// **参数解释**: 任务更新时间 **取值范围**: 数字范围为[1111111111111,9999999999999]
+	// **参数解释**: 任务更新时间，UNIX时间戳，单位毫秒 **取值范围**: 数字范围为[1111111111111,9999999999999]
 	UpdateTime *int64 `json:"update_time,omitempty"`
 
-	// **参数解释**: 当前版本 **取值范围**: 字符串长度范围为[1,64]
+	// **参数解释**: 当前版本，例如：2.7.4 **取值范围**: 字符串长度范围为[1,64]
 	CurrentVersion *string `json:"current_version,omitempty"`
 
-	// **参数解释**: 目标版本 **取值范围**: 字符串长度范围为[1,64]
+	// **参数解释**: 目标版本，例如：2.7.6 **取值范围**: 字符串长度范围为[1,64]
 	TargetVersion *string `json:"target_version,omitempty"`
 
 	// **参数解释**: 任务执行结果信息 **取值范围**: 字符串长度范围为[1,5000]

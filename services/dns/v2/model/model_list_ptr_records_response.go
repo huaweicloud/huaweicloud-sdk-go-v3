@@ -12,7 +12,7 @@ type ListPtrRecordsResponse struct {
 
 	Metadata *Metadata `json:"metadata,omitempty"`
 
-	// 弹性公网IP的反向解析记录ID列表信息。
+	// **参数解释：** 弹性公网IP的反向解析记录列表，该字段为数组，每个元素包含反向解析记录ID、反向解析记录域名、描述及TTL等字段。
 	Floatingips    *[]ListPtrRecordsFloatingResp `json:"floatingips,omitempty"`
 	HttpStatusCode int                           `json:"-"`
 }

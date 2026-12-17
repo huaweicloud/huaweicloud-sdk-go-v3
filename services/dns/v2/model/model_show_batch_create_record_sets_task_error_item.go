@@ -23,7 +23,7 @@ type ShowBatchCreateRecordSetsTaskErrorItem struct {
 	// **参数解释：** 解析记录的权重。 **取值范围：** 0~1000。
 	Weight *int32 `json:"weight,omitempty"`
 
-	// **参数解释：** 域名解析后的值。 **取值范围：** 不涉及。
+	// **参数解释：** 域名解析后的值。 该字段为字符串数组，每个元素为一条解析记录值。
 	Records *[]string `json:"records,omitempty"`
 
 	// **参数解释：** 记录集状态。 **取值范围：** - ERROR：失败

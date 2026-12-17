@@ -6,10 +6,10 @@ import (
 	"strings"
 )
 
-// MetaDataForAlarmHistoryResp **参数解释** 查询告警历史返回的总条数。
+// MetaDataForAlarmHistoryResp **参数解释**： 查询告警历史返回的总条数。
 type MetaDataForAlarmHistoryResp struct {
 
-	// **参数解释** 查询告警历史返回的总条数。 **取值范围**： 不涉及。
+	// **参数解释**： 查询告警历史返回的总条数。 **取值范围**： 不涉及
 	Total *int32 `json:"total,omitempty"`
 }
 

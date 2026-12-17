@@ -15,7 +15,7 @@ type ListV2ResourceTagsResponse struct {
 	// **参数解释**：系统标签列表，每个元素为一个SystemTag对象，包含key（系统标签键）和value（系统标签值）字段。
 	SysTags *[]SystemTag `json:"sys_tags,omitempty"`
 
-	XRequestId     *string `json:"X-request-id,omitempty"`
+	XRequestId     *string `json:"X-Request-Id,omitempty"`
 	HttpStatusCode int     `json:"-"`
 }
 

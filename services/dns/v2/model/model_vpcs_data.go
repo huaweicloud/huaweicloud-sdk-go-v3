@@ -8,13 +8,13 @@ import (
 
 type VpcsData struct {
 
-	// VPC的ID，UUID形式的一个资源标识。
+	// **参数解释：** VPC的ID。 **取值范围：** 不涉及。
 	Id *string `json:"id,omitempty"`
 
-	// VPC下入站终端节点的数量。
+	// **参数解释：** VPC下入站终端节点的数量。 **取值范围：** 不涉及。
 	InboundEndpointCount *int32 `json:"inbound_endpoint_count,omitempty"`
 
-	// VPC下出站终端节点的数量。
+	// **参数解释：** VPC下出站终端节点的数量。 **取值范围：** 不涉及。
 	OutboundEndpointCount *int32 `json:"outbound_endpoint_count,omitempty"`
 }
 

@@ -12,6 +12,8 @@ type ListSiteNetworkQuotasResponse struct {
 	// 请求ID。
 	RequestId string `json:"request_id"`
 
+	PageInfo *PageInfo `json:"page_info,omitempty"`
+
 	// 分支网络的配额列表。
 	Quotas         []SiteNetworkQuota `json:"quotas"`
 	HttpStatusCode int                `json:"-"`

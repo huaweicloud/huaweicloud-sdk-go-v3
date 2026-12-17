@@ -9,10 +9,10 @@ import (
 // ListFrequencyControlRuleResponse Response Object
 type ListFrequencyControlRuleResponse struct {
 
-	// total
+	// 总数。
 	Total *int32 `json:"total,omitempty"`
 
-	// items
+	// 项目。
 	Items          *[]FrequencyControlRule `json:"items,omitempty"`
 	HttpStatusCode int                     `json:"-"`
 }

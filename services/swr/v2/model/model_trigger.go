@@ -47,7 +47,7 @@ type Trigger struct {
 	// 触发器历史
 	TriggerHistory []TriggerHistories `json:"trigger_history"`
 
-	// 触发器类型，cce、cci
+	// 触发器类型，cce、cci、cce-autopilot
 	TriggerMode string `json:"trigger_mode"`
 
 	// 触发条件，all、tag、regular

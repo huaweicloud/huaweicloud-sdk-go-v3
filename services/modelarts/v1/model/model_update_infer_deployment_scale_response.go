@@ -78,7 +78,7 @@ type UpdateInferDeploymentScaleResponse struct {
 
 	Model *GroupModel `json:"model,omitempty"`
 
-	AdvancedConfig *AdvancedConfig `json:"advanced_config,omitempty"`
+	AdvancedConfig *AdvancedConfigResponse `json:"advanced_config,omitempty"`
 
 	// **参数解释：** 是否开启镜像流量。 **取值范围：** 不涉及。
 	MirrorTrafficEnable *bool `json:"mirror_traffic_enable,omitempty"`
@@ -89,7 +89,7 @@ type UpdateInferDeploymentScaleResponse struct {
 	// **参数解释：** 用户名。 **取值范围：** 不涉及。
 	UserName *string `json:"user_name,omitempty"`
 
-	// **参数解释：** 委托名称。 **取值范围：** 不涉及。
+	// **参数解释：** 作业级委托名称。为空表示未配置作业级委托，运行时使用操作人个人委托。 **取值范围：** 不涉及。
 	AgencyName *string `json:"agency_name,omitempty"`
 
 	// **参数解释：** 最后使用时间。 **取值范围：** 不涉及。
@@ -101,11 +101,17 @@ type UpdateInferDeploymentScaleResponse struct {
 	FrozenInfos *[]FrozenInfo `json:"frozen_infos,omitempty"`
 
 	// **参数解释：** 创建时间，根据创建时的当前时间自动生成。 **取值范围：** 毫秒级时间戳，13位数字
-	CreateAt *sdktime.SdkTime `json:"create_at,omitempty"`
+	CreateAt *int64 `json:"create_at,omitempty"`
 
 	// **参数解释：** 更新时间，根据更新时的当前时间自动生成。 **取值范围：** 毫秒级时间戳，13位数字。
-	UpdateAt       *sdktime.SdkTime `json:"update_at,omitempty"`
-	HttpStatusCode int              `json:"-"`
+	UpdateAt *int64 `json:"update_at,omitempty"`
+
+	// **参数解释：** 资源等待策略开关，true为排队等待，false为立即结束。 **取值范围：** 不涉及。
+	AsyncScheduling *bool `json:"async_scheduling,omitempty"`
+
+	// **参数解释：** 排队序号，有值的时候表示在队列中的排队序号。-1表示排队数量超过20 **取值范围：** 不涉及。
+	SchedulerOrder *string `json:"scheduler_order,omitempty"`
+	HttpStatusCode int     `json:"-"`
 }
 
 func (o UpdateInferDeploymentScaleResponse) String() string {
