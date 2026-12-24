@@ -9,13 +9,13 @@ import (
 // BatchDeleteLoadbalancersResponse Response Object
 type BatchDeleteLoadbalancersResponse struct {
 
-	// **参数解释**：请求ID。  **取值范围**：由数字、小写字母和中划线（-）组成的字符串，自动生成。
+	// **参数解释**： 请求ID。  **取值范围**： 由数字、小写字母和中划线（-）组成的字符串，自动生成。
 	RequestId *string `json:"request_id,omitempty"`
 
-	// 批量删除任务id
+	// **参数解释**： 批量删除任务ID。  **取值范围**： 不涉及。
 	JobId *string `json:"job_id,omitempty"`
 
-	// 待删除的负载均衡器id列表。
+	// **参数解释**： 待删除的负载均衡器id列表。  **取值范围**： 不涉及。
 	LoadbalancerIds *[]string `json:"loadbalancer_ids,omitempty"`
 	HttpStatusCode  int       `json:"-"`
 }

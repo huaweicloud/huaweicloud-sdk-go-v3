@@ -6,7 +6,7 @@ import (
 	"strings"
 )
 
-// RecycleBinPolicyRequestBody **参数解释**：更新回收站配置的请求体。
+// RecycleBinPolicyRequestBody **参数解释**： 更新回收站配置的请求体。 **约束限制**： 不涉及。
 type RecycleBinPolicyRequestBody struct {
 	Policy *RecycleBinPolicy `json:"policy,omitempty"`
 }

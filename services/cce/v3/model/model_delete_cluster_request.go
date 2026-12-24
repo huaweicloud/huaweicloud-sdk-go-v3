@@ -50,6 +50,9 @@ type DeleteClusterRequest struct {
 
 	// 集群下所有包周期节点处理策略， 枚举取值： - reset (保留服务器并重置服务器，数据不保留) - retain （保留服务器不重置服务器，数据保留）
 	PeriodicNodePolicy *DeleteClusterRequestPeriodicNodePolicy `json:"periodic_node_policy,omitempty"`
+
+	// **参数解释：** 是否删除集群备份仓库中存储的备份数据。 **约束限制：** 不涉及 **取值范围：** - true或block：执行删除流程，失败则阻塞后续流程。 - try：执行删除流程，失败则忽略，并继续执行后续流程。 - false或skip：跳过删除流程，默认选项。  **默认取值：** false
+	DeleteBackups *DeleteClusterRequestDeleteBackups `json:"delete_backups,omitempty"`
 }
 
 func (o DeleteClusterRequest) String() string {
@@ -656,6 +659,65 @@ func (c DeleteClusterRequestPeriodicNodePolicy) MarshalJSON() ([]byte, error) {
 }
 
 func (c *DeleteClusterRequestPeriodicNodePolicy) UnmarshalJSON(b []byte) error {
+	myConverter := converter.StringConverterFactory("string")
+	if myConverter == nil {
+		return errors.New("unsupported StringConverter type: string")
+	}
+
+	interf, err := myConverter.CovertStringToInterface(strings.Trim(string(b[:]), "\""))
+	if err != nil {
+		return err
+	}
+
+	if val, ok := interf.(string); ok {
+		c.value = val
+		return nil
+	} else {
+		return errors.New("convert enum data to string error")
+	}
+}
+
+type DeleteClusterRequestDeleteBackups struct {
+	value string
+}
+
+type DeleteClusterRequestDeleteBackupsEnum struct {
+	TRUE  DeleteClusterRequestDeleteBackups
+	BLOCK DeleteClusterRequestDeleteBackups
+	TRY   DeleteClusterRequestDeleteBackups
+	FALSE DeleteClusterRequestDeleteBackups
+	SKIP  DeleteClusterRequestDeleteBackups
+}
+
+func GetDeleteClusterRequestDeleteBackupsEnum() DeleteClusterRequestDeleteBackupsEnum {
+	return DeleteClusterRequestDeleteBackupsEnum{
+		TRUE: DeleteClusterRequestDeleteBackups{
+			value: "true",
+		},
+		BLOCK: DeleteClusterRequestDeleteBackups{
+			value: "block",
+		},
+		TRY: DeleteClusterRequestDeleteBackups{
+			value: "try",
+		},
+		FALSE: DeleteClusterRequestDeleteBackups{
+			value: "false",
+		},
+		SKIP: DeleteClusterRequestDeleteBackups{
+			value: "skip",
+		},
+	}
+}
+
+func (c DeleteClusterRequestDeleteBackups) Value() string {
+	return c.value
+}
+
+func (c DeleteClusterRequestDeleteBackups) MarshalJSON() ([]byte, error) {
+	return utils.Marshal(c.value)
+}
+
+func (c *DeleteClusterRequestDeleteBackups) UnmarshalJSON(b []byte) error {
 	myConverter := converter.StringConverterFactory("string")
 	if myConverter == nil {
 		return errors.New("unsupported StringConverter type: string")

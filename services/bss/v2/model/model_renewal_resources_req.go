@@ -14,7 +14,7 @@ type RenewalResourcesReq struct {
 	// 周期类型： 2：月3：年
 	PeriodType int32 `json:"period_type"`
 
-	// 周期数目： 如果是月，目前支持1-11如果是年，目前支持1-3
+	// 周期数目。如果是月，目前支持1-11 如果是年，目前支持1-5
 	PeriodNum int32 `json:"period_num"`
 
 	// 是否自动支付。 0：否1：是 此参数不携带或携带值为null时，默认值为“0：否”，即不自动支付。

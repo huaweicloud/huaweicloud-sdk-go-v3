@@ -208,6 +208,27 @@ func (c *DataArtsStudioClient) BatchApproveApplyInvoker(request *model.BatchAppr
 	return &BatchApproveApplyInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
+// BatchApproveApprovalOpenApi 批量审批通过工单
+//
+// 第三方审批系统批量回调接口。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *DataArtsStudioClient) BatchApproveApprovalOpenApi(request *model.BatchApproveApprovalOpenApiRequest) (*model.BatchApproveApprovalOpenApiResponse, error) {
+	requestDef := GenReqDefForBatchApproveApprovalOpenApi()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.BatchApproveApprovalOpenApiResponse), nil
+	}
+}
+
+// BatchApproveApprovalOpenApiInvoker 批量审批通过工单
+func (c *DataArtsStudioClient) BatchApproveApprovalOpenApiInvoker(request *model.BatchApproveApprovalOpenApiRequest) *BatchApproveApprovalOpenApiInvoker {
+	requestDef := GenReqDefForBatchApproveApprovalOpenApi()
+	return &BatchApproveApprovalOpenApiInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
 // BatchApproveSecurityApplications 批量审批通过工单
 //
 // 批量审批通过工单
@@ -588,6 +609,27 @@ func (c *DataArtsStudioClient) BatchPublish(request *model.BatchPublishRequest) 
 func (c *DataArtsStudioClient) BatchPublishInvoker(request *model.BatchPublishRequest) *BatchPublishInvoker {
 	requestDef := GenReqDefForBatchPublish()
 	return &BatchPublishInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// BatchRejectApprovalOpenApi 批量审批拒绝工单
+//
+// 第三方审批系统批量回调接口。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *DataArtsStudioClient) BatchRejectApprovalOpenApi(request *model.BatchRejectApprovalOpenApiRequest) (*model.BatchRejectApprovalOpenApiResponse, error) {
+	requestDef := GenReqDefForBatchRejectApprovalOpenApi()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.BatchRejectApprovalOpenApiResponse), nil
+	}
+}
+
+// BatchRejectApprovalOpenApiInvoker 批量审批拒绝工单
+func (c *DataArtsStudioClient) BatchRejectApprovalOpenApiInvoker(request *model.BatchRejectApprovalOpenApiRequest) *BatchRejectApprovalOpenApiInvoker {
+	requestDef := GenReqDefForBatchRejectApprovalOpenApi()
+	return &BatchRejectApprovalOpenApiInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
 // BatchRejectSecurityApplications 批量驳回工单

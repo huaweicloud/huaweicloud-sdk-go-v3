@@ -48,6 +48,9 @@ type PoolMetaAnnotations struct {
 	// **参数解释**：资源池包含的逻辑子池的数量。 **约束限制**：不涉及。 **取值范围**：不涉及。 **默认取值**：不涉及。
 	OsModelartsPoolSubpoolsCount *string `json:"os.modelarts.pool/subpools.count,omitempty"`
 
+	// **参数解释**：资源池的弹性配额，值为 JSON 字符串（与同名注解同义）。其中 flavors[].name 已映射为规格展示名，与 spec.resources[].flavor 口径一致。 **约束限制**：仅配置了弹性配额的父池返回；子池或未配置弹性配额的资源池不返回该字段。配额注解非法时返回注解原文。 **取值范围**：不涉及。 **默认取值**：不涉及。
+	OsModelartsIoPoolElasticQuota *string `json:"os.modelarts.io/pool.elastic.quota,omitempty"`
+
 	// **参数解释**：资源池的租户账号 **约束限制**：不涉及。 **取值范围**：不涉及。 **默认取值**：不涉及。
 	OsModelartsTenantDomainName *string `json:"os.modelarts/tenant.domain.name,omitempty"`
 

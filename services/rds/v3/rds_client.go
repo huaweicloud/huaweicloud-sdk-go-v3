@@ -7552,6 +7552,27 @@ func (c *RdsClient) ValidateInstanceConnectionInvoker(request *model.ValidateIns
 	return &ValidateInstanceConnectionInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
+// CloseAutoSqlLimiting 关闭自治限流
+//
+// 关闭指定实例的自治限流功能。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *RdsClient) CloseAutoSqlLimiting(request *model.CloseAutoSqlLimitingRequest) (*model.CloseAutoSqlLimitingResponse, error) {
+	requestDef := GenReqDefForCloseAutoSqlLimiting()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.CloseAutoSqlLimitingResponse), nil
+	}
+}
+
+// CloseAutoSqlLimitingInvoker 关闭自治限流
+func (c *RdsClient) CloseAutoSqlLimitingInvoker(request *model.CloseAutoSqlLimitingRequest) *CloseAutoSqlLimitingInvoker {
+	requestDef := GenReqDefForCloseAutoSqlLimiting()
+	return &CloseAutoSqlLimitingInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
 // ListSqlStatistics 查询sql统计列表
 //
 // 查询sql统计列表
@@ -7571,6 +7592,27 @@ func (c *RdsClient) ListSqlStatistics(request *model.ListSqlStatisticsRequest) (
 func (c *RdsClient) ListSqlStatisticsInvoker(request *model.ListSqlStatisticsRequest) *ListSqlStatisticsInvoker {
 	requestDef := GenReqDefForListSqlStatistics()
 	return &ListSqlStatisticsInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// OpenAutoSqlLimiting 设置自治限流
+//
+// 设置指定实例的自治限流功能。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *RdsClient) OpenAutoSqlLimiting(request *model.OpenAutoSqlLimitingRequest) (*model.OpenAutoSqlLimitingResponse, error) {
+	requestDef := GenReqDefForOpenAutoSqlLimiting()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.OpenAutoSqlLimitingResponse), nil
+	}
+}
+
+// OpenAutoSqlLimitingInvoker 设置自治限流
+func (c *RdsClient) OpenAutoSqlLimitingInvoker(request *model.OpenAutoSqlLimitingRequest) *OpenAutoSqlLimitingInvoker {
+	requestDef := GenReqDefForOpenAutoSqlLimiting()
+	return &OpenAutoSqlLimitingInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
 // ResetViewSqlStatistics sql统计视图重置

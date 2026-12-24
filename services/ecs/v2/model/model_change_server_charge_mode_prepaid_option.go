@@ -3,6 +3,9 @@ package model
 import (
 	"github.com/huaweicloud/huaweicloud-sdk-go-v3/core/utils"
 
+	"errors"
+	"github.com/huaweicloud/huaweicloud-sdk-go-v3/core/converter"
+
 	"strings"
 )
 
@@ -25,6 +28,9 @@ type ChangeServerChargeModePrepaidOption struct {
 
 	// 是否自动续费。默认值：false
 	AutoRenew *bool `json:"auto_renew,omitempty"`
+
+	// 费用分期模式。
+	FeeInstallMode *ChangeServerChargeModePrepaidOptionFeeInstallMode `json:"fee_install_mode,omitempty"`
 }
 
 func (o ChangeServerChargeModePrepaidOption) String() string {
@@ -34,4 +40,47 @@ func (o ChangeServerChargeModePrepaidOption) String() string {
 	}
 
 	return strings.Join([]string{"ChangeServerChargeModePrepaidOption", string(data)}, " ")
+}
+
+type ChangeServerChargeModePrepaidOptionFeeInstallMode struct {
+	value string
+}
+
+type ChangeServerChargeModePrepaidOptionFeeInstallModeEnum struct {
+	ZERO_PAY ChangeServerChargeModePrepaidOptionFeeInstallMode
+}
+
+func GetChangeServerChargeModePrepaidOptionFeeInstallModeEnum() ChangeServerChargeModePrepaidOptionFeeInstallModeEnum {
+	return ChangeServerChargeModePrepaidOptionFeeInstallModeEnum{
+		ZERO_PAY: ChangeServerChargeModePrepaidOptionFeeInstallMode{
+			value: "zero_pay",
+		},
+	}
+}
+
+func (c ChangeServerChargeModePrepaidOptionFeeInstallMode) Value() string {
+	return c.value
+}
+
+func (c ChangeServerChargeModePrepaidOptionFeeInstallMode) MarshalJSON() ([]byte, error) {
+	return utils.Marshal(c.value)
+}
+
+func (c *ChangeServerChargeModePrepaidOptionFeeInstallMode) UnmarshalJSON(b []byte) error {
+	myConverter := converter.StringConverterFactory("string")
+	if myConverter == nil {
+		return errors.New("unsupported StringConverter type: string")
+	}
+
+	interf, err := myConverter.CovertStringToInterface(strings.Trim(string(b[:]), "\""))
+	if err != nil {
+		return err
+	}
+
+	if val, ok := interf.(string); ok {
+		c.value = val
+		return nil
+	} else {
+		return errors.New("convert enum data to string error")
+	}
 }

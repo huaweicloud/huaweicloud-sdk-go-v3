@@ -97,6 +97,8 @@ type ClusterSpec struct {
 	// **参数解释：** 是否为Autopilot集群。 **约束限制：** 不涉及 **取值范围：** - true: 创建Autopilot类型集群 - false: 创建CCE/Turbo类型集群  **默认取值：** 默认false
 	EnableAutopilot *bool `json:"enableAutopilot,omitempty"`
 
+	OidcProvider *ClusterSpecOidcProvider `json:"oidcProvider,omitempty"`
+
 	// **参数解释：** 是否启用CCE Standard/Turbo集群自动升配功能。 **约束限制：** 当前集群自动升配功能受限开放。 集群支持范围： - 版本范围：v1.27及以上 - 规格范围：cce.s2.*规格的集群支持启用自动升配  **取值范围：** - true: 启用自动升配能力 - false: 禁用自动升配能力  **默认取值：** 默认false
 	EnableAutoResizing *bool `json:"enableAutoResizing,omitempty"`
 

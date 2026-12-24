@@ -8,10 +8,10 @@ import (
 
 type SlowStart struct {
 
-	// **参数解释**：慢启动的开关。  **取值范围**： - true：开启。 - false：关闭。
+	// **参数解释**： 慢启动的开关。  **取值范围**： - true：开启。 - false：关闭。
 	Enable bool `json:"enable"`
 
-	// **参数解释**：慢启动的持续时间。  **取值范围**：30-1200，单位：秒。
+	// **参数解释**： 慢启动的持续时间。  **取值范围**： 30-1200，单位：秒。
 	Duration int32 `json:"duration"`
 }
 

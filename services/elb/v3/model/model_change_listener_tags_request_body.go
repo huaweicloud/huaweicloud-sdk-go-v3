@@ -12,10 +12,10 @@ import (
 // ChangeListenerTagsRequestBody This is a auto create Body Object
 type ChangeListenerTagsRequestBody struct {
 
-	// **参数解释**：操作类型。  **约束限制**：不涉及  **取值范围**： - create：创建标签。 - delete：删除标签。
+	// **参数解释**： 操作类型。  **约束限制**： 不涉及  **取值范围**： - create：创建标签。 - delete：删除标签。  **默认取值**： 不涉及。
 	Action ChangeListenerTagsRequestBodyAction `json:"action"`
 
-	// **参数解释**：要操作的标签列表。  **约束限制**：不涉及
+	// **参数解释**： 要操作的标签列表。  **约束限制**： 不涉及
 	Tags []ChangeResourceTagOption `json:"tags"`
 }
 

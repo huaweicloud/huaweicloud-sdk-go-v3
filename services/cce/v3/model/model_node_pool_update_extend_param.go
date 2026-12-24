@@ -29,6 +29,9 @@ type NodePoolUpdateExtendParam struct {
 
 	// **参数解释**： 节点自定义镜像ID，从IMS控制台获取，需要使用自定义镜像时用此参数。 **约束限制**： 不涉及 [> - 若指定了extendParam中的securityReinforcementType参数为cybersecurity，节点将开启安全等保加固功能，则节点的操作系统类型必须使用HCE2.0。](tag:hws)  **取值范围**： 不涉及 **默认取值**： 不涉及
 	AlphaCceNodeImageID *string `json:"alpha.cce/NodeImageID,omitempty"`
+
+	// **参数解释**： 是否开启云监控（CES）。开启后，节点安装完成时将自动安装 CES Agent，用户可在 CES 控制台查看主机监控指标和告警。  **约束限制**： - 该配置仅在镜像已内置 UniAgent 时生效。部分公共镜像已内置，[例如 Huawei Cloud EulerOS 2.0、Ubuntu 22.04 等，](tag:hws,hws_hk)私有镜像需用户自行内置。 - 更新节点池时，该配置仅对新扩容的节点生效；存量节点需通过重置或滚动升级方式生效。  **取值范围**： - true：开启 CES 监控 - false：关闭 CES 监控  **默认取值**： false
+	EnabledCESMonitoring *bool `json:"enabledCESMonitoring,omitempty"`
 }
 
 func (o NodePoolUpdateExtendParam) String() string {

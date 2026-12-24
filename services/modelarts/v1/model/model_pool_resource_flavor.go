@@ -21,6 +21,8 @@ type PoolResourceFlavor struct {
 	ExtendParams *PoolResourceFlavorExtendParams `json:"extendParams,omitempty"`
 
 	Os *Os `json:"os,omitempty"`
+
+	Driver *NodeDriver `json:"driver,omitempty"`
 }
 
 func (o PoolResourceFlavor) String() string {

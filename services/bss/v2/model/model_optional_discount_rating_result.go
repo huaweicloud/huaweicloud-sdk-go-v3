@@ -12,7 +12,7 @@ type OptionalDiscountRatingResult struct {
 	// 折扣优惠ID。
 	DiscountId *string `json:"discount_id,omitempty"`
 
-	// 总额，即最终优惠后的金额。 amount= official_website_amount - discountAmount。
+	// 总额，即最终优惠后的金额。 amount= official_website_amount - discount_amount。
 	Amount *decimal.Decimal `json:"amount,omitempty"`
 
 	// 包年/包月产品的官网价。
@@ -36,17 +36,20 @@ type OptionalDiscountRatingResult struct {
 	// 产品询价结果，具体参见表5。
 	ProductRatingResults *[]PeriodProductRatingResult `json:"product_rating_results,omitempty"`
 
-	// 分期金额的官网价。  说明： 暂只支持CloudPond产品。
+	// 固定分期价格场景下，分期金额的官网价。
 	InstallmentOfficialWebsiteAmount *string `json:"installment_official_website_amount,omitempty"`
 
-	// 分期金额的折扣价。  说明： 暂只支持CloudPond产品。
+	// 固定分期价格场景下，分期金额的折扣价。
 	InstallmentOfficialDiscountAmount *string `json:"installment_official_discount_amount,omitempty"`
 
-	// 分期金额的成交价。  说明： 分期金额的成交价=分期金额的官网价-分期金额的折扣价。暂只支持CloudPond产品。
+	// 固定分期价格场景下，分期金额的成交价。 说明：分期金额的成交价=分期金额的官网价-分期金额的折扣价。
 	InstallmentAmount *string `json:"installment_amount,omitempty"`
 
-	// 分期付款的周期类型。 2：月 3：年 说明： 暂只支持CloudPond产品。
+	// 分期付款的周期类型。 2：月 3：年
 	InstallmentPeriodType *int32 `json:"installment_period_type,omitempty"`
+
+	// 不固定分期价格场景下，分期金额信息，具体参见表SegmentInstallmentAmount。
+	SegmentInstallmentAmounts *[]SegmentInstallmentAmount `json:"segment_installment_amounts,omitempty"`
 }
 
 func (o OptionalDiscountRatingResult) String() string {

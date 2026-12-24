@@ -56,6 +56,9 @@ type PrePaidServerExtendParam struct {
 
 	// 表示购买的“竞价实例时长”的个数。  - 仅spot_duration_hours>0 时该字段有效。 - spot_duration_hours小于6时，spot_duration_count值必须为1。 - spot_duration_hours等于6时，spot_duration_count大于等于1。  spot_duration_count的最大值由预测系统给出可以从flavor的extra_specs的cond:spot_block:operation:longest_duration_count字段中查询。
 	SpotDurationCount *int32 `json:"spot_duration_count,omitempty"`
+
+	// 费用分期模式。
+	FeeInstallMode *PrePaidServerExtendParamFeeInstallMode `json:"fee_install_mode,omitempty"`
 }
 
 func (o PrePaidServerExtendParam) String() string {
@@ -280,6 +283,49 @@ func (c PrePaidServerExtendParamInterruptionPolicy) MarshalJSON() ([]byte, error
 }
 
 func (c *PrePaidServerExtendParamInterruptionPolicy) UnmarshalJSON(b []byte) error {
+	myConverter := converter.StringConverterFactory("string")
+	if myConverter == nil {
+		return errors.New("unsupported StringConverter type: string")
+	}
+
+	interf, err := myConverter.CovertStringToInterface(strings.Trim(string(b[:]), "\""))
+	if err != nil {
+		return err
+	}
+
+	if val, ok := interf.(string); ok {
+		c.value = val
+		return nil
+	} else {
+		return errors.New("convert enum data to string error")
+	}
+}
+
+type PrePaidServerExtendParamFeeInstallMode struct {
+	value string
+}
+
+type PrePaidServerExtendParamFeeInstallModeEnum struct {
+	ZERO_PAY PrePaidServerExtendParamFeeInstallMode
+}
+
+func GetPrePaidServerExtendParamFeeInstallModeEnum() PrePaidServerExtendParamFeeInstallModeEnum {
+	return PrePaidServerExtendParamFeeInstallModeEnum{
+		ZERO_PAY: PrePaidServerExtendParamFeeInstallMode{
+			value: "zero_pay",
+		},
+	}
+}
+
+func (c PrePaidServerExtendParamFeeInstallMode) Value() string {
+	return c.value
+}
+
+func (c PrePaidServerExtendParamFeeInstallMode) MarshalJSON() ([]byte, error) {
+	return utils.Marshal(c.value)
+}
+
+func (c *PrePaidServerExtendParamFeeInstallMode) UnmarshalJSON(b []byte) error {
 	myConverter := converter.StringConverterFactory("string")
 	if myConverter == nil {
 		return errors.New("unsupported StringConverter type: string")

@@ -9,7 +9,7 @@ import (
 // BatchCreateMembersRequestBody This is a auto create Body Object
 type BatchCreateMembersRequestBody struct {
 
-	// **参数解释**：批量添加member请求参数。  **约束限制**：不涉及
+	// **参数解释**： 批量添加的后端服务器对象列表。  **约束限制**： 不涉及
 	Members []BatchCreateMembersOption `json:"members"`
 }
 

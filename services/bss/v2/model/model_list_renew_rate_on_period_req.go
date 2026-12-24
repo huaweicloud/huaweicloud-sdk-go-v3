@@ -14,7 +14,7 @@ type ListRenewRateOnPeriodReq struct {
 	// 周期类型。2：月 3：年
 	PeriodType int32 `json:"period_type"`
 
-	// 周期数目。如果是月，目前支持1-11 如果是年，目前支持1-3
+	// 周期数目。如果是月，目前支持1-11 如果是年，目前支持1-5
 	PeriodNum int32 `json:"period_num"`
 
 	// 是否包含关联资源一起续费询价。该参数非必填，true:包含。false:不包含。此参数不携带或携带值为空串时，默认值为“false”。

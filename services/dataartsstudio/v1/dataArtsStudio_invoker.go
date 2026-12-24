@@ -149,6 +149,22 @@ func (i *BatchApproveApplyInvoker) Invoke() (*model.BatchApproveApplyResponse, e
 	}
 }
 
+type BatchApproveApprovalOpenApiInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *BatchApproveApprovalOpenApiInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *BatchApproveApprovalOpenApiInvoker) Invoke() (*model.BatchApproveApprovalOpenApiResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.BatchApproveApprovalOpenApiResponse), nil
+	}
+}
+
 type BatchApproveSecurityApplicationsInvoker struct {
 	*invoker.BaseInvoker
 }
@@ -434,6 +450,22 @@ func (i *BatchPublishInvoker) Invoke() (*model.BatchPublishResponse, error) {
 		return nil, err
 	} else {
 		return result.(*model.BatchPublishResponse), nil
+	}
+}
+
+type BatchRejectApprovalOpenApiInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *BatchRejectApprovalOpenApiInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *BatchRejectApprovalOpenApiInvoker) Invoke() (*model.BatchRejectApprovalOpenApiResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.BatchRejectApprovalOpenApiResponse), nil
 	}
 }
 

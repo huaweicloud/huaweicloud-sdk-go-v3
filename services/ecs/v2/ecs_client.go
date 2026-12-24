@@ -412,6 +412,26 @@ func (c *EcsClient) BatchUpdateServersNameInvoker(request *model.BatchUpdateServ
 	return &BatchUpdateServersNameInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
+// CancelScheduledEvent 取消计划事件操作
+//
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *EcsClient) CancelScheduledEvent(request *model.CancelScheduledEventRequest) (*model.CancelScheduledEventResponse, error) {
+	requestDef := GenReqDefForCancelScheduledEvent()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.CancelScheduledEventResponse), nil
+	}
+}
+
+// CancelScheduledEventInvoker 取消计划事件操作
+func (c *EcsClient) CancelScheduledEventInvoker(request *model.CancelScheduledEventRequest) *CancelScheduledEventInvoker {
+	requestDef := GenReqDefForCancelScheduledEvent()
+	return &CancelScheduledEventInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
 // ChangeServerChargeMode 更换云服务器计费模式
 //
 // 更换云服务器的计费模式
@@ -542,6 +562,27 @@ func (c *EcsClient) CreateLaunchTemplateInvoker(request *model.CreateLaunchTempl
 	return &CreateLaunchTemplateInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
+// CreateLaunchTemplateVersion 创建模板版本
+//
+// 创建启动模板版本。将在指定的一个模板下创建一个全新的版本，版本号自动递增。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *EcsClient) CreateLaunchTemplateVersion(request *model.CreateLaunchTemplateVersionRequest) (*model.CreateLaunchTemplateVersionResponse, error) {
+	requestDef := GenReqDefForCreateLaunchTemplateVersion()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.CreateLaunchTemplateVersionResponse), nil
+	}
+}
+
+// CreateLaunchTemplateVersionInvoker 创建模板版本
+func (c *EcsClient) CreateLaunchTemplateVersionInvoker(request *model.CreateLaunchTemplateVersionRequest) *CreateLaunchTemplateVersionInvoker {
+	requestDef := GenReqDefForCreateLaunchTemplateVersion()
+	return &CreateLaunchTemplateVersionInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
 // CreatePostPaidServers 创建云服务器(按需)
 //
 // 创建一台或多台[按需付费](https://support.huaweicloud.com/productdesc-ecs/ecs_01_0065.html)方式的云服务器。
@@ -574,6 +615,27 @@ func (c *EcsClient) CreatePostPaidServers(request *model.CreatePostPaidServersRe
 func (c *EcsClient) CreatePostPaidServersInvoker(request *model.CreatePostPaidServersRequest) *CreatePostPaidServersInvoker {
 	requestDef := GenReqDefForCreatePostPaidServers()
 	return &CreatePostPaidServersInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// CreateScheduledEvent 创建计划事件
+//
+// 创建计划事件
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *EcsClient) CreateScheduledEvent(request *model.CreateScheduledEventRequest) (*model.CreateScheduledEventResponse, error) {
+	requestDef := GenReqDefForCreateScheduledEvent()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.CreateScheduledEventResponse), nil
+	}
+}
+
+// CreateScheduledEventInvoker 创建计划事件
+func (c *EcsClient) CreateScheduledEventInvoker(request *model.CreateScheduledEventRequest) *CreateScheduledEventInvoker {
+	requestDef := GenReqDefForCreateScheduledEvent()
+	return &CreateScheduledEventInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
 // CreateServerGroup 创建云服务器组
@@ -640,6 +702,27 @@ func (c *EcsClient) CreateServers(request *model.CreateServersRequest) (*model.C
 func (c *EcsClient) CreateServersInvoker(request *model.CreateServersRequest) *CreateServersInvoker {
 	requestDef := GenReqDefForCreateServers()
 	return &CreateServersInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// DeleteLaunchTemplateVersions 删除模板版本
+//
+// 删除一个指定的启动模板下的一个指定版本。不能删除默认版本
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *EcsClient) DeleteLaunchTemplateVersions(request *model.DeleteLaunchTemplateVersionsRequest) (*model.DeleteLaunchTemplateVersionsResponse, error) {
+	requestDef := GenReqDefForDeleteLaunchTemplateVersions()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.DeleteLaunchTemplateVersionsResponse), nil
+	}
+}
+
+// DeleteLaunchTemplateVersionsInvoker 删除模板版本
+func (c *EcsClient) DeleteLaunchTemplateVersionsInvoker(request *model.DeleteLaunchTemplateVersionsRequest) *DeleteLaunchTemplateVersionsInvoker {
+	requestDef := GenReqDefForDeleteLaunchTemplateVersions()
+	return &DeleteLaunchTemplateVersionsInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
 // DeleteLaunchTemplates 删除模板
@@ -2109,6 +2192,27 @@ func (c *EcsClient) ShowServerTags(request *model.ShowServerTagsRequest) (*model
 func (c *EcsClient) ShowServerTagsInvoker(request *model.ShowServerTagsRequest) *ShowServerTagsInvoker {
 	requestDef := GenReqDefForShowServerTags()
 	return &ShowServerTagsInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// UpdateLaunchTemplateDefaultVersion 修改模板默认版本
+//
+// 修改启动模板默认版本。通过该接口，可以将指定模板下的某个版本指定为默认版本。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *EcsClient) UpdateLaunchTemplateDefaultVersion(request *model.UpdateLaunchTemplateDefaultVersionRequest) (*model.UpdateLaunchTemplateDefaultVersionResponse, error) {
+	requestDef := GenReqDefForUpdateLaunchTemplateDefaultVersion()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.UpdateLaunchTemplateDefaultVersionResponse), nil
+	}
+}
+
+// UpdateLaunchTemplateDefaultVersionInvoker 修改模板默认版本
+func (c *EcsClient) UpdateLaunchTemplateDefaultVersionInvoker(request *model.UpdateLaunchTemplateDefaultVersionRequest) *UpdateLaunchTemplateDefaultVersionInvoker {
+	requestDef := GenReqDefForUpdateLaunchTemplateDefaultVersion()
+	return &UpdateLaunchTemplateDefaultVersionInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
 // UpdateMetadataOptions 更新云服务器元数据配置

@@ -9,6 +9,9 @@ import (
 // SparkSqlErrorDto **参数解释**：SparkSql作业错误详情，包含错误描述、错误码等信息。
 type SparkSqlErrorDto struct {
 
+	// **参数解释**：作业失败错误码，格式为AIDataLake.<8位码>。 **取值范围**：长度不超过32个字符。
+	Code *string `json:"code,omitempty"`
+
 	// **参数解释**：SparkSql错误描述，用于说明错误的具体原因。 **取值范围**：长度为1~1024个字符，例如：表不存在。
 	Message *string `json:"message,omitempty"`
 

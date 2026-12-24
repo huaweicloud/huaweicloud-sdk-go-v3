@@ -764,7 +764,7 @@ func GenReqDefForUpgradeEndpointService() *def.HttpRequestDef {
 		WithMethod(http.MethodPost).
 		WithPath("/v2/{project_id}/vpc-endpoint-services/{vpc_endpoint_service_id}/upgrade").
 		WithResponse(new(model.UpgradeEndpointServiceResponse)).
-		WithContentType("application/json")
+		WithContentType("application/json;charset=UTF-8")
 
 	reqDefBuilder.WithRequestField(def.NewFieldDef().
 		WithName("VpcEndpointServiceId").
@@ -775,6 +775,10 @@ func GenReqDefForUpgradeEndpointService() *def.HttpRequestDef {
 		WithName("ContentType").
 		WithJsonTag("Content-Type").
 		WithLocationType(def.Header))
+
+	reqDefBuilder.WithRequestField(def.NewFieldDef().
+		WithName("Body").
+		WithLocationType(def.Body))
 
 	requestDef := reqDefBuilder.Build()
 	return requestDef

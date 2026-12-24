@@ -14,6 +14,8 @@ type UpgradeEndpointServiceRequest struct {
 
 	// 终端节点服务的ID。
 	VpcEndpointServiceId string `json:"vpc_endpoint_service_id"`
+
+	Body *UpgradeEndpointServiceRequestBody `json:"body,omitempty"`
 }
 
 func (o UpgradeEndpointServiceRequest) String() string {

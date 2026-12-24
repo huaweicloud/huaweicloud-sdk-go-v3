@@ -299,6 +299,22 @@ func (i *BatchUpdateServersNameInvoker) Invoke() (*model.BatchUpdateServersNameR
 	}
 }
 
+type CancelScheduledEventInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *CancelScheduledEventInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *CancelScheduledEventInvoker) Invoke() (*model.CancelScheduledEventResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.CancelScheduledEventResponse), nil
+	}
+}
+
 type ChangeServerChargeModeInvoker struct {
 	*invoker.BaseInvoker
 }
@@ -395,6 +411,22 @@ func (i *CreateLaunchTemplateInvoker) Invoke() (*model.CreateLaunchTemplateRespo
 	}
 }
 
+type CreateLaunchTemplateVersionInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *CreateLaunchTemplateVersionInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *CreateLaunchTemplateVersionInvoker) Invoke() (*model.CreateLaunchTemplateVersionResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.CreateLaunchTemplateVersionResponse), nil
+	}
+}
+
 type CreatePostPaidServersInvoker struct {
 	*invoker.BaseInvoker
 }
@@ -408,6 +440,22 @@ func (i *CreatePostPaidServersInvoker) Invoke() (*model.CreatePostPaidServersRes
 		return nil, err
 	} else {
 		return result.(*model.CreatePostPaidServersResponse), nil
+	}
+}
+
+type CreateScheduledEventInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *CreateScheduledEventInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *CreateScheduledEventInvoker) Invoke() (*model.CreateScheduledEventResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.CreateScheduledEventResponse), nil
 	}
 }
 
@@ -440,6 +488,22 @@ func (i *CreateServersInvoker) Invoke() (*model.CreateServersResponse, error) {
 		return nil, err
 	} else {
 		return result.(*model.CreateServersResponse), nil
+	}
+}
+
+type DeleteLaunchTemplateVersionsInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *DeleteLaunchTemplateVersionsInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *DeleteLaunchTemplateVersionsInvoker) Invoke() (*model.DeleteLaunchTemplateVersionsResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.DeleteLaunchTemplateVersionsResponse), nil
 	}
 }
 
@@ -1534,6 +1598,22 @@ func (i *ShowServerTagsInvoker) Invoke() (*model.ShowServerTagsResponse, error) 
 		return nil, err
 	} else {
 		return result.(*model.ShowServerTagsResponse), nil
+	}
+}
+
+type UpdateLaunchTemplateDefaultVersionInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *UpdateLaunchTemplateDefaultVersionInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *UpdateLaunchTemplateDefaultVersionInvoker) Invoke() (*model.UpdateLaunchTemplateDefaultVersionResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.UpdateLaunchTemplateDefaultVersionResponse), nil
 	}
 }
 

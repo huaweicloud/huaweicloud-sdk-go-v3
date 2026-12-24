@@ -630,6 +630,10 @@ func GenReqDefForDeleteCluster() *def.HttpRequestDef {
 		WithName("PeriodicNodePolicy").
 		WithJsonTag("periodic_node_policy").
 		WithLocationType(def.Query))
+	reqDefBuilder.WithRequestField(def.NewFieldDef().
+		WithName("DeleteBackups").
+		WithJsonTag("delete_backups").
+		WithLocationType(def.Query))
 
 	requestDef := reqDefBuilder.Build()
 	return requestDef
@@ -728,11 +732,6 @@ func GenReqDefForDeleteRelease() *def.HttpRequestDef {
 		WithName("ClusterId").
 		WithJsonTag("cluster_id").
 		WithLocationType(def.Path))
-
-	reqDefBuilder.WithRequestField(def.NewFieldDef().
-		WithName("ShowResources").
-		WithJsonTag("show_resources").
-		WithLocationType(def.Query))
 
 	reqDefBuilder.WithResponseField(def.NewFieldDef().
 		WithName("Body").
@@ -2438,11 +2437,6 @@ func GenReqDefForUpdateRelease() *def.HttpRequestDef {
 		WithLocationType(def.Path))
 
 	reqDefBuilder.WithRequestField(def.NewFieldDef().
-		WithName("ShowResources").
-		WithJsonTag("show_resources").
-		WithLocationType(def.Query))
-
-	reqDefBuilder.WithRequestField(def.NewFieldDef().
 		WithName("Body").
 		WithLocationType(def.Body))
 
@@ -2840,6 +2834,10 @@ func GenReqDefForDeleteAutopilotCluster() *def.HttpRequestDef {
 	reqDefBuilder.WithRequestField(def.NewFieldDef().
 		WithName("LtsReclaimPolicy").
 		WithJsonTag("lts_reclaim_policy").
+		WithLocationType(def.Query))
+	reqDefBuilder.WithRequestField(def.NewFieldDef().
+		WithName("DeleteBackups").
+		WithJsonTag("delete_backups").
 		WithLocationType(def.Query))
 
 	requestDef := reqDefBuilder.Build()

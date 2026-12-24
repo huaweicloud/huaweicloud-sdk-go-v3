@@ -9,10 +9,10 @@ import (
 // BatchDeleteListenersResponse Response Object
 type BatchDeleteListenersResponse struct {
 
-	// 批量删除任务id
+	// **参数解释**： 批量删除任务ID。  **取值范围**： 不涉及。
 	JobId *string `json:"job_id,omitempty"`
 
-	// 待删除的监听器id列表。
+	// **参数解释**： 待删除的监听器ID列表。  **取值范围**： 不涉及。
 	ListenerIds    *[]string `json:"listener_ids,omitempty"`
 	HttpStatusCode int       `json:"-"`
 }

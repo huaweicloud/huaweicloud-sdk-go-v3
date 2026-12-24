@@ -5733,6 +5733,22 @@ func (i *ValidateInstanceConnectionInvoker) Invoke() (*model.ValidateInstanceCon
 	}
 }
 
+type CloseAutoSqlLimitingInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *CloseAutoSqlLimitingInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *CloseAutoSqlLimitingInvoker) Invoke() (*model.CloseAutoSqlLimitingResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.CloseAutoSqlLimitingResponse), nil
+	}
+}
+
 type ListSqlStatisticsInvoker struct {
 	*invoker.BaseInvoker
 }
@@ -5746,6 +5762,22 @@ func (i *ListSqlStatisticsInvoker) Invoke() (*model.ListSqlStatisticsResponse, e
 		return nil, err
 	} else {
 		return result.(*model.ListSqlStatisticsResponse), nil
+	}
+}
+
+type OpenAutoSqlLimitingInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *OpenAutoSqlLimitingInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *OpenAutoSqlLimitingInvoker) Invoke() (*model.OpenAutoSqlLimitingResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.OpenAutoSqlLimitingResponse), nil
 	}
 }
 

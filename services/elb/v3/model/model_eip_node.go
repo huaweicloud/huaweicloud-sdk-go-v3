@@ -9,13 +9,13 @@ import (
 // EipNode
 type EipNode struct {
 
-	// **参数解释**：不涉及EIP id。  **取值范围**：不涉及
+	// **参数解释**： EIP ID。  **取值范围**： 不涉及
 	Id string `json:"id"`
 
-	// **参数解释**：EIP地址。  **取值范围**：不涉及
+	// **参数解释**： EIP地址。  **取值范围**： 不涉及
 	IpAddress string `json:"ip_address"`
 
-	// **参数解释**：EIP 地址类型。  **取值范围**：不涉及 - 4：ipv4。 - 6：ipv6
+	// **参数解释**： EIP 地址类型。  **取值范围**： - 4：IPv4。 - 6：IPv6。
 	IpVersion int32 `json:"ip_version"`
 }
 

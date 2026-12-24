@@ -9,13 +9,13 @@ import (
 // ListenerIpGroup listener对象中的ipgroup信息
 type ListenerIpGroup struct {
 
-	// **参数解释**：监听器关联的访问控制组的ID。 关联多个IP地址组时ID使用逗号分隔。  **取值范围**：不涉及
+	// **参数解释**： 监听器关联的访问控制组的ID。 关联多个IP地址组时ID使用逗号分隔。  **取值范围**： 不涉及
 	IpgroupId string `json:"ipgroup_id"`
 
-	// **参数解释**：访问控制组的状态。 开启访问控制的监听器，允许直接删除。  **取值范围**： - true:开启访问控制。 - false：关闭访问控制。
+	// **参数解释**： 访问控制组的状态。 开启访问控制的监听器，允许直接删除。  **取值范围**： - true:开启访问控制。 - false：关闭访问控制。
 	EnableIpgroup bool `json:"enable_ipgroup"`
 
-	// **参数解释**：访问控制组的类型。  **取值范围**： - white:白名单，只允许指定ip访问。 - black:黑名单，不允许指定ip访问。
+	// **参数解释**： 访问控制组的类型。  **取值范围**： - white:白名单，只允许指定ip访问。 - black:黑名单，不允许指定ip访问。
 	Type string `json:"type"`
 }
 

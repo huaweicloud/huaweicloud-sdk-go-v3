@@ -9,7 +9,7 @@ import (
 // BatchDeleteCertificatesRequestBody This is a auto create Body Object
 type BatchDeleteCertificatesRequestBody struct {
 
-	// 待删除的证书id列表。
+	// 待删除的证书ID列表。
 	Certificates *[]string `json:"certificates,omitempty"`
 }
 

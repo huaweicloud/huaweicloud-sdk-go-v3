@@ -164,7 +164,7 @@ type IssueVo struct {
 	Project *DomainVo `json:"project,omitempty"`
 
 	// **参数解释：**  子工作项列表。 **取值范围：**  不涉及。
-	ChildIssues map[string]IssueVo `json:"child_issues,omitempty"`
+	ChildIssues *[]IssueVo `json:"child_issues,omitempty"`
 
 	// **参数解释：**  激活次数。Bug激活时自动赋值。 **取值范围：**  不涉及。
 	ActivateTimes *string `json:"activate_times,omitempty"`

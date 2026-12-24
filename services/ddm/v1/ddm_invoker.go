@@ -1957,6 +1957,22 @@ func (i *BatchModifyReadWriteStrategyInvoker) Invoke() (*model.BatchModifyReadWr
 	}
 }
 
+type ChangeRelatedDnsInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *ChangeRelatedDnsInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *ChangeRelatedDnsInvoker) Invoke() (*model.ChangeRelatedDnsResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.ChangeRelatedDnsResponse), nil
+	}
+}
+
 type ModifySqlBlackListInvoker struct {
 	*invoker.BaseInvoker
 }

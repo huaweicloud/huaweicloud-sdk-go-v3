@@ -9,7 +9,7 @@ import (
 // BatchDeletePoolsRequestBody This is a auto create Body Object
 type BatchDeletePoolsRequestBody struct {
 
-	// 待删除的后端服务器组id列表。
+	// **参数解释**：待删除的后端服务器组id列表。
 	Pools []string `json:"pools"`
 }
 

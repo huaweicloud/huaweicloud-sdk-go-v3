@@ -31,7 +31,7 @@ type NodePoolSpecUpdate struct {
 	// **参数解释：** 是否同步K8S标签。 **约束限制**： 不涉及 **取值范围：** - 填写为refresh，K8S标签的改动将会被同步更新到存量节点上。 - 填写为ignore，K8S标签将不会同步更新到存量节点上。  **默认取值：** 无
 	LabelPolicyOnExistingNodes *string `json:"labelPolicyOnExistingNodes,omitempty"`
 
-	// **参数解释：** 是否同步节点池资源标签。 **约束限制**： 不涉及 **取值范围：** - 填写为refresh，节点池资源标签标签的改动将会被同步更新到存量节点上。 - 填写为ignore，节点池资源标签标签将不会同步更新到存量节点上。  **默认取值：** 无
+	// **参数解释：** 是否同步节点池资源标签。 **约束限制**： 不涉及 **取值范围：** - 填写为refresh，节点池资源标签的改动将会被同步更新到存量节点上。 - 填写为ignore，节点池资源标签将不会同步更新到存量节点上。  **默认取值：** 无
 	UserTagsPolicyOnExistingNodes *string `json:"userTagsPolicyOnExistingNodes,omitempty"`
 
 	// 节点池扩展伸缩组配置列表，详情参见ExtensionScaleGroup类型定义

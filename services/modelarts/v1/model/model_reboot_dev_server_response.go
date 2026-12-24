@@ -45,7 +45,7 @@ type RebootDevServerResponse struct {
 	VpcId *string `json:"vpc_id,omitempty"`
 
 	// **参数解释**：服务器私有IP信息。
-	Endpoints *[]EndpointsRes `json:"endpoints,omitempty"`
+	Endpoints *[]ServerEndpoint `json:"endpoints,omitempty"`
 
 	// **参数解释**：挂载硬盘信息。
 	Volumes *[]ServerVolume `json:"volumes,omitempty"`

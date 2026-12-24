@@ -22,6 +22,9 @@ type CustomerModifyAutoEnlargePolicyReq struct {
 
 	// 每次自动扩容的百分比步长，取值范围5~50，开启自定义步长功能时必填
 	StepPercent *int32 `json:"step_percent,omitempty"`
+
+	// 备机磁盘使用率达到trigger_threshold字段配置的阈值时，是否触发实例扩容，仅RDS for MySQL的主备实例支持。
+	ConsiderStandbyDisk *bool `json:"consider_standby_disk,omitempty"`
 }
 
 func (o CustomerModifyAutoEnlargePolicyReq) String() string {

@@ -29,17 +29,20 @@ type OptionalDiscountRatingResultV2 struct {
 	// 是否为最优折扣。0：不是最优折扣，为缺省值。1：是最优折扣最优折扣：在商务折扣、伙伴折扣中选择（优惠金额最大的折扣为最优，优惠金额相等则按此顺序排优先级），促销折扣，折扣券不参与最优折扣的计算
 	BestOffer *int32 `json:"best_offer,omitempty"`
 
-	// 分期金额的官网价。 说明：暂只支持ECS产品。
+	// 固定分期价格场景下，分期金额的官网价。
 	InstallmentOfficialWebsiteAmount *string `json:"installment_official_website_amount,omitempty"`
 
-	// 分期金额的折扣价。 说明：暂只支持ECS产品。
+	// 固定分期价格场景下，分期金额的折扣价。
 	InstallmentOfficialDiscountAmount *string `json:"installment_official_discount_amount,omitempty"`
 
-	// 分期金额的成交价。 说明：分期金额的成交价=分期金额的官网价-分期金额的折扣价。暂只支持ECS产品。
+	// 固定分期价格场景下，分期金额的成交价。
 	InstallmentAmount *string `json:"installment_amount,omitempty"`
 
-	// 分期付款的周期类型。 2：月。 说明：暂只支持ECS产品。
+	// 分期付款的周期类型。2：月
 	InstallmentPeriodType *int32 `json:"installment_period_type,omitempty"`
+
+	// 不固定分期价格场景下，分期金额信息，具体参见表SegmentInstallmentAmount。
+	SegmentInstallmentAmounts *[]SegmentInstallmentAmount `json:"segment_installment_amounts,omitempty"`
 }
 
 func (o OptionalDiscountRatingResultV2) String() string {

@@ -52,6 +52,15 @@ type FreeResourceRecord struct {
 
 	// 资源使用的结束时间，UTC时间。
 	ExpireTime *string `json:"expire_time,omitempty"`
+
+	// 抵扣系数
+	CommonPackageExchangeRatio *string `json:"common_package_exchange_ratio,omitempty"`
+
+	// 资源实例原始用量
+	DeductUsageAmount *string `json:"deduct_usage_amount,omitempty"`
+
+	// 资源实例原始用量度量单位
+	UsageMeasureId *int32 `json:"usage_measure_id,omitempty"`
 }
 
 func (o FreeResourceRecord) String() string {

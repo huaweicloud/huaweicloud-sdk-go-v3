@@ -11,13 +11,13 @@ import (
 
 type CreateFixtedResponseConfig struct {
 
-	// **参数解释**：返回码。  **约束限制**：不涉及  **取值范围**：200-299，400-499，500-599。  **默认取值**：不涉及
+	// **参数解释**： 返回码。  **约束限制**： 不涉及  **取值范围**： 200-299，400-499，500-599。  **默认取值**： 不涉及
 	StatusCode string `json:"status_code"`
 
-	// **参数解释**：返回body的格式。  **约束限制**：不涉及  **取值范围**： - text/plain - text/css - text/html - application/javascript - application/json  **默认取值**：不涉及
+	// **参数解释**： 返回body的格式。  **约束限制**： 不涉及  **取值范围**： - text/plain：纯文本格式。 - text/css：CSS样式表格式。 - text/html：HTML格式。 - application/javascript：JavaScript脚本格式。 - application/json：JSON格式。  **默认取值**： 不涉及
 	ContentType *CreateFixtedResponseConfigContentType `json:"content_type,omitempty"`
 
-	// **参数解释**：返回消息内容。  **约束限制**：不涉及  **取值范围**：不涉及  **默认取值**：不涉及
+	// **参数解释**： 返回消息内容。  **约束限制**： 不涉及  **取值范围**： 不涉及  **默认取值**： 不涉及
 	MessageBody *string `json:"message_body,omitempty"`
 
 	InsertHeadersConfig *CreateInsertHeadersConfig `json:"insert_headers_config,omitempty"`

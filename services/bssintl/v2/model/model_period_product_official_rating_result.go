@@ -21,11 +21,14 @@ type PeriodProductOfficialRatingResult struct {
 	// 价格度量单位标识。 1：美元
 	MeasureId *int32 `json:"measure_id,omitempty"`
 
-	// 分期金额的官网价。 说明：暂只支持ECS产品。
+	// 固定分期价格场景下，分期金额的官网价。
 	InstallmentOfficialWebsiteAmount *string `json:"installment_official_website_amount,omitempty"`
 
-	// 分期付款的周期类型。 2：月。说明：暂只支持ECS产品。
+	// 分期付款的周期类型。 2：月
 	InstallmentPeriodType *int32 `json:"installment_period_type,omitempty"`
+
+	// 不固定分期价格场景下，分期金额官网价信息，具体参见表SegmentInstallmentOfficialWebsiteAmount。
+	SegmentInstallmentOfficialWebsiteAmounts *[]SegmentInstallmentOfficialWebsiteAmount `json:"segment_installment_official_website_amounts,omitempty"`
 }
 
 func (o PeriodProductOfficialRatingResult) String() string {

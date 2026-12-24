@@ -2585,6 +2585,27 @@ func (c *DdmClient) BatchModifyReadWriteStrategyInvoker(request *model.BatchModi
 	return &BatchModifyReadWriteStrategyInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
+// ChangeRelatedDns 更换关联数据节点V3
+//
+// 更换关联数据节点V3
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *DdmClient) ChangeRelatedDns(request *model.ChangeRelatedDnsRequest) (*model.ChangeRelatedDnsResponse, error) {
+	requestDef := GenReqDefForChangeRelatedDns()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.ChangeRelatedDnsResponse), nil
+	}
+}
+
+// ChangeRelatedDnsInvoker 更换关联数据节点V3
+func (c *DdmClient) ChangeRelatedDnsInvoker(request *model.ChangeRelatedDnsRequest) *ChangeRelatedDnsInvoker {
+	requestDef := GenReqDefForChangeRelatedDns()
+	return &ChangeRelatedDnsInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
 // ModifySqlBlackList 修改sql黑名单
 //
 // 修改sql黑名单V3

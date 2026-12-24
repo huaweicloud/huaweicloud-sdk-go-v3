@@ -11,11 +11,13 @@ import (
 
 type NodeSpec struct {
 
-	// 节点的规格，CCE支持的节点规格请参考[节点规格说明](https://support.huaweicloud.com/api-cce/cce_02_0368.html)获取。
-	Flavor string `json:"flavor"`
+	// **参数解释**： 节点的规格，CCE支持的节点规格请参考[节点规格说明](https://support.huaweicloud.com/api-cce/cce_02_0368.html)获取。 **约束限制**： 若创建节点时未配置spec.provisionOptions参数，则该参数为必选参数。若已配置spec.provisionOptions参数，则该参数不允许配置。 **取值范围**： 不涉及 **默认取值**： 不涉及
+	Flavor *string `json:"flavor,omitempty"`
 
-	// 待创建节点所在的可用区，需要指定可用区（AZ）的名称，不填或者填random选择随机可用区。 [CCE支持的可用区请参考[地区和终端节点](https://developer.huaweicloud.com/endpoint?CCE)](tag:hws) [CCE支持的可用区请参考[地区和终端节点](https://developer.huaweicloud.com/intl/zh-cn/endpoint?CCE)](tag:hws_hk)
-	Az string `json:"az"`
+	// **参数解释**： 待创建节点所在的可用区，需要指定可用区（AZ）的名称，不填或者填random选择随机可用区。 [CCE支持的可用区请参考[地区和终端节点](https://developer.huaweicloud.com/endpoint?CCE)](tag:hws) [CCE支持的可用区请参考[地区和终端节点](https://developer.huaweicloud.com/intl/zh-cn/endpoint?CCE)](tag:hws_hk) **约束限制**： 若创建节点时未配置spec.provisionOptions参数，则该参数为必选参数。若已配置spec.provisionOptions参数，则该参数不允许配置。 **取值范围**： 不涉及 **默认取值**： 不涉及
+	Az *string `json:"az,omitempty"`
+
+	ProvisionOptions *NodeProvisionOptions `json:"provisionOptions,omitempty"`
 
 	// **参数解释**： 节点的操作系统类型。具体支持的操作系统请参见[节点操作系统说明](node-os.xml)。 **约束限制**： - 若在创建节点时未指定该配置，CCE会根据集群版本自动选择支持的OS版本。 - 若当前集群版本不支持该OS类型，则会自动替换为当前集群版本支持的同系列OS类型。 - 若在创建节点时指定了extendParam中的alpha.cce/NodeImageID参数，节点将使用私有镜像，则该参数为非必选参数。 [- 若在创建节点时指定了extendParam中的securityReinforcementType参数为cybersecurity，节点将开启安全等保加固功能，则节点的操作系统类型必须使用HCE2.0。当用户未配置私有镜像时，该参数必须为“Huawei Cloud EulerOS 2.0”；当用户配置了私有镜像且私有镜像操作系统类型为HCE2.0，则该参数为非必选参数。](tag:hws)  **取值范围**： 不涉及 **默认取值**： 不涉及
 	Os *string `json:"os,omitempty"`
@@ -82,6 +84,9 @@ type NodeSpec struct {
 	Partition *string `json:"partition,omitempty"`
 
 	NodeNameTemplate *NodeSpecNodeNameTemplate `json:"nodeNameTemplate,omitempty"`
+
+	// **参数解释**： 节点自定义安全组相关配置。  - 未指定安全组ID，新建节点将添加集群默认安全组。  - 指定有效安全组ID，新建节点将使用指定安全组。  - 指定安全组，应避免对CCE运行依赖的端口规则进行修改。[详细设置请参考[集群安全组规则配置](https://support.huaweicloud.com/cce_faq/cce_faq_00265.html)。](tag:hws)[详细设置请参考[集群安全组规则配置](https://support.huaweicloud.com/intl/zh-cn/cce_faq/cce_faq_00265.html)。](tag:hws_hk)  **约束限制**： 仅支持创建节点关联安全组时使用。 **取值范围**： 不涉及 **默认取值**： []
+	CustomSecurityGroups *[]string `json:"customSecurityGroups,omitempty"`
 }
 
 func (o NodeSpec) String() string {

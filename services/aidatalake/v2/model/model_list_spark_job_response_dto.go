@@ -30,8 +30,7 @@ type ListSparkJobResponseDto struct {
 	// **参数解释**：Spark作业状态，用于标识作业当前执行状态。 **取值范围**： - PENDING：启动中。 - QUEUED：排队中。 - RUNNING：运行中。 - CANCELING：取消中。 - CANCELED：已取消。 - FAILED：运行失败。 - SUCCEED：运行成功。 - QUEUED_TIMEOUT：排队超时。 - RUNNING_TIMEOUT：运行超时。
 	State string `json:"state"`
 
-	// **参数解释**：作业状态消息，当作业异常结束时显示相关信息。 **取值范围**：长度为0~512个字符。
-	StateMessage *string `json:"state_message,omitempty"`
+	Error *SparkJobError `json:"error,omitempty"`
 
 	MetricStatistics *SparkJobMetricStatistics `json:"metric_statistics,omitempty"`
 

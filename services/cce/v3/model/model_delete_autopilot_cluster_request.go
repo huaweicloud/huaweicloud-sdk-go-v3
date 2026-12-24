@@ -35,6 +35,9 @@ type DeleteAutopilotClusterRequest struct {
 
 	// 是否删除LTS资源（日志组/日志流）。 枚举取值： - Delete_Log_Group：删除日志组，失败则忽略，并继续执行后续流程。 - Delete_Master_Log_Stream：删除Master接入日志流，失败则忽略，并继续执行后续流程，默认选项。 - Retain：跳过删除流程。
 	LtsReclaimPolicy *DeleteAutopilotClusterRequestLtsReclaimPolicy `json:"lts_reclaim_policy,omitempty"`
+
+	// **参数解释：** 是否删除集群备份仓库中存储的备份数据。 **约束限制：** 不涉及 **取值范围：** - true或block：执行删除流程，失败则阻塞后续流程。 - try：执行删除流程，失败则忽略，并继续执行后续流程。 - false或skip：跳过删除流程，默认选项。  **默认取值：** false
+	DeleteBackups *DeleteAutopilotClusterRequestDeleteBackups `json:"delete_backups,omitempty"`
 }
 
 func (o DeleteAutopilotClusterRequest) String() string {
@@ -374,6 +377,65 @@ func (c DeleteAutopilotClusterRequestLtsReclaimPolicy) MarshalJSON() ([]byte, er
 }
 
 func (c *DeleteAutopilotClusterRequestLtsReclaimPolicy) UnmarshalJSON(b []byte) error {
+	myConverter := converter.StringConverterFactory("string")
+	if myConverter == nil {
+		return errors.New("unsupported StringConverter type: string")
+	}
+
+	interf, err := myConverter.CovertStringToInterface(strings.Trim(string(b[:]), "\""))
+	if err != nil {
+		return err
+	}
+
+	if val, ok := interf.(string); ok {
+		c.value = val
+		return nil
+	} else {
+		return errors.New("convert enum data to string error")
+	}
+}
+
+type DeleteAutopilotClusterRequestDeleteBackups struct {
+	value string
+}
+
+type DeleteAutopilotClusterRequestDeleteBackupsEnum struct {
+	TRUE  DeleteAutopilotClusterRequestDeleteBackups
+	BLOCK DeleteAutopilotClusterRequestDeleteBackups
+	TRY   DeleteAutopilotClusterRequestDeleteBackups
+	FALSE DeleteAutopilotClusterRequestDeleteBackups
+	SKIP  DeleteAutopilotClusterRequestDeleteBackups
+}
+
+func GetDeleteAutopilotClusterRequestDeleteBackupsEnum() DeleteAutopilotClusterRequestDeleteBackupsEnum {
+	return DeleteAutopilotClusterRequestDeleteBackupsEnum{
+		TRUE: DeleteAutopilotClusterRequestDeleteBackups{
+			value: "true",
+		},
+		BLOCK: DeleteAutopilotClusterRequestDeleteBackups{
+			value: "block",
+		},
+		TRY: DeleteAutopilotClusterRequestDeleteBackups{
+			value: "try",
+		},
+		FALSE: DeleteAutopilotClusterRequestDeleteBackups{
+			value: "false",
+		},
+		SKIP: DeleteAutopilotClusterRequestDeleteBackups{
+			value: "skip",
+		},
+	}
+}
+
+func (c DeleteAutopilotClusterRequestDeleteBackups) Value() string {
+	return c.value
+}
+
+func (c DeleteAutopilotClusterRequestDeleteBackups) MarshalJSON() ([]byte, error) {
+	return utils.Marshal(c.value)
+}
+
+func (c *DeleteAutopilotClusterRequestDeleteBackups) UnmarshalJSON(b []byte) error {
 	myConverter := converter.StringConverterFactory("string")
 	if myConverter == nil {
 		return errors.New("unsupported StringConverter type: string")
