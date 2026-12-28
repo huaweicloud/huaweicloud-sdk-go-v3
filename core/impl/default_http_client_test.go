@@ -170,3 +170,51 @@ func TestNewDefaultHttpClient_TransPort(t *testing.T) {
 	client3 := NewDefaultHttpClient(conf3)
 	assert.IsType(t, &http.Transport{}, client3.roundTripper)
 }
+
+func TestDefaultHttpClient_ProxyPassword(t *testing.T) {
+	cloud := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		t.Error("the request did not go through the proxy")
+	}))
+	defer cloud.Close()
+
+	var user, password string
+	proxy := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		user, password, _ = (&http.Request{
+			Header: http.Header{"Authorization": r.Header["Proxy-Authorization"]},
+		}).BasicAuth()
+	}))
+	defer proxy.Close()
+	proxyAddr := proxy.Listener.Addr().(*net.TCPAddr)
+
+	for _, want := range []string{"secret", "p/ss", "p#ss", "p?ss", "p@ss", "p:ss", "p%41ss", "p ss", ""} {
+		t.Run(want, func(t *testing.T) {
+			user, password = "", "not set"
+			client := NewDefaultHttpClient(config.DefaultHttpConfig().WithProxy(config.NewProxy().
+				WithSchema("http").WithHost("127.0.0.1").WithPort(proxyAddr.Port).
+				WithUsername("us/er").WithPassword(want)))
+			req := request.NewHttpRequestBuilder().WithEndpoint(cloud.URL).WithPath("/").WithMethod("GET").Build()
+
+			_, err := client.SyncInvokeHttp(req)
+			assert.NoError(t, err)
+			assert.Equal(t, "us/er", user)
+			assert.Equal(t, want, password)
+		})
+	}
+}
+
+func TestDefaultHttpClient_InvalidProxy(t *testing.T) {
+	cloud := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		t.Error("the request did not go through the proxy")
+	}))
+	defer cloud.Close()
+
+	client := NewDefaultHttpClient(config.DefaultHttpConfig().WithProxy(config.NewProxy().
+		WithSchema("http").WithHost("bad host").WithUsername("user").WithPassword("secret")))
+	req := request.NewHttpRequestBuilder().WithEndpoint(cloud.URL).WithPath("/").WithMethod("GET").Build()
+
+	_, err := client.SyncInvokeHttp(req)
+	if assert.Error(t, err) {
+		assert.Contains(t, err.Error(), "invalid proxy settings")
+		assert.NotContains(t, err.Error(), "secret")
+	}
+}

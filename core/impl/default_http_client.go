@@ -22,6 +22,8 @@ package impl
 import (
 	"bytes"
 	"crypto/tls"
+	"errors"
+	"fmt"
 	"github.com/huaweicloud/huaweicloud-sdk-go-v3/core/config"
 	"github.com/huaweicloud/huaweicloud-sdk-go-v3/core/exchange"
 	"github.com/huaweicloud/huaweicloud-sdk-go-v3/core/httphandler"
@@ -65,11 +67,7 @@ func NewDefaultHttpClient(httpConfig *config.HttpConfig) *DefaultHttpClient {
 		}
 
 		if httpConfig.HttpProxy != nil {
-			proxyUrl := httpConfig.HttpProxy.GetProxyUrl()
-			proxy, err := url.Parse(proxyUrl)
-			if err == nil {
-				defaultTrans.Proxy = http.ProxyURL(proxy)
-			}
+			defaultTrans.Proxy = proxyFunc(httpConfig.HttpProxy.GetProxyUrl())
 		}
 
 		roundTripper = defaultTrans
@@ -94,6 +92,24 @@ func NewDefaultHttpClient(httpConfig *config.HttpConfig) *DefaultHttpClient {
 	client.httpHandler = httpConfig.HttpHandler
 
 	return client
+}
+
+// proxyFunc returns the proxy for the transport. If the address cannot be parsed, every request fails,
+// because sending it directly would bypass the proxy without notice.
+func proxyFunc(proxyUrl string) func(*http.Request) (*url.URL, error) {
+	proxy, err := url.Parse(proxyUrl)
+	if err != nil {
+		var urlErr *url.Error
+		if errors.As(err, &urlErr) {
+			// url.Error contains the whole address, including the password
+			err = urlErr.Err
+		}
+		err = fmt.Errorf("invalid proxy settings: %w", err)
+		return func(*http.Request) (*url.URL, error) {
+			return nil, err
+		}
+	}
+	return http.ProxyURL(proxy)
 }
 
 func (client *DefaultHttpClient) GetHttpConfig() config.HttpConfig {
