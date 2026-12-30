@@ -31,6 +31,9 @@ type ListImageWeakPwdUsersRequest struct {
 	ImageName *string `json:"image_name,omitempty"`
 
 	// **参数解释**: 镜像版本名称 **约束限制**: 不涉及 **取值范围**: 字符长度0-65535位 **默认取值**: 不涉及
+	ImageVersion *string `json:"image_version,omitempty"`
+
+	// **参数解释**: 镜像版本名称，已废弃 **约束限制**: 不涉及 **取值范围**: 字符长度0-65535位 **默认取值**: 不涉及
 	TagName *string `json:"tag_name,omitempty"`
 
 	// **参数解释**: 镜像id **约束限制**: 不涉及 **取值范围**: 字符长度0-65535位 **默认取值**: 不涉及

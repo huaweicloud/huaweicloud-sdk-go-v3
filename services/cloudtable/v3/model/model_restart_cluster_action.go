@@ -9,13 +9,13 @@ import (
 	"strings"
 )
 
-// RestartClusterAction **参数解释**：重启动作对象。 **约束限制**：可选。不传或传空对象时按全量重启处理。 **取值范围**：对象，可为空对象，也可携带重启方式与目标节点类型。 **默认取值**：不涉及，未传入时按全量重启。
+// RestartClusterAction **参数解释**：重启动作对象。 **约束限制**：不涉及 **取值范围**：不涉及 **默认取值**：不涉及
 type RestartClusterAction struct {
 
-	// **参数解释**：重启方式。 **约束限制**：可选。full_restart 一次性重启集群全部节点，期间集群不可用； rolling_restart 逐个重启 instance_type 指定类型的节点，重启期间其余节点继续提供读写。 各引擎支持情况：hbase、doris、starrocks、clickhouse 均支持 rolling_restart（注意与规格变更接口不同， - 规格变更时 clickhouse 不支持滚动重启）。 **取值范围**：full_restart（全量重启）、rolling_restart（滚动重启）。 **默认取值**：full_restart。
+	// **参数解释**：重启方式。 **约束限制**：不涉及 **取值范围**： - full_restart：全量重启 - rolling_restart：滚动重启  **默认取值**：full_restart
 	RestartMode *RestartClusterActionRestartMode `json:"restart_mode,omitempty"`
 
-	// **参数解释**：滚动重启的目标节点类型，只重启该类型的节点，不涉及其他类型。 **约束限制**：restart_mode 为 rolling_restart 时必填；为 full_restart 或不传时该字段被忽略。 **取值范围**：hbase 为 hmaster、regionserver；doris 与 starrocks 为 frontend、backend； clickhouse 为 server、zookeeper。 **默认取值**：不涉及。
+	// **参数解释**：滚动重启的目标节点类型，只重启该类型的节点，不涉及其他类型。 **约束限制**：restart_mode为rolling_restart时必填，为full_restart或不传时该字段被忽略。 **取值范围**：hbase滚动重启的节点类型为hmaster、regionserverdoris滚动重启的节点类型为frontend、backendstarrocks滚动重启的节点类型为frontend、backendclickhouse滚动重启的节点类型为server、zookeeper **默认取值**：不涉及
 	InstanceType *RestartClusterActionInstanceType `json:"instance_type,omitempty"`
 }
 

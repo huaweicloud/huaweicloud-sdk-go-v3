@@ -10,43 +10,46 @@ import (
 type ListTrafficMirrorFilterRulesRequest struct {
 
 	// 使用规则ID过滤或排序
-	Id *string `json:"id,omitempty"`
+	Id *[]string `json:"id,omitempty"`
 
 	// 使用规则描述过滤
-	Description *string `json:"description,omitempty"`
+	Description *[]string `json:"description,omitempty"`
 
 	// 使用筛选条件ID过滤
-	TrafficMirrorFilterId *string `json:"traffic_mirror_filter_id,omitempty"`
+	TrafficMirrorFilterId *[]string `json:"traffic_mirror_filter_id,omitempty"`
 
 	// 使用规则方向过滤
-	Direction *string `json:"direction,omitempty"`
+	Direction *[]string `json:"direction,omitempty"`
 
 	// 使用规则协议过滤
-	Protocol *string `json:"protocol,omitempty"`
+	Protocol *[]string `json:"protocol,omitempty"`
 
 	// 使用规则源网段过滤
-	SourceCidrBlock *string `json:"source_cidr_block,omitempty"`
+	SourceCidrBlock *[]string `json:"source_cidr_block,omitempty"`
 
 	// 使用规则目的网段过滤
-	DestinationCidrBlock *string `json:"destination_cidr_block,omitempty"`
+	DestinationCidrBlock *[]string `json:"destination_cidr_block,omitempty"`
 
 	// 使用规则源端口范围过滤
-	SourcePortRange *string `json:"source_port_range,omitempty"`
+	SourcePortRange *[]string `json:"source_port_range,omitempty"`
 
 	// 使用规则目的端口范围过滤
-	DestinationPortRange *string `json:"destination_port_range,omitempty"`
+	DestinationPortRange *[]string `json:"destination_port_range,omitempty"`
 
 	// 使用规则action过滤
-	Action *string `json:"action,omitempty"`
+	Action *[]string `json:"action,omitempty"`
 
 	// 使用规则优先级过滤
-	Priority *string `json:"priority,omitempty"`
+	Priority *[]int32 `json:"priority,omitempty"`
 
 	// 功能说明：每页返回的个数 取值范围：0-2000
 	Limit *int32 `json:"limit,omitempty"`
 
 	// 分页查询起始的资源ID，为空时查询第一页
 	Marker *string `json:"marker,omitempty"`
+
+	// **参数解释**： 镜像源类型，可以通过此字段过滤流量镜像筛选规则，支持传入多个类型进行过滤。 **取值范围**： - eni：弹性网卡  **约束限制**： 不涉及。 **默认取值**： 不涉及。
+	Type *[]string `json:"type,omitempty"`
 }
 
 func (o ListTrafficMirrorFilterRulesRequest) String() string {

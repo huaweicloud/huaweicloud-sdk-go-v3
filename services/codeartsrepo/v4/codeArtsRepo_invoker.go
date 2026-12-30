@@ -4677,6 +4677,22 @@ func (i *BatchValidateUserGroupPermissionsInvoker) Invoke() (*model.BatchValidat
 	}
 }
 
+type CreateUsersImpersonationBearerTokenInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *CreateUsersImpersonationBearerTokenInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *CreateUsersImpersonationBearerTokenInvoker) Invoke() (*model.CreateUsersImpersonationBearerTokenResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.CreateUsersImpersonationBearerTokenResponse), nil
+	}
+}
+
 type DeleteSshKeyInvoker struct {
 	*invoker.BaseInvoker
 }
@@ -4738,6 +4754,22 @@ func (i *ListUserKeysInvoker) Invoke() (*model.ListUserKeysResponse, error) {
 		return nil, err
 	} else {
 		return result.(*model.ListUserKeysResponse), nil
+	}
+}
+
+type ListUsersImpersonationBearerTokensInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *ListUsersImpersonationBearerTokensInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *ListUsersImpersonationBearerTokensInvoker) Invoke() (*model.ListUsersImpersonationBearerTokensResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.ListUsersImpersonationBearerTokensResponse), nil
 	}
 }
 

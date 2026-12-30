@@ -71,8 +71,8 @@ type StatementRecord struct {
 	// **参数解释**：sql作业所属会话的优先级。 **取值范围**：不涉及。
 	Priority *int32 `json:"priority,omitempty"`
 
-	// **参数解释**：SQL语句来源。 **取值范围**：  - 0：API调用。  - 1：控制台。  - 2：运维通道。
-	Source *int32 `json:"source,omitempty"`
+	// **参数解释**：是否为运维通道执行的SQL记录。 **取值范围**：  - true：运维通道执行的SQL。  - false：非运维通道（API调用、控制台）执行的SQL。
+	IsMaintainStatement *bool `json:"is_maintain_statement,omitempty"`
 
 	Error *ErrorMessage `json:"error,omitempty"`
 }

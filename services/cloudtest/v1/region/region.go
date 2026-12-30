@@ -24,6 +24,16 @@ var (
 		"https://cloudtest-ext.sa-brazil-1.myhuaweicloud.com")
 	AP_SOUTHEAST_3 = region.NewRegion("ap-southeast-3",
 		"https://cloudtest-ext.ap-southeast-3.myhuaweicloud.com")
+	ME_EAST_1 = region.NewRegion("me-east-1",
+		"https://testplan.me-east-1.myhuaweicloud.com")
+	AF_SOUTH_1 = region.NewRegion("af-south-1",
+		"https://testplan.af-south-1.myhuaweicloud.com")
+	LA_SOUTH_2 = region.NewRegion("la-south-2",
+		"https://cloudtest-ext.la-south-2.myhuaweicloud.com")
+	TR_WEST_1 = region.NewRegion("tr-west-1",
+		"https://testplan.tr-west-1.myhuaweicloud.com")
+	AF_NORTH_1 = region.NewRegion("af-north-1",
+		"https://testplan.af-north-1.myhuaweicloud.com")
 )
 
 var staticFields = map[string]*region.Region{
@@ -35,6 +45,11 @@ var staticFields = map[string]*region.Region{
 	"la-north-2":     LA_NORTH_2,
 	"sa-brazil-1":    SA_BRAZIL_1,
 	"ap-southeast-3": AP_SOUTHEAST_3,
+	"me-east-1":      ME_EAST_1,
+	"af-south-1":     AF_SOUTH_1,
+	"la-south-2":     LA_SOUTH_2,
+	"tr-west-1":      TR_WEST_1,
+	"af-north-1":     AF_NORTH_1,
 }
 
 var provider = region.DefaultProviderChain("CLOUDTEST")

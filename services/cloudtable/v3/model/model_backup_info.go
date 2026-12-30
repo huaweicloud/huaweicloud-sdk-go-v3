@@ -9,34 +9,34 @@ import (
 	"strings"
 )
 
-// BackupInfo 备份信息
+// BackupInfo **参数解释**：备份信息 **约束限制**：不涉及。 **取值范围**：不涉及。 **默认取值**：不涉及。
 type BackupInfo struct {
 
-	// **参数解释**：备份ID，取自查询备份列表接口返回的 backup_list[].backup_id。 **约束限制**：不涉及。 **取值范围**：长度 1-64 个字符。 **默认取值**：不涉及。
+	// **参数解释**：备份ID。 **取值范围**：由英文字母、数字及“-”组成，且长度为1-64个字符。
 	BackupId string `json:"backup_id"`
 
-	// **参数解释**：备份名称。 **约束限制**：不涉及。 **取值范围**：长度 1-128 个字符。 **默认取值**：不涉及。
+	// **参数解释**：备份名称。 **取值范围**：不涉及
 	BackupName string `json:"backup_name"`
 
-	// **参数解释**：备份描述。 **约束限制**：不涉及。 **取值范围**：长度 0-255 个字符。 **默认取值**：不涉及。
+	// **参数解释**：备份描述。 **取值范围**：长度0-255个字符。
 	Description *string `json:"description,omitempty"`
 
-	// **参数解释**：备份状态。 **约束限制**：不涉及。 **取值范围**：BACKUPING（备份中）、AVAILABLE（已就绪）、UNAVAILABLE（不可用）。 **默认取值**：创建备份时写入 BACKUPING。
+	// **参数解释**：备份状态。 **取值范围**： - BACKUPING：备份中 - AVAILABLE：已就绪 - UNAVAILABLE：不可用
 	BackupStatus BackupInfoBackupStatus `json:"backup_status"`
 
-	// **参数解释**：备份占用大小，单位字节。 **约束限制**：不涉及。 **取值范围**：大于等于 0 的整数，由各备份对象大小累加得出。 **默认取值**：不涉及，非 AVAILABLE 状态不返回。
+	// **参数解释**：备份占用大小，单位字节。 **取值范围**：大于等于0的整数，由各备份对象大小累加得出。
 	BackupSize *int64 `json:"backup_size,omitempty"`
 
-	// **参数解释**：备份创建时间。 **约束限制**：不涉及。 **取值范围**：符合 date-time 格式的 UTC 时间。 **默认取值**：不涉及。
+	// **参数解释**：备份创建时间。 **取值范围**：符合date-time格式的UTC时间。
 	CreateTime string `json:"create_time"`
 
-	// **参数解释**：备份完成时间。 **约束限制**：不涉及。 **取值范围**：符合 date-time 格式的 UTC 时间。 **默认取值**：不涉及，备份未完成时不返回该字段。
+	// **参数解释**：备份完成时间。 **取值范围**：符合date-time格式的UTC时间。
 	EndTime *string `json:"end_time,omitempty"`
 
-	// **参数解释**：备份来源。 **约束限制**：不涉及。 **取值范围**：AUTO、MANUAL。 **默认取值**：不涉及。
+	// **参数解释**：备份来源。 **取值范围**： - AUTO：自动备份 - MANUAL：手动备份
 	BackupSource *BackupInfoBackupSource `json:"backup_source,omitempty"`
 
-	// **参数解释**：关联的备份任务ID。 **约束限制**：不涉及。 **取值范围**：长度 1-64 个字符。 **默认取值**：不涉及。
+	// **参数解释**：关联的备份任务ID。 **取值范围**：由英文字母、数字及“-”组成，且长度为1-64个字符。
 	TaskId *string `json:"task_id,omitempty"`
 }
 

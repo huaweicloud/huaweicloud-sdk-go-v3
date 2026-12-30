@@ -32,6 +32,9 @@ type ListFirewallRequest struct {
 
 	// 功能说明：企业项目ID。可以使用该字段过滤某个企业项目下的ACL。  取值范围：最大长度36字节，带“-”连字符的UUID格式，或者是字符串“0”。“0”表示默认企业项目。若需要查询当前用户所有企业项目绑定的ACL，请传参all_granted_eps。
 	EnterpriseProjectId *[]string `json:"enterprise_project_id,omitempty"`
+
+	// **参数解释**： 网络ACL支持关联的子网类型，填写后按照支持关联子网类型进行过滤。 **取值范围**： - normal：过滤出支持关联普通子网的网络ACL。 - CloudDCN：过滤出支持关联CloudDCN子网的网络ACL。 **约束限制**： 不涉及。 **默认取值**： 不涉及。
+	Type *string `json:"type,omitempty"`
 }
 
 func (o ListFirewallRequest) String() string {

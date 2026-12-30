@@ -1111,22 +1111,6 @@ func (i *ListEventTypeInvoker) Invoke() (*model.ListEventTypeResponse, error) {
 	}
 }
 
-type ListIgnoreHostsInvoker struct {
-	*invoker.BaseInvoker
-}
-
-func (i *ListIgnoreHostsInvoker) GetBaseInvoker() *invoker.BaseInvoker {
-	return i.BaseInvoker
-}
-
-func (i *ListIgnoreHostsInvoker) Invoke() (*model.ListIgnoreHostsResponse, error) {
-	if result, err := i.BaseInvoker.Invoke(); err != nil {
-		return nil, err
-	} else {
-		return result.(*model.ListIgnoreHostsResponse), nil
-	}
-}
-
 type ListIsolatedFileInvoker struct {
 	*invoker.BaseInvoker
 }
@@ -1364,22 +1348,6 @@ func (i *ListPluginInstallScriptInvoker) Invoke() (*model.ListPluginInstallScrip
 		return nil, err
 	} else {
 		return result.(*model.ListPluginInstallScriptResponse), nil
-	}
-}
-
-type ListProcessesInvoker struct {
-	*invoker.BaseInvoker
-}
-
-func (i *ListProcessesInvoker) GetBaseInvoker() *invoker.BaseInvoker {
-	return i.BaseInvoker
-}
-
-func (i *ListProcessesInvoker) Invoke() (*model.ListProcessesResponse, error) {
-	if result, err := i.BaseInvoker.Invoke(); err != nil {
-		return nil, err
-	} else {
-		return result.(*model.ListProcessesResponse), nil
 	}
 }
 
@@ -3574,6 +3542,22 @@ func (i *ListProcessStatisticsInvoker) Invoke() (*model.ListProcessStatisticsRes
 		return nil, err
 	} else {
 		return result.(*model.ListProcessStatisticsResponse), nil
+	}
+}
+
+type ListProcessesInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *ListProcessesInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *ListProcessesInvoker) Invoke() (*model.ListProcessesResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.ListProcessesResponse), nil
 	}
 }
 
@@ -5814,6 +5798,22 @@ func (i *ListHostsUpgradeInvoker) Invoke() (*model.ListHostsUpgradeResponse, err
 		return nil, err
 	} else {
 		return result.(*model.ListHostsUpgradeResponse), nil
+	}
+}
+
+type ListIgnoreHostsInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *ListIgnoreHostsInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *ListIgnoreHostsInvoker) Invoke() (*model.ListIgnoreHostsResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.ListIgnoreHostsResponse), nil
 	}
 }
 

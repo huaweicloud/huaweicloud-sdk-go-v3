@@ -21,6 +21,9 @@ type SpecResource struct {
 	// **参数解释**：资源池联邦id。 **约束限制**：当kind为federated_pool_job时，该字段必填。 **取值范围**：不涉及。 **默认取值**：不涉及。
 	PoolGroupId *string `json:"pool_group_id,omitempty"`
 
+	// **参数解释**：资源池创建训练作业使用的资源规格，如：“ma-hp.modelarts.bm.npu.arm.snt9e.five”。 **约束限制**：异构资源池下发同构作业时需填写。 **取值范围**：不涉及。 **默认取值**：不涉及。
+	PoolResourceFlavor *string `json:"pool_resource_flavor,omitempty"`
+
 	MainContainerCustomizedFlavor *MainContainerCustomizedFlavor `json:"main_container_customized_flavor,omitempty"`
 }
 

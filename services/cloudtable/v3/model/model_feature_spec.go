@@ -9,19 +9,19 @@ import (
 	"strings"
 )
 
-// FeatureSpec feature_map 中单个键的定义。
+// FeatureSpec **参数解释**：feature_map 中单个键的定义。 **约束限制**：不涉及。 **取值范围**：不涉及。 **默认取值**：不涉及。
 type FeatureSpec struct {
 
-	// **参数解释**：feature_map 的键名。 **约束限制**：不涉及。 **取值范围**：长度 1-64 个字符。 **默认取值**：不涉及。
+	// **参数解释**：feature_map的键名。 **取值范围**：不涉及
 	FeatureKey string `json:"feature_key"`
 
-	// **参数解释**：该键的必选性。 **约束限制**：不涉及。 **取值范围**：required（创建时必须传）、conditional（满足条件时必传）、optional（可选）。 **默认取值**：不涉及。
+	// **参数解释**：该键的必选性。 **取值范围**： - required：创建时必须传 - conditional：满足条件时必传 - optional：可选
 	Required FeatureSpecRequired `json:"required"`
 
-	// **参数解释**：该键的取值类型。 **约束限制**：不涉及。 **取值范围**：enum（枚举）、boolean（布尔字符串）、string（自由字符串）、integer（整数字符串）。 **默认取值**：不涉及。
+	// **参数解释**：该键的取值类型。 **取值范围**： - enum：枚举 - boolean：布尔字符串 - string：自由字符串 - integer：整数字符串
 	ValueType FeatureSpecValueType `json:"value_type"`
 
-	// **参数解释**：value_type 为 enum 或 boolean 时的全部可选值。 **约束限制**：不涉及。 **取值范围**：数组元素个数 0-32；value_type 为 string 或 integer 时返回空数组。 **默认取值**：不涉及。
+	// **参数解释**：value_type为enum或boolean时的全部可选值。 **取值范围**：数组元素个数0-32。value_type为string或integer时返回空数组。
 	AllowedValues []string `json:"allowed_values"`
 }
 

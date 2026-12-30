@@ -11,16 +11,16 @@ import (
 
 type ListAiInstancesRequestBody struct {
 
-	//
+	// **参数解释**： 智能体名字 **约束限制**： 不涉及 **取值范围**： 字符长度为1-128位 **默认取值**： 不涉及
 	AgentName *string `json:"agent_name,omitempty"`
 
-	// **参数解释**： 最近检测时间 **取值范围**： 不涉及
+	// **参数解释**： 最近检测时间，已废弃 **取值范围**： 不涉及
 	DetectTime *int64 `json:"detect_time,omitempty"`
 
-	// **参数解释**： 风险总数 **取值范围**： 最小值0，最大值2147483647
+	// **参数解释**： 风险总数，已废弃 **取值范围**： 最小值0，最大值2147483647
 	SecurityRiskNum *int32 `json:"security_risk_num,omitempty"`
 
-	// **参数解释**： 免费体检的服务器总数 **取值范围**： 最小值0，最大值2147483647
+	// **参数解释**： 免费体检的服务器总数，已废弃 **取值范围**： 最小值0，最大值2147483647
 	FreeHealthCheckTotalHostNum *int32 `json:"free_health_check_total_host_num,omitempty"`
 
 	// **参数解释**： 智能体ID **约束限制**： 不涉及 **取值范围**： 字符长度为1-128位 **默认取值**： 不涉及

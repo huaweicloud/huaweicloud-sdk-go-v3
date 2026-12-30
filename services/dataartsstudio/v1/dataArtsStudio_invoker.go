@@ -3109,6 +3109,38 @@ func (i *ListFactorySearchBaselineInstancesInvoker) Invoke() (*model.ListFactory
 	}
 }
 
+type ListFactorySupplementDataDayInstancesInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *ListFactorySupplementDataDayInstancesInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *ListFactorySupplementDataDayInstancesInvoker) Invoke() (*model.ListFactorySupplementDataDayInstancesResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.ListFactorySupplementDataDayInstancesResponse), nil
+	}
+}
+
+type ListFactorySupplementDataDaysInvoker struct {
+	*invoker.BaseInvoker
+}
+
+func (i *ListFactorySupplementDataDaysInvoker) GetBaseInvoker() *invoker.BaseInvoker {
+	return i.BaseInvoker
+}
+
+func (i *ListFactorySupplementDataDaysInvoker) Invoke() (*model.ListFactorySupplementDataDaysResponse, error) {
+	if result, err := i.BaseInvoker.Invoke(); err != nil {
+		return nil, err
+	} else {
+		return result.(*model.ListFactorySupplementDataDaysResponse), nil
+	}
+}
+
 type ListFactoryTaskCompletionInvoker struct {
 	*invoker.BaseInvoker
 }

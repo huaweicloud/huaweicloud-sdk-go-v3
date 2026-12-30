@@ -54,6 +54,9 @@ type TrafficMirrorFilterRule struct {
 
 	// 更新时间戳
 	UpdatedAt *sdktime.SdkTime `json:"updated_at"`
+
+	// **参数解释**： 镜像源类型。 **取值范围**： - eni：弹性网卡。
+	Type string `json:"type"`
 }
 
 func (o TrafficMirrorFilterRule) String() string {

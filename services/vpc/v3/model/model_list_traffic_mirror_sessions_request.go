@@ -10,37 +10,37 @@ import (
 type ListTrafficMirrorSessionsRequest struct {
 
 	// 使用镜像会话ID过滤或排序
-	Id *string `json:"id,omitempty"`
+	Id *[]string `json:"id,omitempty"`
 
 	// 使用镜像会话名称过滤或排序
-	Name *string `json:"name,omitempty"`
+	Name *[]string `json:"name,omitempty"`
 
 	// 使用镜像会话描述过滤
-	Description *string `json:"description,omitempty"`
+	Description *[]string `json:"description,omitempty"`
 
 	// 使用筛选条件ID过滤
-	TrafficMirrorFilterId *string `json:"traffic_mirror_filter_id,omitempty"`
+	TrafficMirrorFilterId *[]string `json:"traffic_mirror_filter_id,omitempty"`
 
 	// 使用镜像目的ID过滤
-	TrafficMirrorTargetId *string `json:"traffic_mirror_target_id,omitempty"`
+	TrafficMirrorTargetId *[]string `json:"traffic_mirror_target_id,omitempty"`
 
 	// 使用镜像目的类型过滤
-	TrafficMirrorTargetType *string `json:"traffic_mirror_target_type,omitempty"`
+	TrafficMirrorTargetType *[]string `json:"traffic_mirror_target_type,omitempty"`
 
 	// 使用VNI过滤
-	VirtualNetworkId *string `json:"virtual_network_id,omitempty"`
+	VirtualNetworkId *[]int32 `json:"virtual_network_id,omitempty"`
 
 	// 使用最大传输单元MTU过滤
-	PacketLength *string `json:"packet_length,omitempty"`
+	PacketLength *[]int32 `json:"packet_length,omitempty"`
 
 	// 使用镜像会话优先级过滤
-	Priority *string `json:"priority,omitempty"`
+	Priority *[]int32 `json:"priority,omitempty"`
 
 	// 使用enabled过滤
-	Enabled *string `json:"enabled,omitempty"`
+	Enabled *bool `json:"enabled,omitempty"`
 
 	// 使用镜像源类型过滤
-	Type *string `json:"type,omitempty"`
+	Type *[]string `json:"type,omitempty"`
 
 	// 功能说明：每页返回的个数 取值范围：0-2000
 	Limit *int32 `json:"limit,omitempty"`

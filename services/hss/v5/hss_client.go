@@ -1470,27 +1470,6 @@ func (c *HssClient) ListEventTypeInvoker(request *model.ListEventTypeRequest) *L
 	return &ListEventTypeInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
-// ListIgnoreHosts 查询已忽略的服务器列表
-//
-// 查询已忽略的服务器列表。
-//
-// Please refer to HUAWEI cloud API Explorer for details.
-func (c *HssClient) ListIgnoreHosts(request *model.ListIgnoreHostsRequest) (*model.ListIgnoreHostsResponse, error) {
-	requestDef := GenReqDefForListIgnoreHosts()
-
-	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
-		return nil, err
-	} else {
-		return resp.(*model.ListIgnoreHostsResponse), nil
-	}
-}
-
-// ListIgnoreHostsInvoker 查询已忽略的服务器列表
-func (c *HssClient) ListIgnoreHostsInvoker(request *model.ListIgnoreHostsRequest) *ListIgnoreHostsInvoker {
-	requestDef := GenReqDefForListIgnoreHosts()
-	return &ListIgnoreHostsInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
-}
-
 // ListIsolatedFile 查询已隔离文件列表
 //
 // 查询已隔离文件列表。
@@ -1804,27 +1783,6 @@ func (c *HssClient) ListPluginInstallScript(request *model.ListPluginInstallScri
 func (c *HssClient) ListPluginInstallScriptInvoker(request *model.ListPluginInstallScriptRequest) *ListPluginInstallScriptInvoker {
 	requestDef := GenReqDefForListPluginInstallScript()
 	return &ListPluginInstallScriptInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
-}
-
-// ListProcesses 查询进程列表
-//
-// 查询主机或容器上的进程列表。
-//
-// Please refer to HUAWEI cloud API Explorer for details.
-func (c *HssClient) ListProcesses(request *model.ListProcessesRequest) (*model.ListProcessesResponse, error) {
-	requestDef := GenReqDefForListProcesses()
-
-	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
-		return nil, err
-	} else {
-		return resp.(*model.ListProcessesResponse), nil
-	}
-}
-
-// ListProcessesInvoker 查询进程列表
-func (c *HssClient) ListProcessesInvoker(request *model.ListProcessesRequest) *ListProcessesInvoker {
-	requestDef := GenReqDefForListProcesses()
-	return &ListProcessesInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
 // ListProjectTags 查询租户当前项目下所有用过的标签
@@ -4705,6 +4663,27 @@ func (c *HssClient) ListProcessStatistics(request *model.ListProcessStatisticsRe
 func (c *HssClient) ListProcessStatisticsInvoker(request *model.ListProcessStatisticsRequest) *ListProcessStatisticsInvoker {
 	requestDef := GenReqDefForListProcessStatistics()
 	return &ListProcessStatisticsInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// ListProcesses 查询进程列表
+//
+// 查询主机或容器上的进程列表。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *HssClient) ListProcesses(request *model.ListProcessesRequest) (*model.ListProcessesResponse, error) {
+	requestDef := GenReqDefForListProcesses()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.ListProcessesResponse), nil
+	}
+}
+
+// ListProcessesInvoker 查询进程列表
+func (c *HssClient) ListProcessesInvoker(request *model.ListProcessesRequest) *ListProcessesInvoker {
+	requestDef := GenReqDefForListProcesses()
+	return &ListProcessesInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
 // ListProcessesHost 查询指定进程的服务器列表
@@ -7645,6 +7624,27 @@ func (c *HssClient) ListHostsUpgrade(request *model.ListHostsUpgradeRequest) (*m
 func (c *HssClient) ListHostsUpgradeInvoker(request *model.ListHostsUpgradeRequest) *ListHostsUpgradeInvoker {
 	requestDef := GenReqDefForListHostsUpgrade()
 	return &ListHostsUpgradeInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// ListIgnoreHosts 查询已忽略的服务器列表
+//
+// 查询已忽略的服务器列表。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *HssClient) ListIgnoreHosts(request *model.ListIgnoreHostsRequest) (*model.ListIgnoreHostsResponse, error) {
+	requestDef := GenReqDefForListIgnoreHosts()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.ListIgnoreHostsResponse), nil
+	}
+}
+
+// ListIgnoreHostsInvoker 查询已忽略的服务器列表
+func (c *HssClient) ListIgnoreHostsInvoker(request *model.ListIgnoreHostsRequest) *ListIgnoreHostsInvoker {
+	requestDef := GenReqDefForListIgnoreHosts()
+	return &ListIgnoreHostsInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
 // ListPolicies 查询主机策略列表

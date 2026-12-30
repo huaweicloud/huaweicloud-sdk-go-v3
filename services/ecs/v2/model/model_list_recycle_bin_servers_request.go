@@ -31,7 +31,7 @@ type ListRecycleBinServersRequest struct {
 
 	Tags *[]string `json:"tags,omitempty"`
 
-	TagsKey *[]string `json:"tags_key,omitempty"`
+	SortKey *[]string `json:"sort_key,omitempty"`
 }
 
 func (o ListRecycleBinServersRequest) String() string {

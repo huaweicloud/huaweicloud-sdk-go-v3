@@ -21,6 +21,9 @@ type ShowRayJobResponse struct {
 	// **参数解释**：描述信息。 **约束限制**：不涉及。 **取值范围**：长度为0-1024的任意字符组合，不包含“!”、“<”、“>”、“=”、“&”、“\"”、“'”。 **默认取值**：不涉及。
 	Description *string `json:"description,omitempty"`
 
+	// **参数解释**：作业级委托名，覆盖端点级默认作业委托。 **约束限制**：不涉及。 **取值范围**：长度为[1,128]的英文字母、数字、中划线(-)、下划线(_)的组合。 **默认取值**：不涉及。不传时回退 endpoint.credential.agency_name 作为作业委托。
+	JobAgency *string `json:"job_agency,omitempty"`
+
 	// **参数解释**：作业ID。 **取值范围**：长度为1~36的英文字符、数字和中划线的组合。
 	Id *string `json:"id,omitempty"`
 

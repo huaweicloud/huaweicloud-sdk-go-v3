@@ -24,7 +24,7 @@ type ImagePwdComplexityInfoResponseInfo struct {
 	// **参数解释**: 仓库镜像类型 **取值范围**: - private_image：私有镜像仓库。 - shared_image：共享镜像仓库。 - instance_image：企业镜像。 - cicd : cicd镜像。 - harbor ：Harbor仓库镜像。 - registry : 仓库镜像。
 	ImageType *string `json:"image_type,omitempty"`
 
-	// **参数解释**: 最后一次检测时间，时间单位 毫秒（ms） **取值范围**: 最小值0，最大值2147483647
+	// **参数解释**: 最后一次检测时间，时间单位 毫秒（ms） **取值范围**: 最小值0，最大值9223372036854775807
 	LatestScanTime *int64 `json:"latest_scan_time,omitempty"`
 
 	// **参数解释**： 口令最小长度 **取值范围**： - true：是。 - false：否。

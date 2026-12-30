@@ -222,6 +222,7 @@ func (c *DrsClient) BatchListRposAndRtosInvoker(request *model.BatchListRposAndR
 	return &BatchListRposAndRtosInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
+// Deprecated: This function is deprecated and will be removed in the future versions.
 // BatchListStructDetail 批量查询灾备初始化对象详情
 //
 // 根据任务ID批量查询灾备初始化对象详情。
@@ -237,6 +238,7 @@ func (c *DrsClient) BatchListStructDetail(request *model.BatchListStructDetailRe
 	}
 }
 
+// Deprecated: This function is deprecated and will be removed in the future versions.
 // BatchListStructDetailInvoker 批量查询灾备初始化对象详情
 func (c *DrsClient) BatchListStructDetailInvoker(request *model.BatchListStructDetailRequest) *BatchListStructDetailInvoker {
 	requestDef := GenReqDefForBatchListStructDetail()

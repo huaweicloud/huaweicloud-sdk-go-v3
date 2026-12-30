@@ -12,13 +12,13 @@ import (
 // ShowClusterJobRequest Request Object
 type ShowClusterJobRequest struct {
 
-	// **参数解释**：异步任务ID，取值为异步接口响应中的 job_id。 **约束限制**：必填。 **取值范围**：长度 1-64，匹配 ^[a-zA-Z0-9_-]{1,64}$。 **默认取值**：不涉及。
+	// **参数解释**：异步任务ID。 **约束限制**：不涉及 **取值范围**：只能由英文字母、数字组成，且长度为1-64个字符。 **默认取值**：不涉及
 	JobId string `json:"job_id"`
 
-	// **参数解释**：语言类型。 **约束限制**：不涉及。 **取值范围**：zh-cn、en-us。 **默认取值**：en-us。
+	// **参数解释**：语言类型。 **约束限制**：不涉及 **取值范围**： - zh-cn：中文 - en-us：英文  **默认取值**：en-us。
 	XLanguage *ShowClusterJobRequestXLanguage `json:"X-Language,omitempty"`
 
-	// **参数解释**：请求内容类型。 **约束限制**：不涉及。 **取值范围**：application/json。 **默认取值**：application/json。
+	// **参数解释**：请求内容类型。 **约束限制**：不涉及 **取值范围**：application/json。 **默认取值**：不涉及
 	ContentType ShowClusterJobRequestContentType `json:"Content-Type"`
 }
 

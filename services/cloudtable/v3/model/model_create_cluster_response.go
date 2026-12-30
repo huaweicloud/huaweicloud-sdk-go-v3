@@ -9,10 +9,10 @@ import (
 // CreateClusterResponse Response Object
 type CreateClusterResponse struct {
 
-	// **参数解释**：创建成功的集群ID。 **约束限制**：不涉及。 **取值范围**：长度 1-64 个字符。 **默认取值**：不涉及。
+	// **参数解释**：创建成功的集群ID。 **取值范围**：只能由英文字母、数字以及“-”组成，且长度为1-64个字符。
 	ClusterId *string `json:"cluster_id,omitempty"`
 
-	// **参数解释**：创建任务ID。 **约束限制**：不涉及。 **取值范围**：长度 1-64 个字符。 **默认取值**：不涉及。
+	// **参数解释**：创建任务ID。 **取值范围**：只能由英文字母、数字组成，且长度为1-64个字符。
 	JobId *string `json:"job_id,omitempty"`
 
 	XRequestId     *string `json:"X-Request-Id,omitempty"`

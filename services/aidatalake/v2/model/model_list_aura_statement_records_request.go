@@ -27,8 +27,8 @@ type ListAuraStatementRecordsRequest struct {
 	// **参数解释**：statement id。 **约束限制**：不涉及。 **取值范围**：长度为1~36个字符，支持大小写英文字母、数字、连字符。 **默认取值**：不涉及。
 	StatementId *string `json:"statement_id,omitempty"`
 
-	// **参数解释**：执行sql来源。 **约束限制**：不涉及。 **取值范围**：   - 0：API。   - 1：Console。   - 2：运维通道。 **默认取值**：不涉及。
-	Source *int32 `json:"source,omitempty"`
+	// **参数解释**：是否运维SQL。 **约束限制**：不涉及。 **取值范围**：   - true：仅返回运维通道执行的SQL记录。   - false：仅返回非运维通道执行的SQL记录。 **默认取值**：不涉及。
+	IsMaintainStatement *bool `json:"is_maintain_statement,omitempty"`
 
 	// **参数解释**：状态过滤，支持一种状态查询，默认查询所有。 **约束限制**：不涉及。 **取值范围**：   - CANCELED：已取消。   - FAILED：失败。   - SUCCESSFUL：成功。   - RUNNING：运行中。   - SUBMITTED：已提交。   - ERROR：错误。 **默认取值**：不涉及。
 	Status *ListAuraStatementRecordsRequestStatus `json:"status,omitempty"`

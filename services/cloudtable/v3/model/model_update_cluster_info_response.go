@@ -9,7 +9,7 @@ import (
 // UpdateClusterInfoResponse Response Object
 type UpdateClusterInfoResponse struct {
 
-	// **参数解释**：本次修改操作的异步任务 ID。 **约束限制**：不涉及。 **取值范围**：长度 1-64 个字符，仅包含字母、数字、下划线与中划线。 **默认取值**：不涉及。
+	// **参数解释**：本次修改操作的异步任务ID。 **取值范围**：只能由英文字母和数字组成，且长度为1-64个字符。
 	JobId *string `json:"job_id,omitempty"`
 
 	XRequestId     *string `json:"X-Request-Id,omitempty"`

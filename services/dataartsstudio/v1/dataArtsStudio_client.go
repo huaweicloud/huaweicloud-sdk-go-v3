@@ -4098,6 +4098,48 @@ func (c *DataArtsStudioClient) ListFactorySearchBaselineInstancesInvoker(request
 	return &ListFactorySearchBaselineInstancesInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
+// ListFactorySupplementDataDayInstances 查询补数据实例指定天的作业实例列表
+//
+// 查询指定补数据实例在指定日期孵化的作业实例列表，支持按状态、作业名称过滤，支持分页查询。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *DataArtsStudioClient) ListFactorySupplementDataDayInstances(request *model.ListFactorySupplementDataDayInstancesRequest) (*model.ListFactorySupplementDataDayInstancesResponse, error) {
+	requestDef := GenReqDefForListFactorySupplementDataDayInstances()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.ListFactorySupplementDataDayInstancesResponse), nil
+	}
+}
+
+// ListFactorySupplementDataDayInstancesInvoker 查询补数据实例指定天的作业实例列表
+func (c *DataArtsStudioClient) ListFactorySupplementDataDayInstancesInvoker(request *model.ListFactorySupplementDataDayInstancesRequest) *ListFactorySupplementDataDayInstancesInvoker {
+	requestDef := GenReqDefForListFactorySupplementDataDayInstances()
+	return &ListFactorySupplementDataDayInstancesInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// ListFactorySupplementDataDays 查询补数据实例的天列表
+//
+// 查询指定补数据实例的补数据天列表，支持分页查询。
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *DataArtsStudioClient) ListFactorySupplementDataDays(request *model.ListFactorySupplementDataDaysRequest) (*model.ListFactorySupplementDataDaysResponse, error) {
+	requestDef := GenReqDefForListFactorySupplementDataDays()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.ListFactorySupplementDataDaysResponse), nil
+	}
+}
+
+// ListFactorySupplementDataDaysInvoker 查询补数据实例的天列表
+func (c *DataArtsStudioClient) ListFactorySupplementDataDaysInvoker(request *model.ListFactorySupplementDataDaysRequest) *ListFactorySupplementDataDaysInvoker {
+	requestDef := GenReqDefForListFactorySupplementDataDays()
+	return &ListFactorySupplementDataDaysInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
 // ListFactoryTaskCompletion 查询任务完成情况
 //
 // 查询任务完成情况。包括今天，昨天以及近7天的平均任务完成情况。

@@ -9,13 +9,13 @@ import (
 	"strings"
 )
 
-// ClusterDatastore **参数解释**：集群内核引擎信息。 **约束限制**：不涉及。 **取值范围**：对象，包含 type 与 version 两个字段。 **默认取值**：不涉及。
+// ClusterDatastore **参数解释**：集群内核引擎信息。 **取值范围**：不涉及
 type ClusterDatastore struct {
 
-	// **参数解释**：引擎类型。 **约束限制**：不涉及。 **取值范围**：hbase、doris、starrocks、clickhouse。 **默认取值**：不涉及。
+	// **参数解释**：引擎类型。 **取值范围**： - hbase：HBase引擎 - doris：Doris引擎 - starrocks：StarRocks引擎 - clickhouse：ClickHouse引擎
 	Type ClusterDatastoreType `json:"type"`
 
-	// **参数解释**：引擎版本。 **约束限制**：不涉及。 **取值范围**：长度 1-64 个字符的版本号。 **默认取值**：不涉及。
+	// **参数解释**：引擎版本。 **取值范围**：不涉及
 	Version *string `json:"version,omitempty"`
 }
 

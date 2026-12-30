@@ -6154,6 +6154,27 @@ func (c *CodeArtsRepoClient) BatchValidateUserGroupPermissionsInvoker(request *m
 	return &BatchValidateUserGroupPermissionsInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
+// CreateUsersImpersonationBearerToken 创建用户个人的临时访问令牌
+//
+// 创建用户个人的临时访问令牌
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *CodeArtsRepoClient) CreateUsersImpersonationBearerToken(request *model.CreateUsersImpersonationBearerTokenRequest) (*model.CreateUsersImpersonationBearerTokenResponse, error) {
+	requestDef := GenReqDefForCreateUsersImpersonationBearerToken()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.CreateUsersImpersonationBearerTokenResponse), nil
+	}
+}
+
+// CreateUsersImpersonationBearerTokenInvoker 创建用户个人的临时访问令牌
+func (c *CodeArtsRepoClient) CreateUsersImpersonationBearerTokenInvoker(request *model.CreateUsersImpersonationBearerTokenRequest) *CreateUsersImpersonationBearerTokenInvoker {
+	requestDef := GenReqDefForCreateUsersImpersonationBearerToken()
+	return &CreateUsersImpersonationBearerTokenInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
 // DeleteSshKey 删除ssh公钥
 //
 // 删除ssh公钥
@@ -6236,6 +6257,27 @@ func (c *CodeArtsRepoClient) ListUserKeys(request *model.ListUserKeysRequest) (*
 func (c *CodeArtsRepoClient) ListUserKeysInvoker(request *model.ListUserKeysRequest) *ListUserKeysInvoker {
 	requestDef := GenReqDefForListUserKeys()
 	return &ListUserKeysInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
+}
+
+// ListUsersImpersonationBearerTokens 获取用户个人的临时访问令牌
+//
+// 获取用户个人的临时访问令牌
+//
+// Please refer to HUAWEI cloud API Explorer for details.
+func (c *CodeArtsRepoClient) ListUsersImpersonationBearerTokens(request *model.ListUsersImpersonationBearerTokensRequest) (*model.ListUsersImpersonationBearerTokensResponse, error) {
+	requestDef := GenReqDefForListUsersImpersonationBearerTokens()
+
+	if resp, err := c.HcClient.Sync(request, requestDef); err != nil {
+		return nil, err
+	} else {
+		return resp.(*model.ListUsersImpersonationBearerTokensResponse), nil
+	}
+}
+
+// ListUsersImpersonationBearerTokensInvoker 获取用户个人的临时访问令牌
+func (c *CodeArtsRepoClient) ListUsersImpersonationBearerTokensInvoker(request *model.ListUsersImpersonationBearerTokensRequest) *ListUsersImpersonationBearerTokensInvoker {
+	requestDef := GenReqDefForListUsersImpersonationBearerTokens()
+	return &ListUsersImpersonationBearerTokensInvoker{invoker.NewBaseInvoker(c.HcClient, request, requestDef)}
 }
 
 // SendUserEmailVerifyCode 发送邮箱验证码

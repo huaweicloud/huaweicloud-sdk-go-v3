@@ -1502,8 +1502,8 @@ func GenReqDefForListAuraStatementRecords() *def.HttpRequestDef {
 		WithJsonTag("statement_id").
 		WithLocationType(def.Query))
 	reqDefBuilder.WithRequestField(def.NewFieldDef().
-		WithName("Source").
-		WithJsonTag("source").
+		WithName("IsMaintainStatement").
+		WithJsonTag("is_maintain_statement").
 		WithLocationType(def.Query))
 	reqDefBuilder.WithRequestField(def.NewFieldDef().
 		WithName("Status").

@@ -1072,8 +1072,8 @@ func GenReqDefForListRecycleBinServers() *def.HttpRequestDef {
 		WithJsonTag("tags").
 		WithLocationType(def.Query))
 	reqDefBuilder.WithRequestField(def.NewFieldDef().
-		WithName("TagsKey").
-		WithJsonTag("tags_key").
+		WithName("SortKey").
+		WithJsonTag("sort_key").
 		WithLocationType(def.Query))
 
 	requestDef := reqDefBuilder.Build()

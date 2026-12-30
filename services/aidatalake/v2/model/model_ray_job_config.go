@@ -18,12 +18,19 @@ type RayJobConfig struct {
 
 	Image *V2ImageBriefInfo `json:"image,omitempty"`
 
+	RedisConfig *RedisConfig `json:"redis_config,omitempty"`
+
+	StoragesConfig *CreateStoragesConfig `json:"storages_config,omitempty"`
+
 	ResourceConfig *RayResourceConfig `json:"resource_config,omitempty"`
 
 	RayjobStrategy *RayJobStrategy `json:"rayjob_strategy,omitempty"`
 
 	// **参数解释**：用户自定义作业元数据（键值对）。 **约束限制**：键值对数量为0~255个。key和value的值不能为空，长度不超过255个字符 。
 	Metadata map[string]string `json:"metadata,omitempty"`
+
+	// **参数解释**：作业优先级。 **约束限制**：不涉及。 **取值范围**：字符串\"1\"~\"9\"，9为最高优先级。 **默认取值**：5。
+	RayJobPriority *string `json:"ray_job_priority,omitempty"`
 }
 
 func (o RayJobConfig) String() string {

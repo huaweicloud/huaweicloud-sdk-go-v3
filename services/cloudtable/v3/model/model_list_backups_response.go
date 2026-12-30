@@ -9,10 +9,10 @@ import (
 // ListBackupsResponse Response Object
 type ListBackupsResponse struct {
 
-	// **参数解释**：备份总数。 **约束限制**：不涉及。 **取值范围**：大于等于 0 的整数。 **默认取值**：不涉及。
+	// **参数解释**：备份总数。 **取值范围**：大于等于0的整数。
 	TotalCount *int32 `json:"total_count,omitempty"`
 
-	// **参数解释**：备份列表。 **约束限制**：不涉及。 **取值范围**：数组元素个数 0-1024。 **默认取值**：不涉及，无匹配数据时返回空数组。
+	// **参数解释**：备份列表。 **取值范围**：不涉及
 	BackupList *[]BackupInfo `json:"backup_list,omitempty"`
 
 	XRequestId     *string `json:"X-Request-Id,omitempty"`
